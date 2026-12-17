@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import Signup from '../components/Signup.astro';
+import { useUI } from '../i18n/ui';
+const { lang, project } = Astro.props;
+const t = useUI(lang);
+const d = project.data;
+const shots = await Promise.all(d.screenshots.map(async (s) => ({
+  ...s,
+  full: (await getImage({ src: s.file, width: Math.min(1600, s.file.width), format: s.file.format === 'svg' ? 'svg' : 'webp' })).src,
+})));
+---
+<Base lang={lang} title={d.title} description={d.summary}>
+  <article class="wrap page-head">
+    <span class:list={['status', d.status]}>{t[d.status]}</span>
+    <h1><T text={d.title} /></h1>
+    <p class="lede"><T text={d.summary} /></p>
+    <ul class="tags">{d.tech.map((x) => <li><T text={x} /></li>)}</ul>
+    {d.financeRelated && <p class="note">{t.financeNote}</p>}
+
+    <div class="case section">
+      <section><h2>{t.problem}</h2><p><T text={d.problem} /></p></section>
+      <section><h2>{t.audience}</h2><p><T text={d.audience} /></p></section>
+      <section>
+        <h2>{t.demo}</h2>
+        <div>
+          <div class:list={['video', { 'has-video': d.youtubeId }]}>
+            {d.youtubeId
+              ? <button type="button" data-youtube={d.youtubeId} data-title={`${d.title}: ${t.demo}`}>{t.playDemo}</button>
+              : <p><T text={t.demoMissing} /></p>}
+          </div>
+          <p class="muted">{t.demoNote} {t.screenshotNote}</p>
+        </div>
+      </section>
+      <section>
+        <h2>{t.gallery}</h2>
+        <ul class="shots">
+          {shots.map((s) => (
+            <li>
+              <figure>
+                <a href={s.full} data-shot data-caption={s.caption} aria-label={`${t.enlarge}: ${s.alt}`}>
+                  <Image src={s.file} alt={s.alt} width={640} height={Math.round(640 * s.file.height / s.file.width)} loading="lazy" />
+                </a>
+                <figcaption><T text={s.caption} /></figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section><h2>{t.features}</h2><ul>{d.features.map((f) => <li><T text={f} /></li>)}</ul></section>
+      <section><h2>{t.how}</h2><p><T text={d.howBuilt} /></p></section>
+      <section><h2>{t.learned}</h2><p><T text={d.learned} /></p></section>
+      <section><h2>{t.current}</h2><p><T text={d.currentStatus} /></p></section>
+    </div>
+    <Signup lang={lang} extra />
+  </article>
+  <dialog class="lightbox" aria-label={t.gallery}>
+    <div class="bar">
+      <button class="icon-btn" type="button" data-prev>{t.prev}</button>
+      <button class="icon-btn" type="button" data-next>{t.next}</button>
+      <button class="icon-btn" type="button" data-close autofocus>{t.close}</button>
+    </div>
+    <img alt="" />
+    <p aria-live="polite"></p>
+  </dialog>
+</Base>
+<script>import '../lib/case.js';</script>

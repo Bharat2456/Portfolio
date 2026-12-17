@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import Signup from '../components/Signup.astro';
+import { useUI } from '../i18n/ui';
+import { getPosts, localPath, slug, formatDate } from '../lib/content';
+const { lang } = Astro.props;
+const t = useUI(lang);
+const posts = await getPosts(lang);
+---
+<Base lang={lang} title={t.updatesTitle} description={t.updatesIntro}>
+  <div class="wrap page-head">
+    <h1>{t.updatesTitle}</h1>
+    <p class="lede">{t.updatesIntro}</p>
+    <ul class="plain rows section">
+      {posts.map((p) => (
+        <li>
+          <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date, lang)}</time>
+          <h2><a href={localPath(lang, `/updates/${slug(p)}/`)}><T text={p.data.title} /></a></h2>
+          <p><T text={p.data.summary} /></p>
+        </li>
+      ))}
+    </ul>
+    <Signup lang={lang} />
+  </div>
+</Base>

@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import T from './T.astro';
+import { useUI } from '../i18n/ui';
+import { slug, localPath } from '../lib/content';
+const { project, lang, level = 'h3' } = Astro.props;
+const t = useUI(lang);
+const d = project.data;
+const Heading = level;
+---
+<li class="card" data-card data-status={d.status} data-tech={JSON.stringify(d.tech)}>
+  <Image src={d.thumbnail} alt={d.thumbnailAlt} width={640} height={400} loading="lazy" />
+  <div class="card-body">
+    <span class:list={['status', d.status]}>{t[d.status]}</span>
+    <Heading><a href={localPath(lang, `/projects/${slug(project)}/`)}><T text={d.title} /></a></Heading>
+    <p><T text={d.summary} /></p>
+    <ul class="tags">{d.tech.map((x) => <li><T text={x} /></li>)}</ul>
+  </div>
+</li>

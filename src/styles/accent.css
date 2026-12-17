@@ -1,0 +1,9 @@
+/* ACCENT COLOUR: change it here and the whole site follows.
+   Option A (in use): Arterial crimson, taken from the crown.
+   Option B: Coronation gold. To use it, replace the three values with:
+     --accent: #8a6416;  --accent-on-dark: #e0b354;  --accent-on-light: #7a5610;   */
+:root {
+  --accent: #b80f19;          /* filled buttons (white text sits on it) */
+  --accent-on-dark: #ff5159;  /* links and highlights on black */
+  --accent-on-light: #a50d16; /* links and highlights on the light background */
+}

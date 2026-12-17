@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Signup from '../components/Signup.astro';
+import crown from '../assets/hero/crown.png';
+import { useUI } from '../i18n/ui';
+import { profiles, getProjects, getPosts, localPath, slug, formatDate } from '../lib/content';
+const { lang } = Astro.props;
+const t = useUI(lang);
+const me = profiles[lang];
+const featured = (await getProjects(lang)).filter((p) => p.data.featured).slice(0, 3);
+const posts = (await getPosts(lang)).slice(0, 3);
+const photos = import.meta.glob('../assets/photo/*.{jpg,jpeg,png,webp}', { eager: true });
+const photo = me.photoFile ? photos[`../assets/photo/${me.photoFile}`]?.default : undefined;
+if (me.photoFile && !photo) throw new Error(`Photo not found: src/assets/photo/${me.photoFile}`);
+---
+<Base lang={lang}>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="hero-name"><T text={me.name} /></p>
+        <h1>{me.headline}</h1>
+        <p class="lede"><T text={me.positioning} /></p>
+        <div class="actions">
+          <a class="btn" href={localPath(lang, '/projects/')}>{t.seeWork}</a>
+          <a class="btn ghost" href={localPath(lang, '/contact/')}>{t.talk}</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <Image src={crown} alt="An engraved crimson crown with a cross, dripping red paint on black" widths={[360, 560, 720, 900]}
+          sizes="(max-width: 52rem) 22rem, 34rem" format="webp" quality={72} loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+  <svg class="drip" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="currentColor">
+    <rect width="1200" height="5" />
+    <path class="run" d="M90 4h14v26a7 7 0 0 1-14 0z" />
+    <path class="run" d="M118 4h6v10a3 3 0 0 1-6 0z" />
+    <path class="run" d="M372 4h8v34a4 4 0 0 1-8 0z" />
+    <path class="run" d="M806 4h12v42a6 6 0 0 1-12 0z" />
+    <path class="run" d="M828 4h6v18a3 3 0 0 1-6 0z" />
+    <path class="run" d="M1098 4h9v24a4.500 4.500 0 0 1-9 0z" />
+  </svg>
+
+  <div class="wrap">
+    <section class="section page-head" aria-labelledby="featured">
+      <h2 id="featured">{t.featured}</h2>
+      <ul class="cards">{featured.map((p) => <ProjectCard project={p} lang={lang} />)}</ul>
+      <p class="actions"><a href={localPath(lang, '/projects/')}>{t.allProjects}</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="what">
+      <h2 id="what">{t.whatIDo}</h2>
+      <div class="split">
+        <figure class="arch">
+          {photo
+            ? <Image src={photo} alt={me.photoAlt} widths={[288, 576]} sizes="18rem" loading="lazy" />
+            : <span><T text="[ADD] Your photo" /></span>}
+        </figure>
+        <ul class="plain rows">
+          {me.whatIDo.map((w) => <li><h3>{w.title}</h3><p><T text={w.text} /></p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="latest">
+      <h2 id="latest">{t.latest}</h2>
+      <ul class="plain rows">
+        {posts.map((p) => (
+          <li>
+            <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date, lang)}</time>
+            <h3><a href={localPath(lang, `/updates/${slug(p)}/`)}><T text={p.data.title} /></a></h3>
+            <p><T text={p.data.summary} /></p>
+          </li>
+        ))}
+      </ul>
+      <p class="actions"><a href={localPath(lang, '/updates/')}>{t.allUpdates}</a></p>
+    </section>
+    <Signup lang={lang} />
+  </div>
+</Base>

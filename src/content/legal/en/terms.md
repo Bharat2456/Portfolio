@@ -1,0 +1,33 @@
+---
+title: "Terms"
+updated: "[ADD: date you publish]"
+---
+By using this website you agree to these terms.
+
+## What this site is
+
+A portfolio that shows projects, writing and community links. It does not sell anything today and does not give you access to the products shown.
+
+## Ownership
+
+The text, screenshots, videos and product designs shown here belong to Your Name [ADD] unless stated otherwise. Please do not copy or reuse them without permission. Short quotes with a link back are fine.
+
+## Accuracy
+
+I try to keep project status and descriptions correct, but projects change. Things marked "In beta", "Coming soon" or "Prototype" may change or never be released.
+
+## Links to other sites
+
+Links to other platforms are provided for convenience. Those platforms have their own terms and privacy policies.
+
+## Acceptable use
+
+Do not misuse the forms, send spam, or try to disrupt the site.
+
+## Liability
+
+The site is provided as it is, without any warranty. To the extent the law allows, I am not responsible for loss caused by relying on it.
+
+## Law
+
+These terms follow the laws of India. Courts at [ADD: city] have jurisdiction.
