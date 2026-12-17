@@ -1,0 +1,12 @@
+---
+import { useUI } from '../i18n/ui';
+const { lang } = Astro.props;
+const word = useUI(lang).cautionWord;
+// Two identical halves, so the loop has no visible jump.
+const words = Array(28).fill(word);
+---
+<div class="tapes" aria-hidden="true">
+  {['one', 'two'].map((n) => (
+    <div class:list={['tape', n]}><div class="tape-run">{words.map((w) => <span>{w}</span>)}</div></div>
+  ))}
+</div>

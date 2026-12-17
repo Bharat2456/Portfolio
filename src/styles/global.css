@@ -5,10 +5,6 @@
   --body: 'Source Sans 3 Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
   --wrap: 72rem; --gap: clamp(3.5rem, 8vw, 6.5rem);
 }
-:root[data-theme='light'] {
-  --bg: #f6f3f3; --surface: #ffffff; --text: #1b0c0e; --muted: #5d4a4c; --line: #dcc6c8;
-  --link: var(--accent-on-light); color-scheme: light;
-}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.65 var(--body); overflow-wrap: break-word; }
@@ -37,7 +33,7 @@ html:not(.js) .js-only { display: none; }
 /* header and footer */
 .site-head { border-bottom: 1px solid var(--line); }
 .site-head .wrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block: .75rem; }
-.brand { font-family: var(--display); font-weight: 700; font-size: 1.35rem; color: var(--text); text-decoration: none; margin-right: auto; }
+.brand { font-family: var(--display); font-weight: 700; font-size: clamp(1.05rem, 5.2vw, 1.35rem); color: var(--text); text-decoration: none; margin-right: auto; }
 .icon-btn { background: none; border: 1px solid var(--line); color: var(--text); min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; font: inherit; }
 .nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; }
 .nav a { color: var(--muted); text-decoration: none; display: inline-block; padding-block: .5rem; border-bottom: 2px solid transparent; }
@@ -60,21 +56,49 @@ html:not(.js) .js-only { display: none; }
 .btn[disabled] { background: transparent; color: var(--muted); border: 1px dashed var(--line); cursor: not-allowed; filter: none; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 
-/* hero: always black, so the crown image blends in with no edges */
-.hero { background: #000; color: #f3ebe8; --text: #f3ebe8; --link: var(--accent-on-dark); --muted: #cbbbb7; position: relative; }
-.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 2rem; padding-block: clamp(1.5rem, 4vw, 3rem) 3.5rem; }
-.hero h1 { max-width: 16ch; }
-.hero-name { font-family: var(--display); font-size: 1.5rem; margin-bottom: .75rem; color: var(--link); }
-.hero-art { justify-self: center; width: min(100%, 34rem); }
-.hero-art img { width: 100%; }
-@media (max-width: 52rem) {
-  .hero .wrap { grid-template-columns: 1fr; gap: .5rem; }
-  .hero-art { order: -1; width: min(100%, 22rem); }
-}
-/* the drip: one crimson edge under the hero */
-.drip { display: block; width: 100%; height: 3.5rem; margin-bottom: -3.5rem; position: relative; z-index: 1; color: var(--accent); pointer-events: none; }
-.drip .run { transform-box: fill-box; transform-origin: top; animation: run 2.4s cubic-bezier(.3,.6,.2,1) both; }
-@keyframes run { from { transform: scaleY(.15); } to { transform: scaleY(1); } }
+/* hero: crown in the centre, projects spiralling round it */
+.hero { background: #000; padding-block: 1rem 2rem; text-align: center; overflow: hidden; }
+.hero-name { font-family: var(--display); font-size: clamp(1.35rem, 3vw, 1.75rem); color: var(--link); margin: 0 auto; }
+.hero h1 { font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 600; margin: .75rem auto .35rem; max-width: 48ch; }
+.hero-line { color: var(--muted); margin-inline: auto; }
+.hero .actions { justify-content: center; margin-top: 1rem; }
+.btn.quiet { background: transparent; border-color: var(--line); color: var(--muted); }
+html:not(.js) .btn.quiet { display: none; }
+
+.helix { position: relative; isolation: isolate; max-width: 62rem; margin-inline: auto; --card: clamp(6.5rem, min(17vw, 20svh), 11rem); }
+@media (max-width: 40rem) { .helix { --card: clamp(5.5rem, 24vw, 8rem); } }
+.js .helix { height: clamp(27rem, calc(100svh - 18rem), 42rem); }
+.helix-crown { display: block; width: min(100%, 26rem); margin-inline: auto; }
+.js .helix-crown { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: auto; height: 70%; max-width: 82%; object-fit: contain; z-index: 50; pointer-events: none; }
+.strand { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.js .strand { display: block; }
+.strand.back { z-index: 1; }
+.strand.front { z-index: 55; }
+.orbit { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.node { width: var(--card); text-align: left; }
+.js .node { position: absolute; top: 50%; left: 50%; margin: 0; will-change: transform; }
+.node a { display: block; background: var(--surface); border: 1px solid var(--link); color: var(--text); text-decoration: none; box-shadow: 0 0 1.5rem rgb(0 0 0 / .8); }
+.node img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.node .info { display: block; padding: .3rem .5rem .45rem; }
+.node .title { display: block; font-family: var(--display); font-weight: 600; line-height: 1.15; font-size: clamp(.9rem, 2vw, 1.15rem); }
+.node .status::before { width: .45rem; height: .45rem; }
+.node .status { margin: 0; font-size: .75rem; gap: .4rem; font-weight: 400; color: var(--muted); }
+html:not(.js) .node.copy { display: none; }
+
+/* CAUTION tapes: the strips stay put, the words travel along them */
+.tapes { position: relative; height: clamp(11rem, 24vw, 19rem); overflow: hidden; background: #000; }
+.tape { position: absolute; left: -10%; width: 120%; top: calc(50% - 1.75rem); height: 3.5rem; overflow: hidden; background-color: var(--tape); color: #000; box-shadow: 0 .6rem 1.4rem rgb(0 0 0 / .85); display: flex; align-items: center; }
+.tape.one { rotate: 4.5deg; }
+.tape.two { rotate: -4.5deg; }
+.tape::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, #000 1px, transparent 1.6px), radial-gradient(circle, #000 .8px, transparent 1.4px), radial-gradient(circle, rgb(0 0 0 / .7) 1.4px, transparent 2px);
+  background-size: 37px 23px, 19px 31px, 83px 47px; background-position: 3px 5px, 11px 13px, 29px 7px; opacity: .55; }
+.tape-run { display: flex; flex: none; width: max-content; animation: tape 40s linear infinite; }
+.tape.two .tape-run { animation-duration: 32s; }
+.tape-run span { flex: none; padding-inline: 1.1rem; font: 900 1.9rem/1 var(--body); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+@keyframes tape { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.motion-paused .tape-run { animation-play-state: paused; }
+@media (max-width: 40rem) { .tape { height: 2.6rem; top: calc(50% - 1.3rem); } .tape.one { rotate: 11deg; } .tape.two { rotate: -11deg; } .tape-run span { font-size: 1.35rem; } }
 
 /* project cards: framed like an engraved plate */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.75rem; padding: 0; margin: 0; list-style: none; }

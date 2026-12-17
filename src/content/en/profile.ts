@@ -1,12 +1,12 @@
 // YOUR PROFILE TEXT (English). Replace everything marked [ADD].
 export const profile = {
-  name: 'Your Name [ADD]',
+  name: 'Bharat Chandrakant Wagh',
   headline: 'I build useful software and show how it was made.',
   positioning: 'Your one-line positioning goes here: who you help and what you build. [ADD]',
 
-  // Put your photo in src/assets/photo/ and write its file name here, e.g. 'me.jpg'. [ADD]
-  photoFile: '',
-  photoAlt: 'Portrait of Your Name [ADD]',
+  // Your photo lives in src/assets/photo/ and this is its file name.
+  photoFile: 'bharat.jpg',
+  photoAlt: 'Portrait of Bharat Chandrakant Wagh',
 
   whatIDo: [
     { title: 'Build products', text: 'I turn a rough idea into something people can try. [ADD] your example.' },

@@ -3,10 +3,10 @@
 Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 
 ## `src\content\en\profile.ts`
-- [ ] Your name
+- [x] Your name
 - [ ] Headline (a suggestion is filled in; make sure it is true for you)
 - [ ] One-line positioning
-- [ ] Photo file name and photo description
+- [x] Photo (swap in the original file if you have it)
 - [ ] "What I do": 3 blocks
 - [ ] Story: role or studies, why you started, current focus, what matters, one personal detail
 - [ ] Skills: languages, tools, strengths
@@ -34,8 +34,8 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [ ] Replace or delete the 2 sample posts (their dates are samples too)
 
 ## Legal pages (`src\content\legal\en\`)
-- [ ] Privacy: date, name, city and state, how long messages are kept, response days
-- [ ] Terms: date, name, city for courts
+- [ ] Privacy: date, city and state, how long messages are kept, response days
+- [ ] Terms: date, city for courts
 - [ ] Disclaimer: date
 
 ## Other

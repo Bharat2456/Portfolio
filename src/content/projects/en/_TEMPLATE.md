@@ -3,7 +3,7 @@ title: "My Product [ADD]"
 summary: "[ADD] One line that says what My Product does and for whom."
 status: live          # live, beta, soon or prototype
 tech: ["[ADD] Tech A", "[ADD] Tech B"]
-featured: false       # true = shown on the home page
+featured: true        # true = circles the crown on the home page
 order: 10             # smaller number = shown first
 thumbnail: ../../../assets/screenshots/my-product/thumbnail.svg
 thumbnailAlt: "Placeholder thumbnail for My Product"

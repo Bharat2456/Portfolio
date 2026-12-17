@@ -10,7 +10,7 @@ A portfolio that shows projects, writing and community links. It does not sell a
 
 ## Ownership
 
-The text, screenshots, videos and product designs shown here belong to Your Name [ADD] unless stated otherwise. Please do not copy or reuse them without permission. Short quotes with a link back are fine.
+The text, screenshots, videos and product designs shown here belong to Bharat Chandrakant Wagh unless stated otherwise. Please do not copy or reuse them without permission. Short quotes with a link back are fine.
 
 ## Accuracy
 

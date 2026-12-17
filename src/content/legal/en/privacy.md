@@ -4,7 +4,7 @@ updated: "[ADD: date you publish]"
 ---
 This notice explains what personal data this website collects and why. It is written with India's Digital Personal Data Protection Act, 2023 (DPDP Act) in mind.
 
-**Who is responsible:** Your Name [ADD], [ADD: city, state], India. To reach me about your data, use the [contact form](/contact/) and start your message with "Privacy".
+**Who is responsible:** Bharat Chandrakant Wagh, [ADD: city, state], India. To reach me about your data, use the [contact form](/contact/) and start your message with "Privacy".
 
 ## What I collect and why
 
@@ -31,7 +31,7 @@ These companies may process data outside India.
 
 ## Cookies and tracking
 
-This website sets no tracking cookies and runs no analytics. If you switch between light and dark mode, your choice is saved in your own browser so it stays. It is never sent to me.
+This website sets no tracking cookies and runs no analytics.
 
 ## How long I keep it
 

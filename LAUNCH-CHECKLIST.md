@@ -7,7 +7,7 @@
 - [ ] `npm.cmd run build` and then `npm.cmd run check-links` pass
 
 ## Privacy and legal
-- [ ] Privacy page names you and matches what you really collect
+- [ ] Privacy page matches what you really collect
 - [ ] Retention period and reply days are filled in
 - [ ] Disclaimer page is live; finance projects show the notice
 - [ ] You know how you will delete someone's data if asked (Formspree dashboard and your inbox)
@@ -20,7 +20,7 @@
 - [ ] Delete your test entries
 
 ## Mobile
-- [ ] Open the live site on your phone: menu, filters, screenshots, video, both colour modes
+- [ ] Open the live site on your phone: menu, spiral, tapes, filters, screenshots, video
 - [ ] No sideways scrolling
 
 ## Share preview

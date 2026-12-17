@@ -1,6 +1,6 @@
 # Builder portfolio
 
-Your portfolio website with a light community layer. Black and crimson, taken from your crown image.
+Your portfolio website with a light community layer. Dark theme only: black and crimson, taken from your crown image.
 Everything marked **[ADD]** is a placeholder for you to replace.
 
 Also read: `PLACEHOLDERS.md` (what to fill in) and `LAUNCH-CHECKLIST.md` (before you share the link).
@@ -53,7 +53,7 @@ If your text has an apostrophe, keep double quotes around it: `"I'm learning"`.
 | Button and menu words | `src\i18n\ui.ts` |
 | Privacy, Terms, Disclaimer | `src\content\legal\en\` |
 
-**Your photo:** copy it into `src\assets\photo\` (a tall 4:5 photo looks best), then set `photoFile: 'me.jpg'` in `profile.ts`. The name must match exactly, including capital letters.
+**Your photo:** it is in `src\assets\photo\bharat.jpg`, cleaned up from your screenshot. If you have the original picture, it will look sharper: copy it into the same folder (a tall 4:5 photo looks best) and set `photoFile` in `profile.ts` to its exact name.
 
 **Find what is left:** `npm.cmd run placeholders`
 
@@ -73,7 +73,7 @@ notepad src\content\projects\en\my-product.md
 The copied pictures are stand-ins so the site keeps working. In Notepad:
 
 - `status`: `live`, `beta`, `soon` or `prototype`.
-- `featured: true` puts it on the home page (the home page shows the first 3 by `order`).
+- `featured: true` makes it circle the crown on the home page. `order` sets the sequence. About 5 to 8 looks best.
 - `financeRelated: true` for anything about stocks or markets. It adds the "not investment advice" notice.
 - `youtubeId`: only the 11 characters after `v=` in the video link. For `https://youtu.be/XXXXXXXXXXX` it is the part after the slash. The video can be "Unlisted", not "Private".
 
@@ -174,8 +174,9 @@ Turn on auto-renew and two-step login on both the registrar and Cloudflare.
 
 The image is engraved regalia: pure black, one arterial red, fine linework, arches, paint drips. The site follows it:
 
-- Hero stays pure black in both modes, so the image has no visible edges.
-- One dripping crimson rule under the hero.
+- One dark theme. The page is pure black, so the image has no visible edges.
+- The crown sits in the centre while your projects circle it on a DNA-shaped helix.
+- Crossing CAUTION tapes after the hero, with the words travelling along them.
 - Framed cards like engraved plates, an arched photo frame like the crown's arches, diamond status marks like its jewels.
 - **Grenze** (a blackletter-influenced serif) for headings, **Source Sans 3** for reading. Both are served from your own site.
 
@@ -194,10 +195,21 @@ Switch in one file: `src\styles\accent.css`.
 
 - **Astro**, not Next.js: your site is mostly pages and writing, so Astro ships very little JavaScript. It builds to plain files that Cloudflare hosts free.
 - **Cloudflare**, not Vercel, because you asked for it.
-- Dark mode by default, to match the image. Visitors can switch to light.
+- Dark theme only, as you asked.
+- The tapes are drawn by the site itself, not taken from stock photos, so there is no licence problem.
 - Formspree, because it needs no secret key in your code.
 - No analytics.
 - Community platform names are generic until you tell me which you use.
+
+## The spiral and the tapes
+
+| Change | Where |
+| --- | --- |
+| Spiral speed | `SECONDS_PER_LOOP` in `src\lib\spiral.js` (bigger is slower) |
+| Tape speed | the two durations (`40s`, `32s`) next to `.tape-run` in `src\styles\global.css` |
+| Tape word | `cautionWord` in `src\i18n\ui.ts` |
+
+The spiral pauses when the mouse is over a card, and there is a "Pause motion" button. Visitors whose computer asks for reduced motion see it still. With fewer than 5 projects, cards are repeated so the spiral does not look empty.
 
 ## Adding Marathi or Hindi later
 

@@ -3,9 +3,9 @@
 const en = {
   navHome: 'Home', navProjects: 'Projects', navAbout: 'About', navCommunity: 'Community',
   navUpdates: 'Build log', navContact: 'Contact', menu: 'Menu', skip: 'Skip to content',
-  theme: 'Switch light or dark mode',
+  pause: 'Pause motion', play: 'Play motion', orbit: 'My projects, circling the crown', cautionWord: 'Caution!',
   seeWork: 'See my work', talk: 'Talk to me',
-  featured: 'Featured work', allProjects: 'View all projects', whatIDo: 'What I do',
+  whatIDo: 'What I do',
   latest: 'Latest updates', allUpdates: 'Read the build log',
   projectsTitle: 'Projects', projectsIntro: 'Everything I am building, with its honest status.',
   status: 'Status', tech: 'Tech', all: 'All', showing: 'Projects shown:', noMatch: 'No project matches these filters. Choose "All" to reset.',
