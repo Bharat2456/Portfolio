@@ -1,6 +1,6 @@
 // Water-ripple reveal. Touch or move over the crown and ripples spread out;
-// where you have touched, your photo (with no background) is painted in and stays
-// while you keep moving, then fades slowly once you stop.
+// every touch spreads like a ripple in water and shows your photo (with no background) inside it,
+// then fades away on its own. A sweep leaves a soft, short-lived trail.
 const holo = document.querySelector('[data-holo]');
 const stage = document.querySelector('[data-orbit]');
 const canvas = holo?.querySelector('canvas');
@@ -39,6 +39,8 @@ if (holo && stage && gl) {
       vec2 pu = (suv - uRect.xy) / uRect.zw;
       vec4 me = texture2D(uMe, clamp(pu, 0.0, 1.0));
       me *= step(0.0, pu.x) * step(pu.x, 1.0) * step(0.0, pu.y) * step(pu.y, 1.0);
+      // melt the photo's cut edges (bottom and sides) into the dark
+      me *= smoothstep(0.0, 0.2, pu.y) * smoothstep(0.0, 0.08, pu.x) * smoothstep(0.0, 0.08, 1.0 - pu.x);
       vec4 col = me * mask + crown * (1.0 - mask * me.a);
       // hologram look: fine scan lines and a slow bright band, kept off the photo
       float holo = 1.0 - mask * me.a * 0.85;
@@ -70,19 +72,39 @@ if (holo && stage && gl) {
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return t;
   };
 
   // The reveal itself is painted into a small picture that remembers where you have been.
-  const MW = 96, MH = 100, HOLD = 2500, FADE = 4500;
+  const MW = 96, MH = 100, SHOW = 1.9; // each ripple lives about 2 seconds
   const mc = document.createElement('canvas'); mc.width = MW; mc.height = MH;
   const mx = mc.getContext('2d');
-  let lastPaint = -1e9, maskLive = false;
+  const blobs = [];
+  let maskLive = false;
   const paint = (u, v) => {
-    const x = u * MW, y = (1 - v) * MH, r = MH * 0.22;
-    const g = mx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.6, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    mx.globalCompositeOperation = 'lighter'; mx.fillStyle = g; mx.fillRect(x - r, y - r, r * 2, r * 2);
-    lastPaint = performance.now(); maskLive = true; dirty = true;
+    blobs.push({ u, v, t: performance.now() });
+    if (blobs.length > 90) blobs.shift();
+    maskLive = true; dirty = true;
+  };
+  // Every ripple grows from a small drop, holds for a moment, then fades on its own.
+  const drawMask = (now) => {
+    mx.globalCompositeOperation = 'source-over';
+    mx.clearRect(0, 0, MW, MH);
+    mx.globalCompositeOperation = 'lighter';
+    for (let i = blobs.length - 1; i >= 0; i--) {
+      const b = blobs[i], age = (now - b.t) / 1000;
+      if (age > SHOW) { blobs.splice(i, 1); continue; }
+      const grow = 1 - Math.pow(1 - Math.min(1, age / 0.7), 3);
+      const k = age < 0.45 ? 1 : 1 - (age - 0.45) / (SHOW - 0.45);
+      const alpha = k * k * (3 - 2 * k);
+      const x = b.u * MW, y = (1 - b.v) * MH, r = MH * (0.1 + 0.2 * grow);
+      const g = mx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(255,255,255,${alpha})`);
+      g.addColorStop(0.55, `rgba(255,255,255,${alpha * 0.7})`);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      mx.fillStyle = g; mx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    maskLive = blobs.length > 0;
   };
   const spawn = (u, v) => {
     paint(u, v);
@@ -108,7 +130,7 @@ if (holo && stage && gl) {
     const a = gl.getAttribLocation(program, 'a');
     gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     texture(0, crown); texture(1, me);
-    texture(2, mc);
+    const maskTexture = texture(2, mc);
     gl.uniform1i(gl.getUniformLocation(program, 'uMask'), 2);
     const u = (name) => gl.getUniformLocation(program, name);
     gl.uniform1i(u('uCrown'), 0); gl.uniform1i(u('uMe'), 1);
@@ -131,14 +153,13 @@ if (holo && stage && gl) {
       const paused = reduced || document.documentElement.classList.contains('motion-paused');
       if (!paused) band += (now - last) / 1000;
       last = now;
-      if (maskLive) {
-        const idle = performance.now() - lastPaint;
-        if (idle > HOLD) { mx.globalCompositeOperation = 'destination-out'; mx.fillStyle = 'rgba(0,0,0,0.02)'; mx.fillRect(0, 0, MW, MH); }
-        if (idle > HOLD + FADE) { maskLive = false; mx.clearRect(0, 0, MW, MH); }
-        dirty = true;
-      }
+      if (maskLive) { drawMask(performance.now()); dirty = true; }
       if (!visible || !(dirty || busy() || !paused)) return;
-      if (maskLive || dirty) texture(2, mc);
+      if (dirty) {
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, maskTexture);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mc);
+      }
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(u('uT'), (performance.now() - start) / 1000);
       gl.uniform1f(u('uBand'), band);
@@ -174,7 +195,7 @@ if (holo && stage && gl) {
     if (!p.inside) { prev = null; return; }
     // Paint along the path, so a quick sweep leaves no gaps.
     if (prev) {
-      const steps = Math.ceil(Math.hypot(p.u - prev.u, p.v - prev.v) / 0.04);
+      const steps = Math.ceil(Math.hypot(p.u - prev.u, p.v - prev.v) / 0.05);
       for (let i = 1; i <= steps; i++) paint(prev.u + ((p.u - prev.u) * i) / steps, prev.v + ((p.v - prev.v) * i) / steps);
     } else paint(p.u, p.v);
     prev = { u: p.u, v: p.v };
