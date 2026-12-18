@@ -8,8 +8,10 @@ export const site = {
   contactFormId: '',
   signupFormId: '',
 
-  // Your LinkedIn profile address [ADD]
-  linkedin: '',
+  // Your LinkedIn and GitHub profile addresses. Your email address is deliberately NOT here:
+  // it goes only into your Formspree account, so it never appears in the website or on GitHub.
+  linkedin: 'https://www.linkedin.com/in/bharat-wagh-96b3082a8/',
+  github: 'https://github.com/Bharat2456',
 
   // Community join links. Empty = "coming soon". [ADD]
   community: [

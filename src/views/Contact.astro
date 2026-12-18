@@ -17,6 +17,7 @@ const t = useUI(lang);
       {site.linkedin
         ? <a class="btn ghost" href={site.linkedin} rel="noopener noreferrer me">{t.linkedin}</a>
         : <button class="btn" type="button" disabled><T text={t.linkedinMissing} /></button>}
+      {site.github && <a class="btn ghost" href={site.github} rel="noopener noreferrer me">{t.github}</a>}
     </div>
     <div class="section"><ContactForm lang={lang} /></div>
   </div>

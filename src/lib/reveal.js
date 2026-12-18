@@ -1,5 +1,6 @@
 // Water-ripple reveal. Touch or move over the crown and ripples spread out;
-// inside them, your photo (with no background) shows through, then fades away.
+// where you have touched, your photo (with no background) is painted in and stays
+// while you keep moving, then fades slowly once you stop.
 const holo = document.querySelector('[data-holo]');
 const stage = document.querySelector('[data-orbit]');
 const canvas = holo?.querySelector('canvas');
@@ -16,7 +17,7 @@ if (holo && stage && gl) {
   const vertex = `attribute vec2 a; varying vec2 vUv; void main(){ vUv = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }`;
   const fragment = `precision highp float;
     varying vec2 vUv;
-    uniform sampler2D uCrown, uMe;
+    uniform sampler2D uCrown, uMe, uMask;
     uniform float uT, uBand, uAspect, uLines;
     uniform vec3 uR[${MAX}];
     uniform vec4 uRect;
@@ -30,10 +31,9 @@ if (holo && stage && gl) {
           float wave = sin(x * 60.0) * exp(-x * x * 180.0) * exp(-age * 0.9);
           off += (d / (dist + 0.001)) * wave * 0.012 * vec2(1.0 / uAspect, 1.0);
           glint += abs(wave);
-          float rad = min(0.05 + front * 1.15, 0.30);
-          mask = max(mask, (1.0 - smoothstep(rad * 0.5, rad, dist)) * (1.0 - smoothstep(1.6, 3.8, age)));
         }
       }
+      mask = smoothstep(0.04, 0.55, texture2D(uMask, uv).r);
       vec2 suv = uv + off;
       vec4 crown = texture2D(uCrown, suv);
       vec2 pu = (suv - uRect.xy) / uRect.zw;
@@ -72,7 +72,20 @@ if (holo && stage && gl) {
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   };
 
+  // The reveal itself is painted into a small picture that remembers where you have been.
+  const MW = 96, MH = 100, HOLD = 2500, FADE = 4500;
+  const mc = document.createElement('canvas'); mc.width = MW; mc.height = MH;
+  const mx = mc.getContext('2d');
+  let lastPaint = -1e9, maskLive = false;
+  const paint = (u, v) => {
+    const x = u * MW, y = (1 - v) * MH, r = MH * 0.22;
+    const g = mx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.6, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    mx.globalCompositeOperation = 'lighter'; mx.fillStyle = g; mx.fillRect(x - r, y - r, r * 2, r * 2);
+    lastPaint = performance.now(); maskLive = true; dirty = true;
+  };
   const spawn = (u, v) => {
+    paint(u, v);
     ripples.set([u, v, (performance.now() - start) / 1000], next * 3);
     next = (next + 1) % MAX;
     dirty = true;
@@ -95,6 +108,8 @@ if (holo && stage && gl) {
     const a = gl.getAttribLocation(program, 'a');
     gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     texture(0, crown); texture(1, me);
+    texture(2, mc);
+    gl.uniform1i(gl.getUniformLocation(program, 'uMask'), 2);
     const u = (name) => gl.getUniformLocation(program, name);
     gl.uniform1i(u('uCrown'), 0); gl.uniform1i(u('uMe'), 1);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -116,7 +131,14 @@ if (holo && stage && gl) {
       const paused = reduced || document.documentElement.classList.contains('motion-paused');
       if (!paused) band += (now - last) / 1000;
       last = now;
+      if (maskLive) {
+        const idle = performance.now() - lastPaint;
+        if (idle > HOLD) { mx.globalCompositeOperation = 'destination-out'; mx.fillStyle = 'rgba(0,0,0,0.02)'; mx.fillRect(0, 0, MW, MH); }
+        if (idle > HOLD + FADE) { maskLive = false; mx.clearRect(0, 0, MW, MH); }
+        dirty = true;
+      }
       if (!visible || !(dirty || busy() || !paused)) return;
+      if (maskLive || dirty) texture(2, mc);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(u('uT'), (performance.now() - start) / 1000);
       gl.uniform1f(u('uBand'), band);
@@ -133,7 +155,7 @@ if (holo && stage && gl) {
   }).catch(() => { /* the plain crown picture stays */ });
 
   // Pointer: ripples where the cursor or finger is, and a gentle tilt for the hologram.
-  let lastX = -99, lastY = -99, lastTime = 0;
+  let lastX = -99, lastY = -99, lastTime = 0, prev = null;
   const point = (event) => {
     const box = canvas.getBoundingClientRect();
     const u = (event.clientX - box.left) / box.width, v = 1 - (event.clientY - box.top) / box.height;
@@ -149,13 +171,20 @@ if (holo && stage && gl) {
       holo.style.setProperty('--ry', `${((p.u - 0.5) * 10).toFixed(2)}deg`);
       holo.style.setProperty('--rx', `${((p.v - 0.5) * 6).toFixed(2)}deg`);
     }
-    if (!p.inside) return;
+    if (!p.inside) { prev = null; return; }
+    // Paint along the path, so a quick sweep leaves no gaps.
+    if (prev) {
+      const steps = Math.ceil(Math.hypot(p.u - prev.u, p.v - prev.v) / 0.04);
+      for (let i = 1; i <= steps; i++) paint(prev.u + ((p.u - prev.u) * i) / steps, prev.v + ((p.v - prev.v) * i) / steps);
+    } else paint(p.u, p.v);
+    prev = { u: p.u, v: p.v };
     const now = performance.now();
     if (now - lastTime < 90 || Math.hypot(event.clientX - lastX, event.clientY - lastY) < 14) return;
     lastTime = now; lastX = event.clientX; lastY = event.clientY;
     spawn(p.u, p.v);
   });
-  stage.addEventListener('pointerleave', () => { holo.style.setProperty('--ry', '0deg'); holo.style.setProperty('--rx', '0deg'); });
+  stage.addEventListener('pointerleave', () => {
+    prev = null; holo.style.setProperty('--ry', '0deg'); holo.style.setProperty('--rx', '0deg'); });
   document.querySelector('[data-reveal-btn]')?.addEventListener('click', () => { spawn(0.5, 0.78); setTimeout(() => spawn(0.45, 0.6), 250); });
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; dirty = true; }).observe(stage);
 }

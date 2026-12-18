@@ -20,7 +20,7 @@ const en = {
   communityTitle: 'Community', whatItIs: 'What it is', whoFor: 'Who it is for', rules: 'Rules', join: 'Join',
   comingSoon: 'coming soon',
   contactTitle: 'Talk to me', contactIntro: 'Send a message with the form, or find me on LinkedIn.',
-  reply: 'Expected reply time:', linkedin: 'Message me on LinkedIn', linkedinMissing: 'LinkedIn: [ADD link]',
+  reply: 'Expected reply time:', linkedin: 'Message me on LinkedIn', github: 'See my code on GitHub', linkedinMissing: 'LinkedIn: [ADD link]',
   updatesTitle: 'Build log', updatesIntro: 'Short notes on what I am building and what I am learning.',
   name: 'Name', email: 'Email', message: 'Message', send: 'Send message', subscribe: 'Get updates',
   signupTitle: 'Get updates', signupText: 'An occasional email when I ship something. Ask to be removed any time.',

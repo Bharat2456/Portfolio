@@ -19,7 +19,8 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [ ] Website address
 - [ ] Contact form ID
 - [ ] Sign-up form ID
-- [ ] LinkedIn address
+- [x] LinkedIn address (done)
+- [x] GitHub address (done)
 - [ ] Community platform names and links (may stay empty, showing "coming soon")
 
 ## Each product (`src\content\projects\en\`): One, Two, Three

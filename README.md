@@ -100,7 +100,7 @@ Set the title, date (`YYYY-MM-DD`) and summary, then write below the second `---
 
 ## 6. Connect the forms (Formspree)
 
-1. Sign up at <https://formspree.io> and verify your email.
+1. Sign up at <https://formspree.io> with your email address and verify it. Messages from your forms are sent to that address. Your email is never written into the website, so spammers cannot collect it from the page or from GitHub.
 2. Create two forms: "Contact" and "Updates".
 3. Each form has an address like `https://formspree.io/f/abcdwxyz`. The last part is the form ID.
 4. Put them in `src\site.config.ts` as `contactFormId` and `signupFormId`.

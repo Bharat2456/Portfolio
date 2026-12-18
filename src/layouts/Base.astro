@@ -7,6 +7,7 @@ import '../styles/global.css';
 import T from '../components/T.astro';
 import { useUI, defaultLang } from '../i18n/ui';
 import { profiles, localPath } from '../lib/content';
+import { site } from '../site.config';
 const { title, description, lang = defaultLang, noindex = false } = Astro.props;
 const t = useUI(lang);
 const me = profiles[lang];
@@ -59,6 +60,8 @@ const here = (href) => href === '/' ? Astro.url.pathname === localPath(lang, '/'
         <li><a href={localPath(lang, '/privacy/')}>{t.privacy}</a></li>
         <li><a href={localPath(lang, '/terms/')}>{t.terms}</a></li>
         <li><a href={localPath(lang, '/disclaimer/')}>{t.disclaimer}</a></li>
+        {site.linkedin && <li><a href={site.linkedin} rel="noopener noreferrer me">LinkedIn</a></li>}
+        {site.github && <li><a href={site.github} rel="noopener noreferrer me">GitHub</a></li>}
       </ul>
       <p>© {new Date().getFullYear()} <T text={me.name} /></p>
     </div>
