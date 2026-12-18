@@ -4,6 +4,8 @@ import '@fontsource/grenze/latin-700.css';
 import '@fontsource-variable/source-sans-3/wght.css';
 import '../styles/accent.css';
 import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 import T from '../components/T.astro';
 import { useUI, defaultLang } from '../i18n/ui';
 import { profiles, localPath } from '../lib/content';
@@ -46,7 +48,7 @@ const here = (href) => href === '/' ? Astro.url.pathname === localPath(lang, '/'
   <a class="skip" href="#main">{t.skip}</a>
   <header class="site-head">
     <div class="wrap">
-      <a class="brand" href={localPath(lang, '/')}><T text={me.name} /></a>
+      <a class="brand" href={localPath(lang, '/')}><Image class="brand-logo" src={logo} alt="" width={40} height={38} widths={[40, 80]} sizes="40px" loading="eager" /><T text={me.name} /></a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav">{t.menu}</button>
       <nav class="nav" id="nav" aria-label={t.menu}>
         <ul>{nav.map(([href, label]) => <li><a href={localPath(lang, href)} aria-current={here(href) ? 'page' : undefined}>{label}</a></li>)}</ul>

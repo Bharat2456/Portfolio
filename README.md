@@ -175,6 +175,7 @@ Turn on auto-renew and two-step login on both the registrar and Cloudflare.
 The image is engraved regalia: pure black, one arterial red, fine linework, arches, paint drips. The site follows it:
 
 - One dark theme. The page is pure black, so the image has no visible edges.
+- Your crown (background removed) is also the logo: top-left of every page, the browser-tab icon and the phone home-screen icon. Replace `src/assets/logo.png`, `public/logo.png`, `public/favicon.png` and `public/apple-touch-icon.png` to change it.
 - A hologram crown in the centre. Your name and your projects travel on a ring behind it, from right to left: large at the sides, smaller as they pass behind the crown.
 - Touch or move over the crown (cursor or finger) and water-like ripples reveal your photo, without its background. Each ripple fades by itself after about two seconds, so the crown always returns on its own. (To change the time, edit `SHOW` in `src/lib/reveal.js`.)
 - Six crossing CAUTION tapes after the hero. The words travel along each tape, and every other tape runs the opposite way.
