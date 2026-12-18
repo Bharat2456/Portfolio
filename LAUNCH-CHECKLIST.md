@@ -20,7 +20,7 @@
 - [ ] Delete your test entries
 
 ## Mobile
-- [ ] Open the live site on your phone: menu, spiral, tapes, filters, screenshots, video
+- [ ] Open the live site on your phone: menu, crown ripple reveal by touch, ring, tapes, filters, screenshots, video
 - [ ] No sideways scrolling
 
 ## Share preview

@@ -175,8 +175,10 @@ Turn on auto-renew and two-step login on both the registrar and Cloudflare.
 The image is engraved regalia: pure black, one arterial red, fine linework, arches, paint drips. The site follows it:
 
 - One dark theme. The page is pure black, so the image has no visible edges.
-- The crown sits in the centre while your projects circle it on a DNA-shaped helix.
-- Crossing CAUTION tapes after the hero, with the words travelling along them.
+- A hologram crown in the centre. Your name and your projects travel on a ring behind it, from right to left: large at the sides, smaller as they pass behind the crown.
+- Touch or move over the crown (cursor or finger) and water ripples reveal your photo, without its background, then fade.
+- Six crossing CAUTION tapes after the hero. The words travel along each tape, and every other tape runs the opposite way.
+- Your photo sits in a red sci-fi frame in the "What I do" section.
 - Framed cards like engraved plates, an arched photo frame like the crown's arches, diamond status marks like its jewels.
 - **Grenze** (a blackletter-influenced serif) for headings, **Source Sans 3** for reading. Both are served from your own site.
 
@@ -201,15 +203,23 @@ Switch in one file: `src\styles\accent.css`.
 - No analytics.
 - Community platform names are generic until you tell me which you use.
 
-## The spiral and the tapes
+## The ring, the reveal and the tapes
 
 | Change | Where |
 | --- | --- |
-| Spiral speed | `SECONDS_PER_LOOP` in `src\lib\spiral.js` (bigger is slower) |
-| Tape speed | the two durations (`40s`, `32s`) next to `.tape-run` in `src\styles\global.css` |
+| Ring speed (bigger is faster) | `SPEED` in `src\lib\orbit.js` |
+| How much of the ring shows | `ARC` in `src\lib\orbit.js` |
+| Tape speed | the `--s` values (`44s`, `36s` ...) near `.tape.t1` in `src\styles\global.css` |
 | Tape word | `cautionWord` in `src\i18n\ui.ts` |
+| Your photo in the reveal | `src\assets\photo\cutout.png` (a picture of you with a transparent background) |
+| Your photo in the red frame | `src\assets\photo\bharat.jpg` |
 
-The spiral pauses when the mouse is over a card, and there is a "Pause motion" button. Visitors whose computer asks for reduced motion see it still. With fewer than 5 projects, cards are repeated so the spiral does not look empty.
+- The ring pauses when the mouse is over a project, and there is a "Pause motion" button.
+- Visitors whose computer asks for reduced motion see the ring still. The reveal still works when they touch the crown.
+- With fewer than 6 projects, cards repeat so the ring does not look empty.
+- If a phone or browser cannot do WebGL, the plain crown picture stays and nothing breaks.
+- Keyboard users: Tab to a project and it moves into clear view. A hidden "Reveal my photo" button appears when you Tab to it.
+- To change your photo later, make a new background-free PNG (for example with remove.bg), save it as `cutout.png`, and replace `bharat.jpg` too.
 
 ## Adding Marathi or Hindi later
 

@@ -56,49 +56,76 @@ html:not(.js) .js-only { display: none; }
 .btn[disabled] { background: transparent; color: var(--muted); border: 1px dashed var(--line); cursor: not-allowed; filter: none; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 
-/* hero: crown in the centre, projects spiralling round it */
-.hero { background: #000; padding-block: 1rem 2rem; text-align: center; overflow: hidden; }
-.hero-name { font-family: var(--display); font-size: clamp(1.35rem, 3vw, 1.75rem); color: var(--link); margin: 0 auto; }
-.hero h1 { font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 600; margin: .75rem auto .35rem; max-width: 48ch; }
+/* hero: a hologram crown, with a ring of letters and projects passing behind it */
+.hero { background: #000; padding-block: .25rem 2rem; text-align: center; overflow: hidden; }
+.hero h1 { font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 600; margin: .5rem auto .35rem; max-width: 48ch; }
 .hero-line { color: var(--muted); margin-inline: auto; }
 .hero .actions { justify-content: center; margin-top: 1rem; }
 .btn.quiet { background: transparent; border-color: var(--line); color: var(--muted); }
 html:not(.js) .btn.quiet { display: none; }
+.focus-show:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.focus-show:focus { position: absolute; z-index: 20; left: 50%; bottom: 1.5rem; translate: -50% 0; }
 
-.helix { position: relative; isolation: isolate; max-width: 62rem; margin-inline: auto; --card: clamp(6.5rem, min(17vw, 20svh), 11rem); }
-@media (max-width: 40rem) { .helix { --card: clamp(5.5rem, 24vw, 8rem); } }
-.js .helix { height: clamp(27rem, calc(100svh - 18rem), 42rem); }
-.helix-crown { display: block; width: min(100%, 26rem); margin-inline: auto; }
-.js .helix-crown { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: auto; height: 70%; max-width: 82%; object-fit: contain; z-index: 50; pointer-events: none; }
-.strand { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.js .strand { display: block; }
-.strand.back { z-index: 1; }
-.strand.front { z-index: 55; }
-.orbit { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-.node { width: var(--card); text-align: left; }
-.js .node { position: absolute; top: 50%; left: 50%; margin: 0; will-change: transform; }
+.stage { position: relative; container-type: inline-size; width: 100%; max-width: 90rem; margin-inline: auto; isolation: isolate; touch-action: pan-y; }
+.js .stage { height: clamp(27rem, calc(100svh - 17rem), 40rem); }
+.orbit3d { perspective: 900px; perspective-origin: 50% 40%; }
+.js .orbit3d { position: absolute; inset: 0; z-index: 1; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+.ring { margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
+.js .ring { position: absolute; inset: 0; pointer-events: none; }
+html:not(.js) .ring { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; margin-bottom: 1rem; }
+html:not(.js) .names { display: none; }
+html:not(.js) .names .space, html:not(.js) .names .sep, html:not(.js) .node.copy { display: none; }
+.ch { font: 700 clamp(1.5rem, 3.6cqw, 3rem) / 1 var(--display); color: #fff; letter-spacing: .02em;
+  text-shadow: 1px 1px 0 #d9d2d0, 2px 2px 0 #a89c9a, 3px 3px 0 #6e6361, 5px 8px 12px rgb(0 0 0 / .85), 0 0 24px rgb(184 15 25 / .35); }
+.ch.sep { color: var(--accent-on-dark); font-size: .6em; text-shadow: 0 0 14px rgb(184 15 25 / .8); }
+.space { display: inline-block; width: .5em; font-size: clamp(1.5rem, 3.6cqw, 3rem); }
+.js .ch, .js .space, .js .node { position: absolute; left: 50%; top: 50%; margin: 0; will-change: transform, opacity; }
+.js .names .ch, .js .names .space { white-space: pre; }
+
+.node { width: clamp(5.8rem, 12cqw, 10rem); text-align: left; pointer-events: auto; }
 .node a { display: block; background: var(--surface); border: 1px solid var(--link); color: var(--text); text-decoration: none; box-shadow: 0 0 1.5rem rgb(0 0 0 / .8); }
 .node img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .node .info { display: block; padding: .3rem .5rem .45rem; }
-.node .title { display: block; font-family: var(--display); font-weight: 600; line-height: 1.15; font-size: clamp(.9rem, 2vw, 1.15rem); }
+.node .title { display: block; font-family: var(--display); font-weight: 600; line-height: 1.15; font-size: clamp(.85rem, 1.9cqw, 1.1rem); }
 .node .status::before { width: .45rem; height: .45rem; }
 .node .status { margin: 0; font-size: .75rem; gap: .4rem; font-weight: 400; color: var(--muted); }
-html:not(.js) .node.copy { display: none; }
 
-/* CAUTION tapes: the strips stay put, the words travel along them */
-.tapes { position: relative; height: clamp(11rem, 24vw, 19rem); overflow: hidden; background: #000; }
-.tape { position: absolute; left: -10%; width: 120%; top: calc(50% - 1.75rem); height: 3.5rem; overflow: hidden; background-color: var(--tape); color: #000; box-shadow: 0 .6rem 1.4rem rgb(0 0 0 / .85); display: flex; align-items: center; }
-.tape.one { rotate: 4.5deg; }
-.tape.two { rotate: -4.5deg; }
+.holo { position: relative; z-index: 3; margin-inline: auto; width: min(78%, 22rem); aspect-ratio: 900 / 941; pointer-events: none; }
+.js .holo { position: absolute; left: 50%; top: 49%; width: auto; height: 82%; translate: -50% -50%; animation: float 7s ease-in-out infinite; }
+@keyframes float { 50% { translate: -50% calc(-50% - .5rem); } }
+.holo-inner { position: relative; width: 100%; height: 100%; transform: perspective(900px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .25s ease-out; }
+.holo img, .holo canvas { display: block; width: 100%; height: 100%; }
+.holo canvas { position: absolute; inset: 0; }
+.holo.ready .crown-img { visibility: hidden; }
+.holo { filter: drop-shadow(0 0 1.5rem rgb(255 30 40 / .28)); }
+.beam, .base { display: none; }
+.js .beam, .js .base { display: block; position: absolute; z-index: 2; left: 50%; translate: -50% 0; pointer-events: none; }
+.beam { bottom: 8%; width: 58%; height: 78%; background: linear-gradient(to top, transparent, rgb(255 40 50 / .17) 14%, transparent 88%); clip-path: polygon(16% 100%, 84% 100%, 100% 0, 0 0); }
+.base { bottom: 4%; width: 52%; aspect-ratio: 7 / 1; border-radius: 50%; border: 1px solid rgb(255 80 90 / .55); background: radial-gradient(ellipse, rgb(255 40 50 / .45), transparent 70%); box-shadow: 0 0 2rem rgb(255 30 40 / .35); }
+.base::after { content: ''; position: absolute; inset: 22% 14%; border-radius: 50%; border: 1px solid rgb(255 80 90 / .35); }
+.hint { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; margin: 0 auto; text-align: center; font-size: .95rem; color: var(--muted); pointer-events: none; }
+html:not(.js) .hint { display: none; }
+@container (max-width: 40rem) { .js .holo { height: 70%; top: 50%; } .beam { height: 66%; } }
+
+/* CAUTION tapes: the strips stay put, the words travel along them. Every other tape runs the other way. */
+.tapes { position: relative; height: clamp(17rem, 38vw, 31rem); overflow: hidden; background: #000; }
+.tape { --h: 3.2rem; --y: 50%; --r: 0; position: absolute; left: -12%; width: 124%; top: calc(var(--y) - var(--h) / 2); height: var(--h); rotate: calc(var(--r) * 1deg);
+  overflow: hidden; background-color: var(--tape); color: #000; box-shadow: 0 .6rem 1.4rem rgb(0 0 0 / .85); display: flex; align-items: center; }
+.tape.t1 { --y: 16%; --r: 6; --s: 44s; }
+.tape.t2 { --y: 33%; --r: -7; --s: 36s; --h: 2.8rem; }
+.tape.t3 { --y: 52%; --r: 3; --s: 48s; --h: 3.6rem; }
+.tape.t4 { --y: 66%; --r: -5; --s: 33s; }
+.tape.t5 { --y: 82%; --r: 8; --s: 40s; --h: 2.8rem; }
+.tape.t6 { --y: 50%; --r: -13; --s: 52s; --h: 3rem; }
 .tape::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background-image: radial-gradient(circle, #000 1px, transparent 1.6px), radial-gradient(circle, #000 .8px, transparent 1.4px), radial-gradient(circle, rgb(0 0 0 / .7) 1.4px, transparent 2px);
   background-size: 37px 23px, 19px 31px, 83px 47px; background-position: 3px 5px, 11px 13px, 29px 7px; opacity: .55; }
-.tape-run { display: flex; flex: none; width: max-content; animation: tape 40s linear infinite; }
-.tape.two .tape-run { animation-duration: 32s; }
-.tape-run span { flex: none; padding-inline: 1.1rem; font: 900 1.9rem/1 var(--body); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+.tape-run { display: flex; flex: none; width: max-content; animation: tape var(--s) linear infinite; }
+.tape.rev .tape-run { animation-direction: reverse; }
+.tape-run span { flex: none; padding-inline: 1.1rem; font: 900 calc(var(--h) * .55) / 1 var(--body); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
 @keyframes tape { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .motion-paused .tape-run { animation-play-state: paused; }
-@media (max-width: 40rem) { .tape { height: 2.6rem; top: calc(50% - 1.3rem); } .tape.one { rotate: 11deg; } .tape.two { rotate: -11deg; } .tape-run span { font-size: 1.35rem; } }
+@media (max-width: 40rem) { .tape { --h: 2.2rem; rotate: calc(var(--r) * 1.7deg); } .tape.t3 { --h: 2.5rem; } }
 
 /* project cards: framed like an engraved plate */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.75rem; padding: 0; margin: 0; list-style: none; }
@@ -127,6 +154,9 @@ html:not(.js) .node.copy { display: none; }
 @media (max-width: 45rem) { .split { grid-template-columns: 1fr; } }
 .arch { border-radius: 50% 50% 0 0 / 38% 38% 0 0; border: 1px solid var(--link); outline: 1px solid var(--line); outline-offset: 6px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); display: grid; place-items: center; text-align: center; max-width: 18rem; width: 100%; margin: .5rem auto 0; padding: 0; }
 .arch img { width: 100%; height: 100%; object-fit: cover; }
+.framed { position: relative; margin: .5rem auto 0; width: min(100%, 18rem); aspect-ratio: 1129 / 1838; }
+.framed-photo, .framed-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.framed-photo { object-fit: cover; object-position: 50% 12%; -webkit-mask: url(../assets/frame-mask.png) center / 100% 100% no-repeat; mask: url(../assets/frame-mask.png) center / 100% 100% no-repeat; }
 .arch > span { padding: 1rem; color: var(--muted); }
 .plain { list-style: none; padding: 0; margin: 0; }
 .rows > li { border-top: 1px solid var(--line); padding-block: 1.25rem; }

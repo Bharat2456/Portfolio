@@ -1,0 +1,161 @@
+// Water-ripple reveal. Touch or move over the crown and ripples spread out;
+// inside them, your photo (with no background) shows through, then fades away.
+const holo = document.querySelector('[data-holo]');
+const stage = document.querySelector('[data-orbit]');
+const canvas = holo?.querySelector('canvas');
+const gl = canvas?.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+
+if (holo && stage && gl) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MAX = 10, LIFE = 4.6;
+  const ripples = new Float32Array(MAX * 3).fill(-1000);
+  let next = 0, ready = false, dirty = true, visible = true;
+  const start = performance.now();
+  let band = 0, last = start;
+
+  const vertex = `attribute vec2 a; varying vec2 vUv; void main(){ vUv = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }`;
+  const fragment = `precision highp float;
+    varying vec2 vUv;
+    uniform sampler2D uCrown, uMe;
+    uniform float uT, uBand, uAspect, uLines;
+    uniform vec3 uR[${MAX}];
+    uniform vec4 uRect;
+    void main() {
+      vec2 uv = vUv; vec2 off = vec2(0.0); float mask = 0.0; float glint = 0.0;
+      for (int i = 0; i < ${MAX}; i++) {
+        vec3 r = uR[i]; float age = uT - r.z;
+        if (age > 0.0 && age < ${LIFE.toFixed(1)}) {
+          vec2 d = (uv - r.xy) * vec2(uAspect, 1.0); float dist = length(d);
+          float front = age * 0.32; float x = dist - front;
+          float wave = sin(x * 60.0) * exp(-x * x * 180.0) * exp(-age * 0.9);
+          off += (d / (dist + 0.001)) * wave * 0.012 * vec2(1.0 / uAspect, 1.0);
+          glint += abs(wave);
+          float rad = min(0.05 + front * 1.15, 0.30);
+          mask = max(mask, (1.0 - smoothstep(rad * 0.5, rad, dist)) * (1.0 - smoothstep(1.6, 3.8, age)));
+        }
+      }
+      vec2 suv = uv + off;
+      vec4 crown = texture2D(uCrown, suv);
+      vec2 pu = (suv - uRect.xy) / uRect.zw;
+      vec4 me = texture2D(uMe, clamp(pu, 0.0, 1.0));
+      me *= step(0.0, pu.x) * step(pu.x, 1.0) * step(0.0, pu.y) * step(pu.y, 1.0);
+      vec4 col = me * mask + crown * (1.0 - mask * me.a);
+      // hologram look: fine scan lines and a slow bright band, kept off the photo
+      float holo = 1.0 - mask * me.a * 0.85;
+      float scan = 1.0 - 0.1 * (0.5 + 0.5 * sin(uv.y * uLines)) * holo;
+      float b = smoothstep(0.07, 0.0, abs(fract(uBand * 0.12) - uv.y));
+      col.rgb *= scan;
+      col.rgb += vec3(1.0, 0.2, 0.22) * b * 0.2 * col.a * holo;
+      col.rgb += vec3(0.9, 0.3, 0.3) * glint * 0.12 * col.a;
+      gl_FragColor = col;
+    }`;
+
+  const compile = (type, source) => {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source); gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    return shader;
+  };
+  const load = (src) => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = src;
+  });
+  const texture = (unit, image) => {
+    const t = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  };
+
+  const spawn = (u, v) => {
+    ripples.set([u, v, (performance.now() - start) / 1000], next * 3);
+    next = (next + 1) % MAX;
+    dirty = true;
+  };
+  const busy = () => {
+    const now = (performance.now() - start) / 1000;
+    for (let i = 0; i < MAX; i++) if (now - ripples[i * 3 + 2] < LIFE) return true;
+    return false;
+  };
+
+  // Start after the page has loaded, so the first paint stays fast.
+  const afterLoad = () => new Promise((go) => { const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); });
+  afterLoad().then(() => Promise.all([load(canvas.dataset.crown), load(canvas.dataset.me)])).then(([crown, me]) => {
+    const program = gl.createProgram();
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragment));
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(program, 'a');
+    gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    texture(0, crown); texture(1, me);
+    const u = (name) => gl.getUniformLocation(program, name);
+    gl.uniform1i(u('uCrown'), 0); gl.uniform1i(u('uMe'), 1);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    // Your photo fills the full height of the crown picture, centred.
+    const rectWidth = (me.width / me.height) / (crown.width / crown.height);
+    gl.uniform4f(u('uRect'), (1 - rectWidth) / 2, 0, rectWidth, 1);
+
+    const resize = () => {
+      const ratio = Math.min(1.5, devicePixelRatio || 1);
+      const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio);
+      if (!w || !h) return;
+      canvas.width = w; canvas.height = h;
+      gl.viewport(0, 0, w, h);
+      gl.uniform1f(u('uAspect'), w / h);
+      gl.uniform1f(u('uLines'), canvas.clientHeight / 3.2 * Math.PI);
+      dirty = true;
+    };
+    const draw = (now) => {
+      const paused = reduced || document.documentElement.classList.contains('motion-paused');
+      if (!paused) band += (now - last) / 1000;
+      last = now;
+      if (!visible || !(dirty || busy() || !paused)) return;
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(u('uT'), (performance.now() - start) / 1000);
+      gl.uniform1f(u('uBand'), band);
+      gl.uniform3fv(u('uR'), ripples);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      dirty = false;
+      if (!ready) { ready = true; holo.classList.add('ready'); }
+    };
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+    const loop = (now) => { draw(now); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    if (!reduced) setTimeout(() => spawn(0.5, 0.76), 1500); // one hint ripple, over the face
+  }).catch(() => { /* the plain crown picture stays */ });
+
+  // Pointer: ripples where the cursor or finger is, and a gentle tilt for the hologram.
+  let lastX = -99, lastY = -99, lastTime = 0;
+  const point = (event) => {
+    const box = canvas.getBoundingClientRect();
+    const u = (event.clientX - box.left) / box.width, v = 1 - (event.clientY - box.top) / box.height;
+    return { u, v, inside: u >= 0 && u <= 1 && v >= 0 && v <= 1 };
+  };
+  stage.addEventListener('pointerdown', (event) => {
+    const p = point(event);
+    if (p.inside) spawn(p.u, p.v);
+  });
+  stage.addEventListener('pointermove', (event) => {
+    const p = point(event);
+    if (event.pointerType === 'mouse') {
+      holo.style.setProperty('--ry', `${((p.u - 0.5) * 10).toFixed(2)}deg`);
+      holo.style.setProperty('--rx', `${((p.v - 0.5) * 6).toFixed(2)}deg`);
+    }
+    if (!p.inside) return;
+    const now = performance.now();
+    if (now - lastTime < 90 || Math.hypot(event.clientX - lastX, event.clientY - lastY) < 14) return;
+    lastTime = now; lastX = event.clientX; lastY = event.clientY;
+    spawn(p.u, p.v);
+  });
+  stage.addEventListener('pointerleave', () => { holo.style.setProperty('--ry', '0deg'); holo.style.setProperty('--rx', '0deg'); });
+  document.querySelector('[data-reveal-btn]')?.addEventListener('click', () => { spawn(0.5, 0.78); setTimeout(() => spawn(0.45, 0.6), 250); });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; dirty = true; }).observe(stage);
+}

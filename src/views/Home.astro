@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
-import Spiral from '../components/Spiral.astro';
+import Orbit from '../components/Orbit.astro';
+import frame from '../assets/frame.png';
 import Tapes from '../components/Tapes.astro';
 import Signup from '../components/Signup.astro';
 import { useUI } from '../i18n/ui';
@@ -18,9 +19,8 @@ if (me.photoFile && !photo) throw new Error(`Photo not found: src/assets/photo/$
 ---
 <Base lang={lang}>
   <section class="hero">
+    <Orbit projects={circling} lang={lang} name={me.name} />
     <div class="wrap">
-      <p class="hero-name"><T text={me.name} /></p>
-      <Spiral projects={circling} lang={lang} />
       <h1>{me.headline}</h1>
       <p class="hero-line"><T text={me.positioning} /></p>
       <div class="actions">
@@ -36,11 +36,12 @@ if (me.photoFile && !photo) throw new Error(`Photo not found: src/assets/photo/$
     <section class="section" aria-labelledby="what">
       <h2 id="what">{t.whatIDo}</h2>
       <div class="split">
-        <figure class="arch">
-          {photo
-            ? <Image src={photo} alt={me.photoAlt} widths={[288, 576]} sizes="18rem" loading="lazy" />
-            : <span><T text="[ADD] Your photo" /></span>}
-        </figure>
+        {photo
+          ? <figure class="framed">
+              <Image class="framed-photo" src={photo} alt={me.photoAlt} widths={[288, 576]} sizes="18rem" loading="lazy" />
+              <Image class="framed-frame" src={frame} alt="" widths={[288, 576]} sizes="18rem" loading="lazy" />
+            </figure>
+          : <figure class="arch"><span><T text="[ADD] Your photo" /></span></figure>}
         <ul class="plain rows">
           {me.whatIDo.map((w) => <li><h3>{w.title}</h3><p><T text={w.text} /></p></li>)}
         </ul>

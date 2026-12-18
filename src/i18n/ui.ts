@@ -3,7 +3,7 @@
 const en = {
   navHome: 'Home', navProjects: 'Projects', navAbout: 'About', navCommunity: 'Community',
   navUpdates: 'Build log', navContact: 'Contact', menu: 'Menu', skip: 'Skip to content',
-  pause: 'Pause motion', play: 'Play motion', orbit: 'My projects, circling the crown', cautionWord: 'Caution!',
+  pause: 'Pause motion', play: 'Play motion', orbit: 'My projects, passing behind the crown', touch: 'Touch the crown', reveal: 'Reveal my photo', cautionWord: 'Caution!',
   seeWork: 'See my work', talk: 'Talk to me',
   whatIDo: 'What I do',
   latest: 'Latest updates', allUpdates: 'Read the build log',

@@ -6,7 +6,7 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [x] Your name
 - [ ] Headline (a suggestion is filled in; make sure it is true for you)
 - [ ] One-line positioning
-- [x] Photo (swap in the original file if you have it)
+- [x] Photo and cut-out photo (done; replace both if you change your picture)
 - [ ] "What I do": 3 blocks
 - [ ] Story: role or studies, why you started, current focus, what matters, one personal detail
 - [ ] Skills: languages, tools, strengths
