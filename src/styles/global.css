@@ -208,3 +208,29 @@ dialog.lightbox::backdrop { background: rgb(0 0 0 / .9); }
 .prose th, .prose td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Case study extras: facts row, numbers, tour, architecture, decisions */
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 1.25rem 0 0; }
+.meta div { min-width: 6rem; }
+.meta dt { font-size: .85rem; color: var(--muted); }
+.meta dd { margin: 0; }
+.case .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; list-style: none; padding: 1.5rem 0; margin: 0; border-top: 1px solid var(--line); }
+.stats strong { display: block; font-family: var(--font-display, inherit); font-size: 2.4rem; line-height: 1.1; color: var(--accent-on-dark); }
+.stats span { color: var(--muted); font-size: .95rem; }
+.tour .chapter { margin-top: 2.5rem; }
+.tour .chapter:first-of-type { margin-top: 1.5rem; }
+.tour h3, .case h3 { font-size: 1.35rem; margin: 1.75rem 0 .25rem; }
+.tour .screen { margin: 1.5rem 0 0; display: grid; gap: .75rem; }
+.tour .screen a { display: block; border: 1px solid var(--line); }
+.tour .screen img { width: 100%; height: auto; display: block; }
+.tour .screen h4 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.tour .screen figcaption p { margin: .35rem 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .6rem 0 0; }
+.chips li { border: 1px solid var(--line); padding: .05rem .6rem; font-size: .85rem; color: var(--muted); }
+.arch { list-style: none; padding: 0; margin: 1.25rem 0 .5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.25rem; counter-reset: a; }
+.arch li { border: 1px solid var(--line); padding: .75rem 1rem; position: relative; display: grid; }
+.arch li:not(:last-child)::after { content: "\2192"; position: absolute; right: -1.15rem; top: 50%; translate: 0 -50%; color: var(--accent-on-dark); }
+.arch span { color: var(--muted); font-size: .9rem; }
+.decisions dt { font-weight: 700; margin-top: 1rem; }
+.decisions dd { margin: .2rem 0 0; max-width: 62ch; }
+@media (max-width: 52rem) { .arch li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -1.15rem; translate: -50% 0; } }

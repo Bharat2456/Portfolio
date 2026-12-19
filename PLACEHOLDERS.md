@@ -25,7 +25,6 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 
 ## Caelora (`src\content\projects\en\caelora.md`) - added from your pack
 - [ ] "What I learned" is a draft written from the project's decisions: replace it with your own words
-- [ ] Credits: add the open-source project Caelora began from, with its licence (or delete that credit line)
 - [ ] Check the line "I built Caelora with help from Claude" and keep, edit or remove it
 - [ ] Status is set to Prototype; change it when it changes
 - [ ] No live or GitHub link is shown on purpose (the pack had none)
