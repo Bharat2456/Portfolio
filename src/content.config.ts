@@ -21,6 +21,7 @@ const projects = defineCollection({
     sampleNotice: z.string().default(''),
     disclaimer: z.string().default(''),
     credits: z.array(z.object({ name: z.string(), licence: z.string(), note: z.string() })).default([]),
+    customPage: z.boolean().default(false), // true = the page is hand-made in public/projects/<name>/
     meta: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     demoNote: z.string().default(''),
@@ -39,12 +40,11 @@ const projects = defineCollection({
     copyright: z.string().default(''),
     screenshots: z.array(z.object({ file: image(), alt: z.string(), caption: z.string() })).default([]),
     financeRelated: z.boolean().default(false),
-    problem: z.string(),
-    audience: z.string(),
-    features: z.array(z.string()),
-    howBuilt: z.string(),
-    learned: z.string(),
-    currentStatus: z.string(),
+    problem: z.string().default(''),
+    audience: z.string().default(''),
+    features: z.array(z.string()).default([]),
+    howBuilt: z.string().default(''),
+    learned: z.string().default(''),
   }),
 });
 

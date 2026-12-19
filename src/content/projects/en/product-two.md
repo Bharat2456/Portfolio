@@ -27,5 +27,6 @@ features:
   - "[ADD] Key feature three"
 howBuilt: "[ADD] The main choices you made and why. Describe the approach. Do not paste source code."
 learned: "[ADD] One thing that went wrong or surprised you, and what you do differently now."
-currentStatus: "[ADD] What works today, what does not yet, and what comes next."
+nextSteps: ["[ADD] What comes next, one short line each"]
+disclaimer: "[ADD] Anything people must know before using or relying on this"
 ---

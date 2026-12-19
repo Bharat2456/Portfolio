@@ -23,11 +23,10 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [x] GitHub address (done)
 - [ ] Community platform names and links (may stay empty, showing "coming soon")
 
-## Caelora (`src\content\projects\en\caelora.md`) - added from your pack
-- [ ] "What I learned" is a draft written from the project's decisions: replace it with your own words
-- [ ] Check the line "I built Caelora with help from Claude" and keep, edit or remove it
-- [ ] Status is set to Prototype; change it when it changes
-- [ ] No live or GitHub link is shown on purpose (the pack had none)
+## Caelora (page: `public\projects\caelora\index.html`, card: `src\content\projects\en\caelora.md`)
+- [ ] The page is finished from your pack. Read it once and edit any wording you want in `index.html`
+- [ ] Link previews: after you know your real web address, set `og:image` in `index.html` to the full address, e.g. `https://YOUR-SITE/projects/caelora/assets/img/og.png`
+- [ ] Status is shown as Prototype; change it in `index.html` and `caelora.md` when it changes
 
 ## Each other product (`src\content\projects\en\`): One, Two, Three
 - [ ] Title and one-line summary
@@ -35,7 +34,7 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [ ] Thumbnail and its description
 - [ ] YouTube video ID
 - [ ] 3 screenshots with descriptions and captions
-- [ ] Problem, who it is for, 3 features, how built, learned, current status
+- [ ] Problem, who it is for, 3 features, how built, learned, points to be noted
 
 ## Posts (`src\content\posts\en\`)
 - [ ] Replace or delete the 2 sample posts (their dates are samples too)

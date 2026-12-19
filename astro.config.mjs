@@ -5,7 +5,7 @@ import { site } from './src/site.config.ts';
 export default defineConfig({
   site: site.url,
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ customPages: [new URL('/projects/caelora/', site.url).href] })],
   // Keep CSS and scripts in separate files so the strict security headers allow them.
   build: { inlineStylesheets: 'never' },
   vite: { build: { assetsInlineLimit: 0 } },

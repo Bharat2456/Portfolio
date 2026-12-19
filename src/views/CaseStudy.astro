@@ -108,8 +108,7 @@ let screenNo = 0;
         {d.decisions.length > 0 && <><h3>{t.decisionsHead}</h3><dl class="decisions">{d.decisions.map((x) => <><dt>{x.title}</dt><dd><T text={x.text} /></dd></>)}</dl></>}
       </div></section>
       <section><h2>{t.learned}</h2><div class="prose">{paras(d.learned).map((x) => <p><T text={x} /></p>)}</div></section>
-      <section><h2>{t.current}</h2><div><div class="prose">{paras(d.currentStatus).map((x) => <p><T text={x} /></p>)}</div>{d.nextSteps.length > 0 && <><h3>{t.nextHead}</h3><ul>{d.nextSteps.map((x) => <li><T text={x} /></li>)}</ul></>}</div></section>
-      {d.disclaimer && <section><h2>{t.disclaimerHead}</h2><p><T text={d.disclaimer} /></p></section>}
+      {(d.disclaimer || d.nextSteps.length > 0) && <section><h2>{t.pointsHead}</h2><div>{d.nextSteps.length > 0 && <ol>{d.nextSteps.map((x) => <li><T text={x} /></li>)}</ol>}{d.disclaimer && <p><T text={d.disclaimer} /></p>}</div></section>}
       {d.credits.length > 0 && <section><h2>{t.credits}</h2><ul class="credits">{d.credits.map((c) => <li><T text={`${c.name}, ${c.licence}. ${c.note}`} /></li>)}</ul>{d.copyright && <p class="muted"><T text={d.copyright} /></p>}</section>}
     </div>
     <Signup lang={lang} extra />

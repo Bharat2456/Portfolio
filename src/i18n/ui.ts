@@ -11,7 +11,7 @@ const en = {
   status: 'Status', tech: 'Tech', all: 'All', showing: 'Projects shown:', noMatch: 'No project matches these filters. Choose "All" to reset.',
   live: 'Live', beta: 'In beta', soon: 'Coming soon', prototype: 'Prototype',
   problem: 'The problem', audience: 'Who it is for', demo: 'Demo video', gallery: 'Screenshots',
-  features: 'Key features', how: 'How I built it', learned: 'What I learned', current: 'Current status',
+  features: 'Key features', how: 'How I built it', learned: 'What I learned', pointsHead: 'Points to be noted:',
   demoNoteSelf: 'This video plays from this site. It has no sound; the captions are in the video.', credits: 'Credits', disclaimerHead: 'Disclaimer',
   tour: 'Product tour', whyExists: 'Why it exists', whatYouSee: 'What you see', screenN: 'Screen', decisionsHead: 'Decisions and trade-offs', nextHead: 'What comes next', backToAll: 'Back to all projects',
   playDemo: 'Play demo video', demoNote: 'Loads from YouTube only after you click.',

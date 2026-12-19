@@ -76,7 +76,7 @@ The copied pictures are stand-ins so the site keeps working. In Notepad:
 - `featured: true` makes it circle the crown on the home page. `order` sets the sequence. About 5 to 8 looks best.
 - `financeRelated: true` for anything about stocks or markets. It adds the "not investment advice" notice.
 - `youtubeId`: only the 11 characters after `v=` in the video link. For `https://youtu.be/XXXXXXXXXXX` it is the part after the slash. The video can be "Unlisted", not "Private".
-- Instead of YouTube you can play a video from your own site: put the `.mp4` in `public\projects\your-product\` and set `demoVideo: /projects/your-product/demo.mp4` (plus `demoPoster`). Keep it under about 20 MB. `sampleNotice`, `disclaimer`, `credits` and `ogImage` are optional extras. `src\content\projects\en\caelora.md` shows all of them.
+- Instead of YouTube you can play a video from your own site: put the `.mp4` in `public\projects\your-product\` and set `demoVideo: /projects/your-product/demo.mp4` (plus `demoPoster`). Keep it under about 20 MB. `sampleNotice`, `disclaimer`, `credits` and `ogImage` are optional extras. `src\content\projects\en\caelora.md` is different: it uses `customPage: true`, which means the project page is a hand-made folder `public\projects\caelora\` and the `.md` file only feeds the card. Project pages never have a "Current status" section; "What comes next" goes under "Points to be noted:" (`nextSteps` and `disclaimer`).
 
 To remove a sample product, delete its `.md` file and its screenshots folder.
 
