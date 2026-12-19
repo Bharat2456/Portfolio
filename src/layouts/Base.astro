@@ -10,13 +10,13 @@ import T from '../components/T.astro';
 import { useUI, defaultLang } from '../i18n/ui';
 import { profiles, localPath } from '../lib/content';
 import { site } from '../site.config';
-const { title, description, lang = defaultLang, noindex = false } = Astro.props;
+const { title, description, lang = defaultLang, noindex = false, image = '', imageAlt = '' } = Astro.props;
 const t = useUI(lang);
 const me = profiles[lang];
 const fullTitle = title ? `${title} | ${me.name}` : me.name;
 const desc = description ?? me.positioning;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og.jpg', Astro.site).href;
+const ogImage = new URL(image || '/og.jpg', Astro.site).href;
 const nav = [['/', t.navHome], ['/projects/', t.navProjects], ['/about/', t.navAbout], ['/community/', t.navCommunity], ['/updates/', t.navUpdates], ['/contact/', t.navContact]];
 const here = (href) => href === '/' ? Astro.url.pathname === localPath(lang, '/') : Astro.url.pathname.startsWith(localPath(lang, href));
 ---
@@ -35,7 +35,7 @@ const here = (href) => href === '/' ? Astro.url.pathname === localPath(lang, '/'
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A dripping crimson crown on black" />
+  <meta property="og:image:alt" content={imageAlt || 'A dripping crimson crown on black'} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />

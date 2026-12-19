@@ -8,12 +8,15 @@ import { useUI } from '../i18n/ui';
 const { lang, project } = Astro.props;
 const t = useUI(lang);
 const d = project.data;
+const paras = (text) => text.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+const og = d.ogImage ? (await getImage({ src: d.ogImage, width: 1200, height: 630, format: 'jpeg' })).src : '';
+const poster = d.demoPoster ? (await getImage({ src: d.demoPoster, width: 1280, format: 'webp' })).src : undefined;
 const shots = await Promise.all(d.screenshots.map(async (s) => ({
   ...s,
   full: (await getImage({ src: s.file, width: Math.min(1600, s.file.width), format: s.file.format === 'svg' ? 'svg' : 'webp' })).src,
 })));
 ---
-<Base lang={lang} title={d.title} description={d.summary}>
+<Base lang={lang} title={d.title} description={d.summary} image={og} imageAlt={d.thumbnailAlt}>
   <article class="wrap page-head">
     <span class:list={['status', d.status]}>{t[d.status]}</span>
     <h1><T text={d.title} /></h1>
@@ -22,21 +25,25 @@ const shots = await Promise.all(d.screenshots.map(async (s) => ({
     {d.financeRelated && <p class="note">{t.financeNote}</p>}
 
     <div class="case section">
-      <section><h2>{t.problem}</h2><p><T text={d.problem} /></p></section>
-      <section><h2>{t.audience}</h2><p><T text={d.audience} /></p></section>
+      <section><h2>{t.problem}</h2><div class="prose">{paras(d.problem).map((x) => <p><T text={x} /></p>)}</div></section>
+      <section><h2>{t.audience}</h2><div class="prose">{paras(d.audience).map((x) => <p><T text={x} /></p>)}</div></section>
       <section>
         <h2>{t.demo}</h2>
         <div>
-          <div class:list={['video', { 'has-video': d.youtubeId }]}>
-            {d.youtubeId
-              ? <button type="button" data-youtube={d.youtubeId} data-title={`${d.title}: ${t.demo}`}>{t.playDemo}</button>
-              : <p><T text={t.demoMissing} /></p>}
+          <div class:list={['video', { 'has-video': d.youtubeId || d.demoVideo }]}>
+            {d.demoVideo
+              ? <video controls preload="none" playsinline poster={poster} aria-label={`${d.title}: ${t.demo}`}><source src={d.demoVideo} type="video/mp4" /></video>
+              : d.youtubeId
+                ? <button type="button" data-youtube={d.youtubeId} data-title={`${d.title}: ${t.demo}`}>{t.playDemo}</button>
+                : <p><T text={t.demoMissing} /></p>}
           </div>
-          <p class="muted">{t.demoNote} {t.screenshotNote}</p>
+          {d.sampleNotice && <p class="sample"><T text={d.sampleNotice} /></p>}
+          <p class="muted">{d.demoVideo ? t.demoNoteSelf : t.demoNote} {t.screenshotNote}</p>
         </div>
       </section>
       <section>
         <h2>{t.gallery}</h2>
+        {d.sampleNotice && <p class="sample"><T text={d.sampleNotice} /></p>}
         <ul class="shots">
           {shots.map((s) => (
             <li>
@@ -51,9 +58,11 @@ const shots = await Promise.all(d.screenshots.map(async (s) => ({
         </ul>
       </section>
       <section><h2>{t.features}</h2><ul>{d.features.map((f) => <li><T text={f} /></li>)}</ul></section>
-      <section><h2>{t.how}</h2><p><T text={d.howBuilt} /></p></section>
-      <section><h2>{t.learned}</h2><p><T text={d.learned} /></p></section>
-      <section><h2>{t.current}</h2><p><T text={d.currentStatus} /></p></section>
+      <section><h2>{t.how}</h2><div class="prose">{paras(d.howBuilt).map((x) => <p><T text={x} /></p>)}</div></section>
+      <section><h2>{t.learned}</h2><div class="prose">{paras(d.learned).map((x) => <p><T text={x} /></p>)}</div></section>
+      <section><h2>{t.current}</h2><div class="prose">{paras(d.currentStatus).map((x) => <p><T text={x} /></p>)}</div></section>
+      {d.disclaimer && <section><h2>{t.disclaimerHead}</h2><p><T text={d.disclaimer} /></p></section>}
+      {d.credits.length > 0 && <section><h2>{t.credits}</h2><ul class="credits">{d.credits.map((c) => <li><T text={`${c.name}, ${c.licence}. ${c.note}`} /></li>)}</ul></section>}
     </div>
     <Signup lang={lang} extra />
   </article>

@@ -12,6 +12,7 @@ const en = {
   live: 'Live', beta: 'In beta', soon: 'Coming soon', prototype: 'Prototype',
   problem: 'The problem', audience: 'Who it is for', demo: 'Demo video', gallery: 'Screenshots',
   features: 'Key features', how: 'How I built it', learned: 'What I learned', current: 'Current status',
+  demoNoteSelf: 'This video plays from this site. It has no sound; the captions are in the video.', credits: 'Credits', disclaimerHead: 'Disclaimer',
   playDemo: 'Play demo video', demoNote: 'Loads from YouTube only after you click.',
   demoMissing: '[ADD] Demo video: put the YouTube video ID in this project file.',
   enlarge: 'Enlarge screenshot', close: 'Close', prev: 'Previous', next: 'Next',

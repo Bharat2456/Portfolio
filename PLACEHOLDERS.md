@@ -23,7 +23,14 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [x] GitHub address (done)
 - [ ] Community platform names and links (may stay empty, showing "coming soon")
 
-## Each product (`src\content\projects\en\`): One, Two, Three
+## Caelora (`src\content\projects\en\caelora.md`) - added from your pack
+- [ ] "What I learned" is a draft written from the project's decisions: replace it with your own words
+- [ ] Credits: add the open-source project Caelora began from, with its licence (or delete that credit line)
+- [ ] Check the line "I built Caelora with help from Claude" and keep, edit or remove it
+- [ ] Status is set to Prototype; change it when it changes
+- [ ] No live or GitHub link is shown on purpose (the pack had none)
+
+## Each other product (`src\content\projects\en\`): One, Two, Three
 - [ ] Title and one-line summary
 - [ ] Status, tech tags, whether it is finance related (Three is set to yes as an example)
 - [ ] Thumbnail and its description
