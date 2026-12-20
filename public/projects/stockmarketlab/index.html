@@ -17,7 +17,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="back" href="/projects/" id="backLink">← All projects</a>
-  <nav aria-label="Page sections"><a href="#demo">Demo</a><a href="#story">Story</a><a href="#tour">Product tour</a><a href="#build">How it's built</a><a href="#notes">Points to note</a></nav>
+  <nav aria-label="Page sections"><a href="#demo">Demo</a><a href="#story">Story</a><a href="#tour">Product tour</a><a href="#build">How it's built</a><a href="#learned">What I learned</a><a href="#notes">Points to note</a></nav>
 </header>
 
 <main id="main">
@@ -130,7 +130,7 @@
   <div class="wrap">
     <p class="eyebrow">How it's built</p>
     <h2>One page, plain and local</h2>
-    <p class="lead">The app is a single web page written in plain JavaScript. An optional small Node.js server runs on the owner's own computer for delayed public data. Without it, the app uses a built-in simulated market.</p>
+    <p class="lead">The app is a single web page written in plain JavaScript. An optional small Node.js server runs on the owner's own computer for delayed public data. Without it, the app uses a built-in simulated market. I built it with the help of AI tools.</p>
     <div class="arch" aria-label="Architecture overview">
       <div class="arch-box"><b>Browser page</b><span>One page, plain JavaScript</span></div><div class="arch-arrow">→</div>
       <div class="arch-box"><b>Market source</b><span>Built-in simulation, or the local server</span></div><div class="arch-arrow">→</div>
@@ -144,12 +144,21 @@
   </div>
 </section>
 
+<section class="sec" id="learned">
+  <div class="wrap">
+    <p class="eyebrow">Reflection</p>
+    <h2>What I learned</h2>
+    <p class="lead">I wanted to learn the fundamentals of the Indian stock market properly. With the help of AI I built StockMarketLab, a tool that helps me practise, work better and understand the market more clearly.</p>
+    <div class="cols2 decisions"><article class="card"><h4>How an NSE-style market fits together</h4><p>Building the Desk, Market Map, Smart Money and Options screens taught me how the pieces connect: indices like Nifty 50, Bank Nifty and Sensex, sector moves, market breadth (how many stocks rise and fall), and how options data such as the put/call ratio and max pain is read.</p></article><article class="card"><h4>Research comes before the trade</h4><p>The Research report, Screener, Swing Lab, VCP radar and Backtest screens made me ask what a good setup looks like, and how to test an idea against past prices before trusting it.</p></article><article class="card"><h4>Risk and costs are part of the trade</h4><p>The paper broker, Orders, Trade journal and Statistics screens, and the note about tax on sales, taught me to think about position size, exit rules, charges and tax, and not only the entry price.</p></article><article class="card"><h4>AI is a strong helper</h4><p>AI let me build a much bigger tool than I could have coded alone, and the tool now helps me learn the market. It gives speed. Understanding the market still has to come from me.</p></article><article class="card"><h4>Be honest about data</h4><p>Free public data can be delayed, so the page says so instead of guessing. Every number is computed from data on screen, and where one cannot be computed, the app says that too.</p></article><article class="card"><h4>Practise with paper money first</h4><p>A rule can look good in my head and behave badly on the screen. Paper money lets me find that out safely, and writing down the reason for every action makes the system easier to trust and to fix.</p></article></div>
+  </div>
+</section>
+
 <section class="sec alt" id="notes">
   <div class="wrap">
     <p class="eyebrow">Disclaimer</p>
     <h2>Points to be noted:</h2>
-    <ol class="next"><li>Test the real-data mode against more days and more situations, and fix whatever the live feeds need.</li><li>Improve the phone layout so the side menu folds away.</li><li>Add options data from a real feed so put/call ratio and max pain show real values.</li><li>Record a new demo that also shows the Settings page with the local server running.</li></ol>
-    <div class="callout"><b>Please note.</b> StockMarketLab is an educational tool. The market, prices, news and results in it are simulated, and the trading uses paper money only. I am not a SEBI-registered adviser, nothing here is investment, tax or legal advice, and simulated results are not real results. If someone connects real data, it is delayed public data that can be wrong, and they must follow the rules and laws that apply to them.</div>
+    <ol class="next"><li>Connect a live data feed from a broker API, such as Angel One, using my own key, so prices are more live and accurate than the free delayed public sources. It would be used for prices only, and trading would stay paper money.</li><li>Test the real-data mode against more days and more situations, and fix whatever the live feeds need.</li><li>Add options data from a real feed so put/call ratio and max pain show real values.</li><li>Improve the phone layout so the side menu folds away.</li><li>Record a new demo that also shows the Settings page with the local server running.</li></ol>
+    <div class="callout"><b>Please note.</b> StockMarketLab is an educational tool. The market, prices, news and results in it are simulated, and the trading uses paper money only. I am not a SEBI-registered adviser, nothing here is investment, tax or legal advice, and simulated results are not real results. If someone connects real data on localhost, the free public sources can be delayed or sometimes missing, so the data can be wrong, and they must follow the rules and laws that apply to them.</div>
   </div>
 </section>
 
