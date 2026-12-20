@@ -14,7 +14,7 @@ The text, screenshots, videos and product designs shown here belong to Bharat Ch
 
 ## Accuracy
 
-I try to keep project status and descriptions correct, but projects change. Things marked "In beta", "Coming soon" or "Prototype" may change or never be released.
+I try to keep project status and descriptions correct, but projects change. Things marked "In beta" or "Coming soon" may change or never be released. Projects marked "Working on localhost" are engines that run on my own computer. They are shown here with screenshots and a demo video, and they are not hosted services you can sign in to.
 
 ## Links to other sites
 

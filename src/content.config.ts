@@ -8,7 +8,7 @@ const projects = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
-    status: z.enum(['live', 'beta', 'soon', 'prototype']),
+    status: z.enum(['live', 'beta', 'soon', 'localhost']),
     tech: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     order: z.number().default(99),

@@ -144,6 +144,7 @@ html:not(.js) .hint { display: none; }
 .status.live::before { background: var(--link); }
 .status.beta::before { background: linear-gradient(135deg, var(--link) 50%, transparent 50%); }
 .status.soon::before { border-style: dotted; }
+.status.localhost::before { background: var(--link); border-radius: 50%; transform: none; }
 
 .filters { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .filters legend { float: left; margin-right: .75rem; font-weight: 600; min-width: 4rem; }

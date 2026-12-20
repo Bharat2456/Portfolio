@@ -3,7 +3,7 @@
 # This file only feeds the project card (grid, home ring). Edit the page itself in that folder.
 title: Caelora
 summary: An AI lead finder and sales assistant that runs on your own laptop. It finds local businesses that could become customers, scores the fit, answers messages, books calls and follows up. No accounts and no cloud database.
-status: prototype
+status: localhost
 tech:
 - Node.js 22
 - SQLite

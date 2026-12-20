@@ -8,7 +8,7 @@ export const profiles: Record<Lang, typeof en> = { en };
 // English lives at /, other languages will live at /mr/ and /hi/.
 export const localPath = (lang: Lang, path: string) => (lang === defaultLang ? path : `/${lang}${path}`);
 
-// "en/product-one" -> "product-one"
+// "en/vdoedits" -> "vdoedits"
 export const slug = (entry: { id: string }) => entry.id.split('/').slice(1).join('/');
 
 export const getProjects = async (lang: Lang) =>

@@ -3,7 +3,7 @@
 # This file only feeds the project card (grid, home ring). Edit the page itself in that folder.
 title: VdoEdits
 summary: A video editor that runs on your own computer. You describe an edit in a sentence, it shows the changes it plans to make, and nothing happens until you press Apply. It edits your own footage and does not create videos or images.
-status: prototype
+status: localhost
 tech:
 - Node.js
 - Vanilla JavaScript

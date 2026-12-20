@@ -59,34 +59,31 @@ If your text has an apostrophe, keep double quotes around it: `"I'm learning"`.
 
 ---
 
-## 3. Add a product
+## 3. Add a project
 
-The example uses the name `my-product`. Use small letters and dashes. The file name becomes the web address.
+Each project comes as a "portfolio pack" (see `Project-Pack-Prompt.txt`). The example uses the name `my-project`. Use small letters and dashes.
+
+1. Copy the pack's `page` folder to `public\projects\my-project\`. In `page\script.js` and `index.html`, "All projects" should point to `/projects/` (already so in the packs I add).
+2. Copy the pack's `grid.png` to `src\assets\screenshots\my-project\thumbnail.png`.
+3. Make the card file:
 
 ```powershell
-Copy-Item src\content\projects\en\_TEMPLATE.md src\content\projects\en\my-product.md
-New-Item -ItemType Directory src\assets\screenshots\my-product
-Copy-Item src\assets\screenshots\product-one\* src\assets\screenshots\my-product\
-notepad src\content\projects\en\my-product.md
+Copy-Item src\content\projects\en\_TEMPLATE.md src\content\projects\en\my-project.md
+New-Item -ItemType Directory src\assets\screenshots\my-project
+notepad src\content\projects\en\my-project.md
 ```
 
-The copied pictures are stand-ins so the site keeps working. In Notepad:
+4. In `astro.config.mjs`, add `'my-project'` to the `customPages` list so it appears in the sitemap.
 
-- `status`: `live`, `beta`, `soon` or `prototype`.
-- `featured: true` makes it circle the crown on the home page. `order` sets the sequence. About 5 to 8 looks best.
-- `financeRelated: true` for anything about stocks or markets. It adds the "not investment advice" notice.
-- `youtubeId`: only the 11 characters after `v=` in the video link. For `https://youtu.be/XXXXXXXXXXX` it is the part after the slash. The video can be "Unlisted", not "Private".
-- Instead of YouTube you can play a video from your own site: put the `.mp4` in `public\projects\your-product\` and set `demoVideo: /projects/your-product/demo.mp4` (plus `demoPoster`). Keep it under about 20 MB. `sampleNotice`, `disclaimer`, `credits` and `ogImage` are optional extras. `src\content\projects\en\caelora.md` is different: it uses `customPage: true`, which means the project page is a hand-made folder `public\projects\caelora\` and the `.md` file only feeds the card. Project pages never have a "Current status" section; "What comes next" goes under "Points to be noted:" (`nextSteps` and `disclaimer`).
+In the card file: `status` is `localhost`, `live`, `beta` or `soon`. `featured: true` makes it circle the crown on the home page, and `order` sets the sequence. `financeRelated: true` adds the "not investment advice" notice.
 
-To remove a sample product, delete its `.md` file and its screenshots folder.
+Rules for every project page: no "Current status" section, and "What comes next" goes under "Points to be noted:" in the Disclaimer.
 
-## 4. Add screenshots
+To remove a project, delete its `.md` card file, its `src\assets\screenshots\` folder and its `public\projects\` folder (and its name in `astro.config.mjs`).
 
-1. Copy PNG or JPG files into `src\assets\screenshots\my-product\`.
-2. In the product file, change each `file:` line to the new name, and write its `alt` (what the picture shows) and `caption`.
-3. To add more, copy a block of three lines (`- file`, `alt`, `caption`) and keep the same spaces at the start of each line.
+## 4. Screenshots
 
-Images are shrunk and converted automatically. **Before adding a screenshot, hide emails, names, keys, account numbers and any source code.**
+Screenshots live inside each project's page folder (`public\projects\my-project\assets\img\`), and come from the project's pack. **Before adding a screenshot, hide emails, names, keys, account numbers and any source code.**
 
 ## 5. Add a blog post
 
