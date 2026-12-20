@@ -4,7 +4,7 @@ summary: "[ADD] One line that says what Product One does and for whom."
 status: live          # live, beta, soon or prototype
 tech: ["[ADD] Tech A", "[ADD] Tech B"]
 featured: true        # true = circles the crown on the home page
-order: 1              # smaller number = shown first
+order: 11
 thumbnail: ../../../assets/screenshots/product-one/thumbnail.svg
 thumbnailAlt: "Placeholder thumbnail for Product One"
 youtubeId: ""         # [ADD] only the 11 characters after "v=" in the YouTube link
