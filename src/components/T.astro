@@ -1,6 +1,0 @@
----
-// Shows text and highlights any "[ADD ...]" placeholder inside it.
-const { text = '' } = Astro.props;
-const parts = String(text).split(/(\[ADD[^\]]*\])/g).filter(Boolean);
----
-{parts.map((p) => p.startsWith('[ADD') ? <span class="ph">{p}</span> : p)}

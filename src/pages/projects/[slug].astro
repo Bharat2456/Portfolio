@@ -1,8 +1,0 @@
----
-import CaseStudy from '../../views/CaseStudy.astro';
-import { getProjects, slug } from '../../lib/content';
-export async function getStaticPaths() {
-  return (await getProjects('en')).filter((project) => !project.data.customPage).map((project) => ({ params: { slug: slug(project) }, props: { project } }));
-}
----
-<CaseStudy lang="en" project={Astro.props.project} />
