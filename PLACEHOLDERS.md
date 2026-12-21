@@ -6,7 +6,7 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [x] Your name
 - [ ] Headline (a suggestion is filled in; make sure it is true for you)
 - [ ] One-line positioning
-- [x] Photos (done: `bharat-dark.png` for the dark theme, `bharat.png` for the light theme; both transparent)
+- [x] Photos (done: `bharat-dark.png` for the dark theme, `bharat-light.png` for the light theme; both transparent)
 - [ ] "What I do": 3 blocks
 - [ ] Story: role or studies, why you started, current focus, what matters, one personal detail
 - [ ] Skills: languages, tools, strengths

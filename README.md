@@ -53,7 +53,7 @@ If your text has an apostrophe, keep double quotes around it: `"I'm learning"`.
 | Button and menu words | `src\i18n\ui.ts` |
 | Privacy, Terms, Disclaimer | `src\content\legal\en\` |
 
-**Your photos:** `src\assets\photo\bharat-dark.png` is shown in the dark theme and `bharat.png` in the light theme (both have transparent backgrounds). Replace them with the same names, or set `photoFile` and `photoFileDark` in `profile.ts`.
+**Your photos:** `src\assets\photo\bharat-dark.png` is shown in the dark theme and `bharat-light.png` in the light theme (both have transparent backgrounds). Replace them with the same names, or set `photoFile` and `photoFileDark` in `profile.ts`.
 
 **Find what is left:** `npm.cmd run placeholders`
 
@@ -162,7 +162,7 @@ Turn on auto-renew and two-step login on both the registrar and Cloudflare.
 The look follows your reference pictures.
 
 - **Dark (default):** near-black page, a giant red "PORTFOLIO" word behind your photo, your name in tall white letters, red numbers, thin lines, and a red quote panel.
-- **Light:** cream paper and deep wine-red. "PORT / FOLIO" stacks on two lines, your photo sits in a framed box, and the contact band turns solid wine. Same layout ideas, different mood.
+- **Light:** the same layout and motion in cream paper and deep wine-red, with your cream-coat photo in front of the giant wine "PORTFOLIO" word.
 - The theme switch (sun/moon button) remembers the visitor's choice on their own device. Dark is always the default.
 - Motion: the hero letters rise one by one, your photo fades in and floats slowly, the red word and photo drift a little with the mouse, numbers count up, sections ease in as you scroll, project cards tilt and shine, the work-process steps glow in turn, the laptop in the contact band flips through your projects, and pages fade into each other. The pause button in the top bar stops all of it, and visitors who ask their device for reduced motion get a still page.
 - Fonts: **Anton** (tall headings), **Allura** ("Hello, I'm" and the signature) and **Inter** (reading). All served from your own site.
@@ -188,7 +188,7 @@ The look follows your reference pictures.
 | --- | --- |
 | Your name, role, intro, numbers, education, skills, process steps, quote | `src\content\en\profile.ts` |
 | Button and menu words | `src\i18n\ui.ts` |
-| Your photo | `src\assets\photo\bharat.png` |
+| Your photos | `src\assets\photo\bharat-dark.png` (dark) and `bharat-light.png` (light) |
 | Colours | `src\styles\accent.css` |
 | Animation code | `src\lib\motion.js` and the animation parts of `src\styles\global.css` |
 

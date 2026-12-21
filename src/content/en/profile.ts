@@ -30,7 +30,7 @@ export const profile = {
   quote: { text: 'An engineer truly wins only when others can understand what he builds.', by: 'Bharat' },
 
   // Your photo lives in src/assets/photo/ and this is its file name.
-  photoFile: 'bharat.png',          // light theme
+  photoFile: 'bharat-light.png',          // light theme
   photoFileDark: 'bharat-dark.png', // dark theme (the default)
   photoAlt: 'Portrait of Bharat Chandrakant Wagh',
 
