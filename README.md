@@ -49,7 +49,7 @@ If your text has an apostrophe, keep double quotes around it: `"I'm learning"`.
 | What | File |
 | --- | --- |
 | Name, headline, about, skills, timeline, community rules, reply time | `src\content\en\profile.ts` |
-| Website address, form IDs, LinkedIn, community links | `src\site.config.ts` |
+| Website address, form IDs, LinkedIn, OpenDev-India link | `src\site.config.ts` |
 | Button and menu words | `src\i18n\ui.ts` |
 | Privacy, Terms, Disclaimer | `src\content\legal\en\` |
 
@@ -88,13 +88,13 @@ Screenshots live inside each project's page folder (`public\projects\my-project\
 ## 6. Connect the forms (Formspree)
 
 1. Sign up at <https://formspree.io> with **bwagh769@gmail.com** and verify it. Messages from the "Talk to me" form are delivered to that inbox. (This is the only way the form can reach your inbox: the website cannot send email by itself, so until you do this step the form says it is not connected yet.) Your email is also shown on the Talk to me page and the home page as a contact option, because you asked for that. It is set in `src\site.config.ts`.
-2. Create two forms: "Contact" and "Updates" (the Updates form is the "Get updates" sign-up box).
-3. Each form has an address like `https://formspree.io/f/abcdwxyz`. The last part is the form ID.
-4. Put them in `src\site.config.ts` as `contactFormId` and `signupFormId`.
+2. Create one form called "Contact".
+3. The form has an address like `https://formspree.io/f/abcdwxyz`. The last part is the form ID.
+4. Put it in `src\site.config.ts` as `contactFormId`.
 
 A form ID is public by design, so it is not a secret. The free plan currently starts at 50 submissions a month, and free accounts see the last 30 days, so save anything you need.
 
-The sign-up box only **collects** addresses. It does not send newsletters. Send them yourself (always with BCC), add "reply to be removed", and remove people who ask. If the list grows, move to a newsletter service and update the privacy page.
+The community is OpenDev-India on WhatsApp (link in `src\site.config.ts`). There is no email newsletter. Note: a WhatsApp *Channel* is one-way (you post, people follow). For members to chat, also create a WhatsApp Community or group and swap the link.
 
 Spam protection: a hidden "honeypot" field, plus Formspree's own filtering.
 
@@ -180,7 +180,7 @@ The look follows your reference pictures.
 - Dark is the default theme; light is a choice the visitor can make.
 - Formspree, because it needs no secret key in your code.
 - No analytics.
-- Community platform names are generic until you tell me which you use.
+- Community link is the OpenDev-India WhatsApp channel.
 
 ## Where things are
 

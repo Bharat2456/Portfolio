@@ -16,12 +16,11 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [ ] Community: what it is and who it is for (check the wording)
 
 ## `src\site.config.ts`
-- [ ] Website address
+- [x] Website address (portfolio.bharatwagh.workers.dev; change if you add your own domain)
 - [ ] Contact form ID
-- [ ] Sign-up form ID
 - [x] LinkedIn address (done)
 - [x] GitHub address (done)
-- [ ] Community platform names and links (may stay empty, showing "coming soon")
+- [x] OpenDev-India WhatsApp link (done)
 
 ## Caelora (page: `public\projects\caelora\index.html`, card: `src\content\projects\en\caelora.md`)
 - [ ] The page is finished from your pack. Read it once and edit any wording you want in `index.html`

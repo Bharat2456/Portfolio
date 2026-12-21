@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
-import Signup from '../components/Signup.astro';
+import JoinCommunity from '../components/JoinCommunity.astro';
 import { useUI } from '../i18n/ui';
 const { lang, project } = Astro.props;
 const t = useUI(lang);
@@ -111,7 +111,7 @@ let screenNo = 0;
       {(d.disclaimer || d.nextSteps.length > 0) && <section><h2>{t.pointsHead}</h2><div>{d.nextSteps.length > 0 && <ol>{d.nextSteps.map((x) => <li><T text={x} /></li>)}</ol>}{d.disclaimer && <p><T text={d.disclaimer} /></p>}</div></section>}
       {d.credits.length > 0 && <section><h2>{t.credits}</h2><ul class="credits">{d.credits.map((c) => <li><T text={`${c.name}, ${c.licence}. ${c.note}`} /></li>)}</ul>{d.copyright && <p class="muted"><T text={d.copyright} /></p>}</section>}
     </div>
-    <Signup lang={lang} extra />
+    <JoinCommunity lang={lang} />
   </article>
   <dialog class="lightbox" aria-label={t.gallery}>
     <div class="bar">

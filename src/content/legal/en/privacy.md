@@ -11,15 +11,14 @@ This notice explains what personal data this website collects and why. It is wri
 | Where | What | Why |
 | --- | --- | --- |
 | Contact form | Name, email, message | To read and reply to you |
-| "Get updates" box | Email address | To send you occasional updates you asked for |
 
 I do not ask for anything else. Please do not put sensitive details (ID numbers, passwords, health or financial information) in your message.
 
-I use this data only for the purpose above. I do not sell it or use it for advertising.
+The community (OpenDev-India) runs on WhatsApp, a separate service with its own privacy policy. This website does not collect anything when you join it. I use this data only for the purpose above. I do not sell it or use it for advertising.
 
 ## Your consent
 
-Both forms have a box you must tick before sending. You can withdraw your consent at any time by writing to me through the contact form. Withdrawing is as easy as giving it, and I will stop using your data and delete it unless a law requires me to keep it.
+The contact form has a box you must tick before sending. You can withdraw your consent at any time by writing to me through the contact form. Withdrawing is as easy as giving it, and I will stop using your data and delete it unless a law requires me to keep it.
 
 ## Who else handles the data
 
@@ -36,7 +35,6 @@ This website sets no tracking cookies and runs no analytics.
 ## How long I keep it
 
 - Messages: [ADD: for example, up to 12 months after our last conversation].
-- Update list: until you ask to be removed.
 
 The form service also keeps its own copy until I delete it.
 

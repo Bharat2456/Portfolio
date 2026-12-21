@@ -1,0 +1,21 @@
+---
+import { site } from '../site.config';
+import { useUI } from '../i18n/ui';
+import { localPath } from '../lib/content';
+const { lang } = Astro.props;
+const t = useUI(lang);
+const c = site.community;
+---
+<aside class="signup join" id="community" aria-labelledby="join-title">
+  <img class="join-logo" src="/opendev-india.png" width="96" height="96" alt="" />
+  <div class="join-body">
+    <h2 id="join-title">{t.joinTitle}</h2>
+    <p>{t.joinText}</p>
+    <div class="actions">
+      {c.url
+        ? <a class="btn" href={c.url} rel="noopener noreferrer">{t.joinBtn}</a>
+        : <button class="btn" type="button" disabled>{t.comingSoon}</button>}
+      <a class="btn ghost" href={localPath(lang, '/community/')}>{t.aboutCommunity}</a>
+    </div>
+  </div>
+</aside>

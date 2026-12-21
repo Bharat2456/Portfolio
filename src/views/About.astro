@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
-import Signup from '../components/Signup.astro';
+import JoinCommunity from '../components/JoinCommunity.astro';
 import { useUI } from '../i18n/ui';
 import { profiles, localPath } from '../lib/content';
 const { lang } = Astro.props;
@@ -32,12 +32,17 @@ const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? phot
       <ul class="work-points plain">{me.freelance.points.map((x) => <li>{x}</li>)}</ul>
     </section>
     <section class="section reveal">
+      <h2>{t.ambassadorHead}</h2>
+      <p>{me.ambassador.lead}</p>
+      <ul class="plain amb">{me.ambassador.roles.map((r) => <li><strong>{r.org}</strong><span>{r.role}{r.note ? `, ${r.note}` : ''}</span></li>)}</ul>
+    </section>
+    <section class="section reveal">
       <h2>{t.skills}</h2>
       <ul class="plain rows">
         {me.skills.map((s) => <li><h3>{s.group}</h3><ul class="tags">{s.items.map((i) => <li><T text={i} /></li>)}</ul></li>)}
       </ul>
     </section>
     <section class="section reveal"><h2>{t.style}</h2><ul>{me.workingStyle.map((w) => <li><T text={w} /></li>)}</ul></section>
-    <Signup lang={lang} />
+    <JoinCommunity lang={lang} />
   </div>
 </Base>

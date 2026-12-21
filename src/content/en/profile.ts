@@ -69,13 +69,30 @@ export const profile = {
   replyTime: 'within 2 days',
 
   community: {
-    what: 'A friendly place to talk about building, share progress and learn together. It lives on platforms you already use, not on this website.',
-    who: ['Developers and collaborators', 'Learners and trainers', 'People who follow what I build'],
+    what: 'OpenDev-India is my community for builders, learners and anyone curious about technology. It is a place to meet people, get early updates on my projects, and stay informed about careers and AI.',
+    gets: [
+      'Early updates and behind-the-scenes news on my projects',
+      'Career information: internships, opportunities and practical guidance',
+      'AI updates: new tools, models and what they mean for builders',
+    ],
+    later: 'As it grows, OpenDev-India will also run programs: competitions, hackathons, webinars and other larger activities.',
+    who: ['Students and early-career developers', 'Builders working with AI tools', 'People who follow what I build'],
     rules: [
       'No stock tips, buy or sell calls, price targets or paid groups.',
       'Be respectful.',
       'No spam, and no promotion without permission.',
       'I can remove any content.',
+    ],
+  },
+
+  ambassador: {
+    lead: 'I work with student platforms and learning companies as a campus ambassador. It lets me bring opportunities to students and share what I learn building.',
+    roles: [
+      { org: 'Unstop', role: 'Campus Champion', note: 'PVPIT, Pune', year: '2026' },
+      { org: 'Unlox Academy', role: 'Campus Ambassador', note: '', year: '2026' },
+      { org: 'ProjectKaro', role: 'Campus Ambassador', note: '', year: '2026' },
+      { org: 'Internshala', role: 'Student Partner (ISP)', note: '', year: '2026' },
+      { org: 'My Job Grow', role: 'Campus Ambassador', note: 'in collaboration with Elan & nVision, IIT Hyderabad', year: '2026' },
     ],
   },
 };

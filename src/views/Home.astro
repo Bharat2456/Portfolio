@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import Signup from '../components/Signup.astro';
+import JoinCommunity from '../components/JoinCommunity.astro';
 import { site } from '../site.config';
 import { useUI } from '../i18n/ui';
 import { profiles, getProjects, localPath } from '../lib/content';
@@ -120,6 +120,6 @@ let li = 0;
         <div class="laptop-base"></div>
       </div>
     </div>
-    <div class="wrap"><Signup lang={lang} /></div>
+    <div class="wrap"><JoinCommunity lang={lang} /></div>
   </section>
 </Base>
