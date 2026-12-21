@@ -72,13 +72,12 @@ let li = 0;
         <h2>{t.eduSkills}</h2>
         <h3 class="eyebrow">{t.education}</h3>
         <ul class="plain edu">{me.education.map((e) => (
-          <li><div><strong><T text={e.what} /></strong><span><T text={e.where} /></span></div><time><T text={e.when} /></time></li>
+          <li><div><strong><T text={e.what} /></strong><span><T text={e.where} /></span></div>{e.when && <time><T text={e.when} /></time>}</li>
         ))}</ul>
         <h3 class="eyebrow">{t.skillsHead}</h3>
         <ul class="chips2">{me.homeSkills.map((s) => <li><T text={s} /></li>)}</ul>
         <h3 class="eyebrow">{t.aiHead}</h3>
         <ul class="chips2">{me.aiTools.map((s) => <li><T text={s} /></li>)}</ul>
-        <p class="mindset">{me.mindset}</p>
       </div>
       <div class="col reveal d2">
         <h2>{t.process}</h2>
@@ -89,11 +88,14 @@ let li = 0;
             <div><strong>{s.title}</strong><p>{s.text}</p></div>
           </li>
         ))}</ol>
+        <h3 class="eyebrow">{t.howIWork}</h3>
+        <p class="mindset">{me.mindset}</p>
       </div>
       <figure class="quote reveal d3">
         <svg class="qmark" viewBox="0 0 40 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 32V19C0 8 6 1.500 16 0l1.500 4.500C12 6 9.500 9.500 9.500 14H17v18H0Zm23 0V19C23 8 29 1.500 39 0l1.500 4.500C35 6 32.500 9.500 32.500 14H40v18H23Z"/></svg>
         <blockquote><p><T text={me.quote.text} /></p></blockquote>
         <figcaption class="sign">{me.quote.by}</figcaption>
+        <div class="special"><Icon name="spark" size={16} /><div><strong>{me.specialty.title}</strong><p>{me.specialty.text}</p></div></div>
         <p class="quote-foot">{t.quoteFoot}</p>
       </figure>
     </div>

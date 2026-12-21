@@ -337,3 +337,11 @@ time { color: var(--muted); font-size: .92rem; }
 .ph-light { display: none; }
 :root[data-theme='light'] .ph-dark { display: none; }
 :root[data-theme='light'] .ph-light { display: block; }
+.quote blockquote p { font-size: clamp(1.3rem, 2.2vw, 1.9rem); }
+.quote-foot { margin-top: 0; padding-top: 0; }
+.quote { justify-content: space-between; gap: 1.6rem; }
+.special { position: relative; display: flex; gap: .9rem; align-items: flex-start; padding: 1.1rem 1.2rem; background: rgb(0 0 0 / .25); border: 1px solid rgb(255 255 255 / .18); }
+.special .icon { flex: none; margin-top: .25rem; color: #ff8a90; animation: spin 12s linear infinite; }
+.special strong { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #ffd9db; margin-bottom: .3rem; }
+.special p { margin: 0; font-size: .92rem; line-height: 1.5; color: #fff; }
+.col .mindset { margin-top: 0; font-size: .95rem; }

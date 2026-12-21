@@ -14,11 +14,11 @@ export const profile = {
     { value: '7', suffix: '+', label: 'AI tools I work with' },
   ],
   education: [
-    { what: 'Computer Engineering, third year (T.E.)', where: 'PVPIT, Pune', when: '[ADD] years' },
-    { what: '[ADD] Certificate (from LinkedIn)', where: '[ADD] Issuer', when: '[ADD] year' },
+    { what: 'Computer Engineering, third year (T.E.)', where: 'PVPIT, Pune' },
   ],
   homeSkills: ['Node.js', 'JavaScript', 'SQLite', 'FFmpeg', 'Chrome DevTools Protocol', 'MCP', 'Python', 'Multi-agent systems', 'AI fundamentals'],
   aiTools: ['ChatGPT', 'Claude', 'Claude Code (desktop and CLI)', 'Cline', 'DeepSeek', 'DeepSeek Harness', 'Antigravity'],
+  specialty: { title: 'My speciality', text: 'Multi-agent systems: several AI agents sharing one job, so real work gets done fast.' },
   mindset: 'I work with a production-ready, fast-shipping mindset. It led me to learn many AI platforms, and to specialise in multi-agent systems that get real work done quickly.',
   process: [
     { title: 'Discover', icon: 'search', text: 'Understanding the problem and who will use the thing.' },

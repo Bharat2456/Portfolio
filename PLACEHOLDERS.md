@@ -53,8 +53,7 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 
 ## Home page (new design), all in `src/content/en/profile.ts`
 - [x] Numbers (3+ years, 7+ AI tools): done
-- [ ] Education years and a second course or certificate (`education`)
 - [ ] Skills chips (`homeSkills`) and process steps (`process`): check they sound like you
 - [x] Quote: done
 - [ ] Intro line (`positioning`) and tagline (`tagline`): confirm the wording
-- [ ] Certificates from LinkedIn (I could not open LinkedIn): add them in `education`
+- [ ] Certificates: they will get their own page (to be built)
