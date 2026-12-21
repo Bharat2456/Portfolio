@@ -6,7 +6,7 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [x] Your name
 - [ ] Headline (a suggestion is filled in; make sure it is true for you)
 - [ ] One-line positioning
-- [x] Photo and cut-out photo (done; replace both if you change your picture)
+- [x] Photos (done: `bharat-dark.png` for the dark theme, `bharat.png` for the light theme; both transparent)
 - [ ] "What I do": 3 blocks
 - [ ] Story: role or studies, why you started, current focus, what matters, one personal detail
 - [ ] Skills: languages, tools, strengths
@@ -50,3 +50,11 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 
 ## Other
 - [ ] Confirm you may use the crown image
+
+## Home page (new design), all in `src/content/en/profile.ts`
+- [x] Numbers (3+ years, 7+ AI tools): done
+- [ ] Education years and a second course or certificate (`education`)
+- [ ] Skills chips (`homeSkills`) and process steps (`process`): check they sound like you
+- [x] Quote: done
+- [ ] Intro line (`positioning`) and tagline (`tagline`): confirm the wording
+- [ ] Certificates from LinkedIn (I could not open LinkedIn): add them in `education`

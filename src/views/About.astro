@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
 import Signup from '../components/Signup.astro';
@@ -7,22 +8,31 @@ import { profiles } from '../lib/content';
 const { lang } = Astro.props;
 const t = useUI(lang);
 const me = profiles[lang];
+const photos = import.meta.glob('../assets/photo/*.{jpg,jpeg,png,webp}', { eager: true });
+const photo = photos[`../assets/photo/${me.photoFile}`]?.default;
+const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? photo;
 ---
 <Base lang={lang} title={t.aboutTitle}>
   <div class="wrap page-head">
-    <h1>{t.aboutTitle}</h1>
-    <section class="section"><h2>{t.story}</h2>{me.story.map((p) => <p><T text={p} /></p>)}</section>
-    <section class="section">
+    <div class="about-top">
+      <div>
+        <h1>{t.aboutTitle}</h1>
+        <p class="lede"><T text={me.positioning} /></p>
+        {me.story.map((p) => <p><T text={p} /></p>)}
+      </div>
+      {photo && <figure class="about-photo reveal"><Image class="ph-dark" src={photoDark} alt={me.photoAlt} widths={[320, 640]} sizes="20rem" loading="eager" /><Image class="ph-light" src={photo} alt={me.photoAlt} widths={[320, 640]} sizes="20rem" loading="lazy" /></figure>}
+    </div>
+    <section class="section reveal">
       <h2>{t.skills}</h2>
       <ul class="plain rows">
         {me.skills.map((s) => <li><h3>{s.group}</h3><ul class="tags">{s.items.map((i) => <li><T text={i} /></li>)}</ul></li>)}
       </ul>
     </section>
-    <section class="section"><h2>{t.style}</h2><ul>{me.workingStyle.map((w) => <li><T text={w} /></li>)}</ul></section>
+    <section class="section reveal"><h2>{t.style}</h2><ul>{me.workingStyle.map((w) => <li><T text={w} /></li>)}</ul></section>
     {me.timeline.length > 0 && (
-      <section class="section">
+      <section class="section reveal">
         <h2>{t.timeline}</h2>
-        <ol class="plain rows">{me.timeline.map((x) => <li><h3><T text={x.when} /></h3><p><T text={x.what} /></p></li>)}</ol>
+        <ol class="plain rows timeline-list">{me.timeline.map((x) => <li><h3><T text={x.when} /></h3><p><T text={x.what} /></p></li>)}</ol>
       </section>
     )}
     <Signup lang={lang} />

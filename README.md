@@ -1,6 +1,6 @@
 # Builder portfolio
 
-Your portfolio website with a light community layer. Dark theme only: black and orange, with a golden crown whose drips are blood red.
+Your portfolio website with a light community layer. Two themes: dark (the default, black and red) and light (cream and wine), with a switch in the top bar. Each project page has its own theme.
 Everything marked **[ADD]** is a placeholder for you to replace.
 
 Also read: `PLACEHOLDERS.md` (what to fill in) and `LAUNCH-CHECKLIST.md` (before you share the link).
@@ -53,7 +53,7 @@ If your text has an apostrophe, keep double quotes around it: `"I'm learning"`.
 | Button and menu words | `src\i18n\ui.ts` |
 | Privacy, Terms, Disclaimer | `src\content\legal\en\` |
 
-**Your photo:** it is in `src\assets\photo\bharat.jpg`, cleaned up from your screenshot. If you have the original picture, it will look sharper: copy it into the same folder (a tall 4:5 photo looks best) and set `photoFile` in `profile.ts` to its exact name.
+**Your photos:** `src\assets\photo\bharat-dark.png` is shown in the dark theme and `bharat.png` in the light theme (both have transparent backgrounds). Replace them with the same names, or set `photoFile` and `photoFileDark` in `profile.ts`.
 
 **Find what is left:** `npm.cmd run placeholders`
 
@@ -75,7 +75,7 @@ notepad src\content\projects\en\my-project.md
 
 4. In `astro.config.mjs`, add `'my-project'` to the `customPages` list so it appears in the sitemap.
 
-In the card file: `status` is `localhost`, `live`, `beta` or `soon`. `featured: true` makes it circle the crown on the home page, and `order` sets the sequence. `financeRelated: true` adds the "not investment advice" notice.
+In the card file: `status` is `localhost`, `live`, `beta` or `soon`. `featured: true` makes it show on the home page, and `order` sets the sequence. `financeRelated: true` adds the "not investment advice" notice.
 
 Rules for every project page: no "Current status" section, and "What comes next" goes under "Points to be noted:" in the Disclaimer.
 
@@ -170,25 +170,17 @@ Turn on auto-renew and two-step login on both the registrar and Cloudflare.
 
 ## Design
 
-The crown is engraved regalia in gold, with rubies, emeralds and pearls, and blood-red drips. The site follows it: pure black, warm orange, fine linework, arches, paint drips:
+The look follows your reference pictures.
 
-- One dark theme. The page is pure black, so the image has no visible edges.
-- Your crown (background removed) is also the logo: top-left of every page, the browser-tab icon and the phone home-screen icon. Replace `src/assets/logo.png`, `public/logo.png`, `public/favicon.png` and `public/apple-touch-icon.png` to change it.
-- A hologram crown in the centre. Your name and your projects travel on a ring behind it, from right to left: large at the sides, smaller as they pass behind the crown.
-- Touch or move over the crown (cursor or finger) and water-like ripples reveal your photo, without its background. Each ripple fades by itself after about two seconds, so the crown always returns on its own. (To change the time, edit `SHOW` in `src/lib/reveal.js`.)
-- Six crossing orange tapes saying "The world of tech" after the hero. The words travel along each tape, and every other tape runs the opposite way.
-- Your photo sits in an orange sci-fi frame in the "What I do" section.
-- Framed cards like engraved plates, an arched photo frame like the crown's arches, diamond status marks like its jewels.
-- **Grenze** (a blackletter-influenced serif) for headings, **Source Sans 3** for reading. Both are served from your own site.
+- **Dark (default):** near-black page, a giant red "PORTFOLIO" word behind your photo, your name in tall white letters, red numbers, thin lines, and a red quote panel.
+- **Light:** cream paper and deep wine-red. "PORT / FOLIO" stacks on two lines, your photo sits in a framed box, and the contact band turns solid wine. Same layout ideas, different mood.
+- The theme switch (sun/moon button) remembers the visitor's choice on their own device. Dark is always the default.
+- Motion: the hero letters rise one by one, your photo fades in and floats slowly, the red word and photo drift a little with the mouse, numbers count up, sections ease in as you scroll, project cards tilt and shine, the work-process steps glow in turn, the laptop in the contact band flips through your projects, and pages fade into each other. The pause button in the top bar stops all of it, and visitors who ask their device for reduced motion get a still page.
+- Fonts: **Anton** (tall headings), **Allura** ("Hello, I'm" and the signature) and **Inter** (reading). All served from your own site.
+- Your crown (background removed) is the logo, the browser-tab icon and the phone home-screen icon.
 
-**Two colour directions**
+**Colours:** change them in `src\styles\accent.css`.
 
-| | Colour | Why |
-| --- | --- | --- |
-| **A, in use** | Warm orange `#ff9238` (buttons `#b4500a`) | Glows against the gold crown and the black page, and matches the StockMarketLab and Caelora pages. |
-| B | Coronation gold `#e0b354` | Quieter and more formal, and the same family as the crown itself. |
-
-Switch in one file: `src\styles\accent.css`.
 
 **Image rights:** make sure you are allowed to use the crown image publicly (you made it, or its licence allows it).
 
@@ -196,29 +188,22 @@ Switch in one file: `src\styles\accent.css`.
 
 - **Astro**, not Next.js: your site is mostly pages and writing, so Astro ships very little JavaScript. It builds to plain files that Cloudflare hosts free.
 - **Cloudflare**, not Vercel, because you asked for it.
-- Dark theme only, as you asked.
-- The tapes are drawn by the site itself, not taken from stock photos, so there is no licence problem.
+- Dark is the default theme; light is a choice the visitor can make.
 - Formspree, because it needs no secret key in your code.
 - No analytics.
 - Community platform names are generic until you tell me which you use.
 
-## The ring, the reveal and the tapes
+## Where things are
 
 | Change | Where |
 | --- | --- |
-| Ring speed (bigger is faster) | `SPEED` in `src\lib\orbit.js` |
-| How much of the ring shows | `ARC` in `src\lib\orbit.js` |
-| Tape speed | the `--s` values (`44s`, `36s` ...) near `.tape.t1` in `src\styles\global.css` |
-| Tape word | `cautionWord` (now "The world of tech") in `src\i18n\ui.ts` |
-| Your photo in the reveal | `src\assets\photo\cutout.png` (a picture of you with a transparent background) |
-| Your photo in the orange frame | `src\assets\photo\bharat.jpg` |
+| Your name, role, intro, numbers, education, skills, process steps, quote | `src\content\en\profile.ts` |
+| Button and menu words | `src\i18n\ui.ts` |
+| Your photo | `src\assets\photo\bharat.png` |
+| Colours | `src\styles\accent.css` |
+| Animation code | `src\lib\motion.js` and the animation parts of `src\styles\global.css` |
 
-- The ring pauses when the mouse is over a project, and there is a "Pause motion" button.
-- Visitors whose computer asks for reduced motion see the ring still. The reveal still works when they touch the crown.
-- With fewer than 6 projects, cards repeat so the ring does not look empty.
-- If a phone or browser cannot do WebGL, the plain crown picture stays and nothing breaks.
-- Keyboard users: Tab to a project and it moves into clear view. A hidden "Reveal my photo" button appears when you Tab to it.
-- To change your photo later, make a new background-free PNG (for example with remove.bg), save it as `cutout.png`, and replace `bharat.jpg` too.
+- If a project is marked `featured: true` it shows on the home page (and in the laptop in the contact band).
 
 ## Adding Marathi or Hindi later
 

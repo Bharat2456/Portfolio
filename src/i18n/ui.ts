@@ -3,7 +3,8 @@
 const en = {
   navHome: 'Home', navProjects: 'Projects', navAbout: 'About', navCommunity: 'Community',
   navUpdates: 'Build log', navContact: 'Contact', menu: 'Menu', skip: 'Skip to content',
-  pause: 'Pause motion', play: 'Play motion', orbit: 'My projects, passing behind the crown', touch: 'Touch the crown', reveal: 'Reveal my photo', cautionWord: 'The world of tech',
+  pause: 'Pause motion', play: 'Play motion', themeToLight: 'Switch to light theme', themeToDark: 'Switch to dark theme',
+  freelance: 'Open for freelance', aiHead: 'AI tools', quoteFoot: 'Let\'s build something useful together.', available: 'Open to work from anywhere', selected: 'Selected projects', viewAll: 'View all projects', eduSkills: 'Education & skills', education: 'Education', skillsHead: 'Skills', process: 'Work process', workTogether: 'Let\'s work together', workText: 'I am open to new projects and collaborations. Tell me what you want to build.', statProjects: 'Working projects', hello: 'Hello, I\'m', byLabel: 'Open the project', formLink: 'Send me a message', locationLabel: 'Based in',
   seeWork: 'See my work', talk: 'Talk to me',
   whatIDo: 'What I do',
   latest: 'Latest updates', allUpdates: 'Read the build log',
