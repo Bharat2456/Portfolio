@@ -55,12 +55,16 @@ export const profile = {
     'I use AI as a force multiplier, and I check what it gives me before I trust it.',
     'I say clearly what I know and what I do not.',
   ],
-  // Delete all entries to hide the timeline.
-  timeline: [
-    { when: '[ADD] year', what: '[ADD] What you started' },
-    { when: '[ADD] year', what: '[ADD] What you built next' },
-    { when: '[ADD] year', what: '[ADD] Where you are now' },
-  ],
+
+  freelance: {
+    title: 'Work with me',
+    lead: 'I also work as a freelancer.',
+    text: [
+      'If you would like to buy one of my projects, or need a custom build for yourself or your agency, I would be glad to hear from you.',
+      'Tell me what you want to achieve and I will come back with how I would approach it, what it would take, and a plan we can both rely on.',
+    ],
+    points: ['Buy one of my projects', 'A custom build for you or your agency', 'AI assistants, automation and multi-agent workflows'],
+  },
 
   replyTime: '[ADD: for example, within 3 working days]',
 

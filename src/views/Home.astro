@@ -7,12 +7,11 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Signup from '../components/Signup.astro';
 import { site } from '../site.config';
 import { useUI } from '../i18n/ui';
-import { profiles, getProjects, getPosts, localPath, slug, formatDate } from '../lib/content';
+import { profiles, getProjects, localPath } from '../lib/content';
 const { lang } = Astro.props;
 const t = useUI(lang);
 const me = profiles[lang];
 const projects = (await getProjects(lang)).filter((p) => p.data.featured);
-const posts = (await getPosts(lang)).slice(0, 3);
 const photos = import.meta.glob('../assets/photo/*.{jpg,jpeg,png,webp}', { eager: true });
 const photo = photos[`../assets/photo/${me.photoFile}`]?.default;
 const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? photo;
@@ -100,25 +99,6 @@ let li = 0;
       </figure>
     </div>
   </section>
-
-  <div class="wrap">
-    <section class="section" aria-labelledby="latest">
-      <div class="sec-head reveal">
-        <h2 id="latest">{t.latest}</h2>
-        <span class="sec-line" aria-hidden="true"></span>
-        <a class="more" href={localPath(lang, '/updates/')}>{t.allUpdates} <Icon name="arrow" size={20} /></a>
-      </div>
-      <ul class="plain rows">
-        {posts.map((p) => (
-          <li class="reveal">
-            <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date, lang)}</time>
-            <h3><a href={localPath(lang, `/updates/${slug(p)}/`)}><T text={p.data.title} /></a></h3>
-            <p><T text={p.data.summary} /></p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  </div>
 
   <section class="together" aria-labelledby="together">
     <div class="wrap together-grid">

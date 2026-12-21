@@ -14,8 +14,5 @@ export const slug = (entry: { id: string }) => entry.id.split('/').slice(1).join
 export const getProjects = async (lang: Lang) =>
   (await getCollection('projects', (e) => e.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
 
-export const getPosts = async (lang: Lang) =>
-  (await getCollection('posts', (e) => e.id.startsWith(`${lang}/`))).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
 export const formatDate = (date: Date, lang: Lang) =>
   date.toLocaleDateString(`${lang}-IN`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

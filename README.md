@@ -85,21 +85,10 @@ To remove a project, delete its `.md` card file, its `src\assets\screenshots\` f
 
 Screenshots live inside each project's page folder (`public\projects\my-project\assets\img\`), and come from the project's pack. **Before adding a screenshot, hide emails, names, keys, account numbers and any source code.**
 
-## 5. Add a blog post
-
-```powershell
-Copy-Item src\content\posts\en\_TEMPLATE.md src\content\posts\en\my-first-build.md
-notepad src\content\posts\en\my-first-build.md
-```
-
-Set the title, date (`YYYY-MM-DD`) and summary, then write below the second `---`. Posts dated in the future still show, so use the real date.
-
----
-
 ## 6. Connect the forms (Formspree)
 
 1. Sign up at <https://formspree.io> with your email address and verify it. Messages from your forms are sent to that address. Your email is never written into the website, so spammers cannot collect it from the page or from GitHub.
-2. Create two forms: "Contact" and "Updates".
+2. Create two forms: "Contact" and "Updates" (the Updates form is the "Get updates" sign-up box).
 3. Each form has an address like `https://formspree.io/f/abcdwxyz`. The last part is the form ID.
 4. Put them in `src\site.config.ts` as `contactFormId` and `signupFormId`.
 
@@ -186,7 +175,7 @@ The look follows your reference pictures.
 
 ## Choices I made for you
 
-- **Astro**, not Next.js: your site is mostly pages and writing, so Astro ships very little JavaScript. It builds to plain files that Cloudflare hosts free.
+- **Astro**, not Next.js: your site is mostly pages, so Astro ships very little JavaScript. It builds to plain files that Cloudflare hosts free.
 - **Cloudflare**, not Vercel, because you asked for it.
 - Dark is the default theme; light is a choice the visitor can make.
 - Formspree, because it needs no secret key in your code.
@@ -207,7 +196,7 @@ The look follows your reference pictures.
 
 ## Adding Marathi or Hindi later
 
-Text is already separated by language. For Marathi (`mr`): add an `mr` block in `src\i18n\ui.ts`; copy `content\en` to `content\mr` and the `en` folders in `projects`, `posts` and `legal` to `mr`; register the profile in `src\lib\content.ts`; add page files under `src\pages\mr\`. The fonts need a Devanagari font added too. This step needs some coding, so ask for help when you get there.
+Text is already separated by language. For Marathi (`mr`): add an `mr` block in `src\i18n\ui.ts`; copy `content\en` to `content\mr` and the `en` folders in `projects` and `legal` to `mr`; register the profile in `src\lib\content.ts`; add page files under `src\pages\mr\`. The fonts need a Devanagari font added too. This step needs some coding, so ask for help when you get there.
 
 ## Analytics (optional, off now)
 

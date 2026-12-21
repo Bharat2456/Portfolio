@@ -19,7 +19,7 @@ const fullTitle = title ? `${title} | ${me.name}` : me.name;
 const desc = description ?? me.positioning;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image || '/og.jpg', Astro.site).href;
-const nav = [['/', t.navHome], ['/projects/', t.navProjects], ['/about/', t.navAbout], ['/community/', t.navCommunity], ['/updates/', t.navUpdates], ['/contact/', t.navContact]];
+const nav = [['/', t.navHome], ['/projects/', t.navProjects], ['/about/', t.navAbout], ['/community/', t.navCommunity], ['/contact/', t.navContact]];
 const here = (href) => href === '/' ? Astro.url.pathname === localPath(lang, '/') : Astro.url.pathname.startsWith(localPath(lang, href));
 ---
 <!doctype html>

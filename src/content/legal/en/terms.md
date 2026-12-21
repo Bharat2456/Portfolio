@@ -6,7 +6,7 @@ By using this website you agree to these terms.
 
 ## What this site is
 
-A portfolio that shows projects, writing and community links. It does not sell anything today and does not give you access to the products shown.
+A portfolio that shows projects and community links. Nothing is sold through this website, and it does not give you access to the products shown. If you want to buy a project or ask for custom work, we agree the details directly before anything is paid for or delivered.
 
 ## Ownership
 

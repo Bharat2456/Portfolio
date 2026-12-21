@@ -40,9 +40,6 @@ Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
 - [ ] The broker-data plan (Angel One and similar) is listed as a "next" item only. Edit it when you build it
 - [ ] The Marcellus font licence file had its author's contact email removed (licence text and copyright name are kept)
 
-## Posts (`src\content\posts\en\`)
-- [ ] Replace or delete the 2 sample posts (their dates are samples too)
-
 ## Legal pages (`src\content\legal\en\`)
 - [ ] Privacy: date, city and state, how long messages are kept, response days
 - [ ] Terms: date, city for courts

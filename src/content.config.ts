@@ -48,14 +48,9 @@ const projects = defineCollection({
   }),
 });
 
-const posts = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/posts' }),
-  schema: z.object({ title: z.string(), date: z.coerce.date(), summary: z.string() }),
-});
-
 const legal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
   schema: z.object({ title: z.string(), updated: z.string() }),
 });
 
-export const collections = { projects, posts, legal };
+export const collections = { projects, legal };
