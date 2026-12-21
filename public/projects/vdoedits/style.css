@@ -1,6 +1,6 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-var-latin.woff) format("woff")}
 @font-face{font-family:Marcellus;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/marcellus-latin.woff) format("woff")}
-:root{--bg:#0b0d09;--s1:#12150e;--s2:#191d13;--line:#2a3020;--tx:#f2f2f4;--mu:#a4a4b0;--tape:#e0182d;--acc:#cdf564;--reddk:#4b5e17;--ok:#34c38a;--warn:#f0a43a;--r:18px}
+:root{--bg:#0b0d09;--s1:#12150e;--s2:#191d13;--line:#2a3020;--tx:#f2f2f4;--mu:#a4a4b0;--tape:#e0701a;--acc:#cdf564;--reddk:#4b5e17;--ok:#34c38a;--warn:#f0a43a;--r:18px}
 *{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
 body{overflow-x:clip;background:var(--bg);color:var(--tx);font:400 17px/1.65 Inter,system-ui,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}a{color:inherit}

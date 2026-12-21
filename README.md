@@ -1,6 +1,6 @@
 # Builder portfolio
 
-Your portfolio website with a light community layer. Dark theme only: black and crimson, taken from your crown image.
+Your portfolio website with a light community layer. Dark theme only: black and orange, with a golden crown whose drips are blood red.
 Everything marked **[ADD]** is a placeholder for you to replace.
 
 Also read: `PLACEHOLDERS.md` (what to fill in) and `LAUNCH-CHECKLIST.md` (before you share the link).
@@ -170,14 +170,14 @@ Turn on auto-renew and two-step login on both the registrar and Cloudflare.
 
 ## Design
 
-The image is engraved regalia: pure black, one arterial red, fine linework, arches, paint drips. The site follows it:
+The crown is engraved regalia in gold, with rubies, emeralds and pearls, and blood-red drips. The site follows it: pure black, warm orange, fine linework, arches, paint drips:
 
 - One dark theme. The page is pure black, so the image has no visible edges.
 - Your crown (background removed) is also the logo: top-left of every page, the browser-tab icon and the phone home-screen icon. Replace `src/assets/logo.png`, `public/logo.png`, `public/favicon.png` and `public/apple-touch-icon.png` to change it.
 - A hologram crown in the centre. Your name and your projects travel on a ring behind it, from right to left: large at the sides, smaller as they pass behind the crown.
 - Touch or move over the crown (cursor or finger) and water-like ripples reveal your photo, without its background. Each ripple fades by itself after about two seconds, so the crown always returns on its own. (To change the time, edit `SHOW` in `src/lib/reveal.js`.)
-- Six crossing CAUTION tapes after the hero. The words travel along each tape, and every other tape runs the opposite way.
-- Your photo sits in a red sci-fi frame in the "What I do" section.
+- Six crossing orange tapes saying "The world of tech" after the hero. The words travel along each tape, and every other tape runs the opposite way.
+- Your photo sits in an orange sci-fi frame in the "What I do" section.
 - Framed cards like engraved plates, an arched photo frame like the crown's arches, diamond status marks like its jewels.
 - **Grenze** (a blackletter-influenced serif) for headings, **Source Sans 3** for reading. Both are served from your own site.
 
@@ -185,8 +185,8 @@ The image is engraved regalia: pure black, one arterial red, fine linework, arch
 
 | | Colour | Why |
 | --- | --- | --- |
-| **A, in use** | Arterial crimson `#b80f19` | Matches the image exactly, so the page and picture read as one. Bold, yet calm on large black areas. |
-| B | Coronation gold `#e0b354` | The other royal colour. Quieter and more formal, but the red crown then stands apart from the buttons. |
+| **A, in use** | Warm orange `#ff9238` (buttons `#b4500a`) | Glows against the gold crown and the black page, and matches the StockMarketLab and Caelora pages. |
+| B | Coronation gold `#e0b354` | Quieter and more formal, and the same family as the crown itself. |
 
 Switch in one file: `src\styles\accent.css`.
 
@@ -209,9 +209,9 @@ Switch in one file: `src\styles\accent.css`.
 | Ring speed (bigger is faster) | `SPEED` in `src\lib\orbit.js` |
 | How much of the ring shows | `ARC` in `src\lib\orbit.js` |
 | Tape speed | the `--s` values (`44s`, `36s` ...) near `.tape.t1` in `src\styles\global.css` |
-| Tape word | `cautionWord` in `src\i18n\ui.ts` |
+| Tape word | `cautionWord` (now "The world of tech") in `src\i18n\ui.ts` |
 | Your photo in the reveal | `src\assets\photo\cutout.png` (a picture of you with a transparent background) |
-| Your photo in the red frame | `src\assets\photo\bharat.jpg` |
+| Your photo in the orange frame | `src\assets\photo\bharat.jpg` |
 
 - The ring pauses when the mouse is over a project, and there is a "Pause motion" button.
 - Visitors whose computer asks for reduced motion see the ring still. The reveal still works when they touch the crown.

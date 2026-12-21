@@ -47,8 +47,8 @@ if (holo && stage && gl) {
       float scan = 1.0 - 0.1 * (0.5 + 0.5 * sin(uv.y * uLines)) * holo;
       float b = smoothstep(0.07, 0.0, abs(fract(uBand * 0.12) - uv.y));
       col.rgb *= scan;
-      col.rgb += vec3(1.0, 0.2, 0.22) * b * 0.2 * col.a * holo;
-      col.rgb += vec3(0.9, 0.3, 0.3) * glint * 0.12 * col.a;
+      col.rgb += vec3(1.0, 0.62, 0.2) * b * 0.2 * col.a * holo;
+      col.rgb += vec3(1.0, 0.7, 0.35) * glint * 0.12 * col.a;
       gl_FragColor = col;
     }`;
 

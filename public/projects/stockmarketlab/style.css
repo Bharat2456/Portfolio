@@ -20,7 +20,7 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-.01em;margin:1
 .tagline{font-size:clamp(20px,2.2vw,26px);font-weight:600;margin-bottom:14px}.summary{color:var(--mu);max-width:560px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-block;padding:13px 22px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:15px;text-decoration:none;background:var(--s1);transition:.2s}.btn:hover{border-color:var(--red2);transform:translateY(-2px)}
-.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.primary:hover{background:var(--red2)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#0a0a0c}.btn.primary:hover{background:var(--red2)}
 .window{background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -25px rgba(0,0,0,.9)}
 .window.glow{box-shadow:0 0 0 1px rgba(224,112,26,.35),0 30px 90px -20px rgba(224,112,26,.45)}
 .window-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--s2);border-bottom:1px solid var(--line)}
