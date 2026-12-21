@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import Signup from '../components/Signup.astro';
+import { useUI } from '../i18n/ui';
+import { profiles, localPath } from '../lib/content';
+const { lang } = Astro.props;
+const t = useUI(lang);
+const me = profiles[lang];
+const photos = import.meta.glob('../assets/photo/*.{jpg,jpeg,png,webp}', { eager: true });
+const photo = photos[`../assets/photo/${me.photoFile}`]?.default;
+const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? photo;
+---
+<Base lang={lang} title={t.aboutTitle}>
+  <div class="wrap page-head">
+    <div class="about-top">
+      <div>
+        <h1>{t.aboutTitle}</h1>
+        <p class="lede"><T text={me.positioning} /></p>
+        {me.story.map((p) => <p><T text={p} /></p>)}
+      </div>
+      {photo && <figure class="about-photo reveal"><Image class="ph-dark" src={photoDark} alt={me.photoAlt} widths={[320, 640]} sizes="20rem" loading="eager" /><Image class="ph-light" src={photo} alt={me.photoAlt} widths={[320, 640]} sizes="20rem" loading="lazy" /></figure>}
+    </div>
+    <section class="work-panel reveal" aria-labelledby="work-with-me">
+      <div>
+        <h2 id="work-with-me">{me.freelance.title}</h2>
+        <p class="work-lead">{me.freelance.lead}</p>
+        {me.freelance.text.map((p) => <p><T text={p} /></p>)}
+        <a class="btn" href={localPath(lang, '/contact/')}>{t.freelance}</a>
+      </div>
+      <ul class="work-points plain">{me.freelance.points.map((x) => <li>{x}</li>)}</ul>
+    </section>
+    <section class="section reveal">
+      <h2>{t.skills}</h2>
+      <ul class="plain rows">
+        {me.skills.map((s) => <li><h3>{s.group}</h3><ul class="tags">{s.items.map((i) => <li><T text={i} /></li>)}</ul></li>)}
+      </ul>
+    </section>
+    <section class="section reveal"><h2>{t.style}</h2><ul>{me.workingStyle.map((w) => <li><T text={w} /></li>)}</ul></section>
+    <Signup lang={lang} />
+  </div>
+</Base>

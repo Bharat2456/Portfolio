@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { useUI } from '../i18n/ui';
+import { getProjects } from '../lib/content';
+const { lang } = Astro.props;
+const t = useUI(lang);
+const projects = await getProjects(lang);
+---
+<Base lang={lang} title={t.projectsTitle} description={t.projectsIntro}>
+  <div class="wrap page-head">
+    <h1 class="page-title">{t.projectsTitle}</h1>
+    <ul class="pcards section">{projects.map((p, i) => <ProjectCard project={p} lang={lang} level="h2" n={i + 1} />)}</ul>
+  </div>
+</Base>

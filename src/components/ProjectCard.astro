@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { useUI } from '../i18n/ui';
+import { slug, localPath } from '../lib/content';
+const { project, lang, level = 'h3', n = 0 } = Astro.props;
+const t = useUI(lang);
+const d = project.data;
+const Heading = level;
+const num = String(n).padStart(2, '0');
+---
+<li class="pcard reveal" data-tilt data-status={d.status}>
+  <div class="pcard-shot"><Image src={d.thumbnail} alt={d.thumbnailAlt} width={640} height={400} widths={[400, 640]} sizes="(max-width: 48rem) 90vw, 24rem" loading="lazy" /></div>
+  <div class="pcard-row">
+    <span class="pcard-n" aria-hidden="true">{num}</span>
+    <div class="pcard-text">
+      <Heading class="pcard-title"><a href={localPath(lang, `/projects/${slug(project)}/`)}><T text={d.title} /></a></Heading>
+      <p class="pcard-sub">{d.tech.slice(0, 3).join(' · ')}</p>
+      <span class:list={['status', d.status]}>{t[d.status]}</span>
+    </div>
+    <span class="pcard-go" aria-hidden="true"><Icon name="arrow" /></span>
+  </div>
+</li>

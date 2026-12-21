@@ -1,0 +1,22 @@
+---
+import { site } from '../site.config';
+import { useUI } from '../i18n/ui';
+import { localPath } from '../lib/content';
+import T from './T.astro';
+const { lang } = Astro.props;
+const t = useUI(lang);
+const id = site.contactFormId;
+---
+<form class="form" id="contact-form" data-form method="POST" action={id ? `https://formspree.io/f/${id}` : '#contact-form'}
+  data-ready={id ? 'yes' : undefined} data-ok={t.sentContact} data-fail={t.failed} data-off={t.notConnected} data-sending={t.sending}>
+  <label>{t.name}<input type="text" name="name" autocomplete="name" maxlength="100" required /></label>
+  <label>{t.email}<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+  <label>{t.message}<textarea name="message" rows="6" maxlength="3000" required></textarea></label>
+  <input type="hidden" name="_subject" value="Website: contact message" />
+  <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  <label class="check"><input type="checkbox" name="consent" value="yes" required />
+    <span>{t.consentContact} <a href={localPath(lang, '/privacy/')}>{t.privacyLink}</a>.</span></label>
+  <button class="btn" type="submit">{t.send}</button>
+  <p class="form-status" role="status"><T text={id ? '' : '[ADD] form ID in src/site.config.ts'} /></p>
+</form>
+<script>import '../lib/forms.js';</script>

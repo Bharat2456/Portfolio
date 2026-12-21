@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { useUI } from '../i18n/ui';
+const t = useUI('en');
+---
+<Base title={t.notFound} noindex>
+  <div class="wrap page-head">
+    <h1>{t.notFound}</h1>
+    <p>{t.notFoundText}</p>
+    <p class="actions"><a class="btn" href="/">{t.home}</a></p>
+  </div>
+</Base>
