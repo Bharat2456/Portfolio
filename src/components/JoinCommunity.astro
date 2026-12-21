@@ -2,7 +2,7 @@
 import { site } from '../site.config';
 import { useUI } from '../i18n/ui';
 import { localPath } from '../lib/content';
-const { lang } = Astro.props;
+const { lang, here = false } = Astro.props;
 const t = useUI(lang);
 const c = site.community;
 ---
@@ -15,7 +15,7 @@ const c = site.community;
       {c.url
         ? <a class="btn" href={c.url} rel="noopener noreferrer">{t.joinBtn}</a>
         : <button class="btn" type="button" disabled>{t.comingSoon}</button>}
-      <a class="btn ghost" href={localPath(lang, '/community/')}>{t.aboutCommunity}</a>
+      {!here && <a class="btn ghost" href={localPath(lang, '/community/')}>{t.aboutCommunity}</a>}
     </div>
   </div>
 </aside>

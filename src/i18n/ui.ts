@@ -6,7 +6,6 @@ const en = {
   pause: 'Pause motion', play: 'Play motion', themeToLight: 'Switch to light theme', themeToDark: 'Switch to dark theme',
   freelance: 'Talk to me', aiHead: 'AI tools', howIWork: 'How I work', quoteFoot: 'Let\'s build something useful together.', available: 'Open to work from anywhere', selected: 'Selected projects', viewAll: 'View all projects', eduSkills: 'Education & skills', education: 'Education', skillsHead: 'Skills', process: 'Work process', workTogether: 'Let\'s work together', workText: 'I am open to new projects and collaborations. Tell me what you want to build.', statProjects: 'Working projects', hello: 'Hello, I\'m', byLabel: 'Open the project', formLink: 'Send me a message', locationLabel: 'Based in',
   seeWork: 'See my work', talk: 'Talk to me',
-  whatIDo: 'What I do',
   projectsTitle: 'Projects', projectsIntro: 'My working projects. Each one is an engine that runs on localhost.',
   status: 'Status', tech: 'Tech', all: 'All', showing: 'Projects shown:', noMatch: 'No project matches these filters. Choose "All" to reset.',
   live: 'Live', beta: 'In beta', soon: 'Coming soon', localhost: 'Working on localhost',

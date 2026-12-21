@@ -34,12 +34,6 @@ export const profile = {
   photoFileDark: 'bharat-dark.png', // dark theme (the default)
   photoAlt: 'Portrait of Bharat Chandrakant Wagh',
 
-  whatIDo: [
-    { title: 'Build products', text: 'I turn a rough idea into something people can try. [ADD] your example.' },
-    { title: 'Explain the thinking', text: 'I write down why I made each choice. [ADD] your example.' },
-    { title: 'Learn with others', text: 'I share notes and help where I can. [ADD] your example.' },
-  ],
-
   story: [
     'I am a third-year Computer Engineering student at PVPIT, Pune. For almost three years I have been building and experimenting, and I learn fastest by shipping something real.',
     'I build with AI. I do not have decades of experience, and I do not pretend to. What I have is a method: solid AI fundamentals, the right tools, multi-agent workflows and careful checking, so what I deliver works and holds up.',
