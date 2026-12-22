@@ -165,7 +165,8 @@ Each project is a small card file in `src/content/projects/en/` plus its own pag
 - [x] Project pages with their own looks
 - [x] BuildAegis community
 - [x] Contact form with reveal-email and spam protection
-- [ ] More project pages (AgentFlow is next)
+- [x] AgentFlow project page
+- [ ] More project pages
 - [ ] Certificates page
 - [ ] BuildAegis programs: competitions, hackathons, webinars
 
