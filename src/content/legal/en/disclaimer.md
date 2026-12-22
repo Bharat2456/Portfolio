@@ -25,7 +25,7 @@ I build with AI tools and check what they produce, but AI can make mistakes. Pro
 
 ## Community and career information
 
-Career, internship, opportunity and AI information shared in OpenDev-India is for general awareness. I do not guarantee any job, internship, selection or result, and you should verify details with the official source before applying or paying anything. Never pay anyone to get a job or internship because of something you saw in the community.
+Career, internship, opportunity and AI information shared in BuildAegis is for general awareness. I do not guarantee any job, internship, selection or result, and you should verify details with the official source before applying or paying anything. Never pay anyone to get a job or internship because of something you saw in the community.
 
 ## Projects
 

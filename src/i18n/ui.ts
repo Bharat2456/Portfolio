@@ -20,7 +20,7 @@ const en = {
   contactTitle: 'Talk to me', contactIntro: 'Send me a message with the form, or reach me directly.',
   reply: 'Expected reply time:', email: 'Email', linkedin: 'LinkedIn', github: 'GitHub',
   name: 'Name', message: 'Message', send: 'Send message',
-  joinTitle: 'Join OpenDev-India', joinText: 'My community for builders and learners. Get early updates on my projects, career information and AI news, and meet people who build.',
+  joinTitle: 'Join BuildAegis', joinText: 'My community for builders and learners. Get early updates on my projects, career information and AI news, and meet people who build.',
   joinBtn: 'Join on WhatsApp', aboutCommunity: 'About the community', ambassadorHead: 'Campus ambassador roles',
   consentContact: 'I agree that my name, email and message are used to reply to me, as described in the',
   privacyLink: 'privacy page',

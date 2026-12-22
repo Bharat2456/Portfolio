@@ -1,227 +1,185 @@
-# Builder portfolio
+<div align="center">
 
-Your portfolio website with a light community layer. Two themes: dark (the default, black and red) and light (cream and wine), with a switch in the top bar. Each project page has its own theme.
-Anything you still want to review is listed in `PLACEHOLDERS.md`.
+<img src="public/projects/portfolio/assets/img/crown.png" alt="Crown logo" height="110">&nbsp;&nbsp;&nbsp;&nbsp;<img src="public/projects/portfolio/assets/img/buildaegis.png" alt="BuildAegis logo" height="110">
 
-Also read: `PLACEHOLDERS.md` (what to fill in) and `LAUNCH-CHECKLIST.md` (before you share the link).
+# Portfolio
 
----
+**A fast, private builder portfolio with a dark and a light theme, project pages that each have their own look, and a community attached.**
 
-## 1. Run it on your Windows computer
+[**Live site**](https://portfolio.bharatwagh.workers.dev/) &nbsp;·&nbsp; [**Demo video**](public/projects/portfolio/assets/demo.mp4) &nbsp;·&nbsp; [**Join BuildAegis**](https://whatsapp.com/channel/0029VbEEfQKK0IBqlE4P0G0I)
 
-**Once only.** Open PowerShell (Start menu, type `PowerShell`) and run:
+![Astro](https://img.shields.io/badge/Astro-static_site-ff5d01?logo=astro&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Hosted_on-Cloudflare-f38020?logo=cloudflare&logoColor=white)
+![No tracking](https://img.shields.io/badge/Tracking-none-2ea44f)
+![Security headers](https://img.shields.io/badge/Security-strict_CSP_%2B_HSTS-d9131c)
+![Themes](https://img.shields.io/badge/Themes-dark_%2B_light-8c0b12)
 
-```powershell
-winget install OpenJS.NodeJS.LTS
-winget install Git.Git
-```
+<a href="public/projects/portfolio/assets/demo.mp4"><img src="public/projects/portfolio/assets/img/og.png" alt="Portfolio in its dark and light themes. Click to open the demo video." width="860"></a>
 
-Close PowerShell and open it again. Check both work:
-
-```powershell
-node -v
-git --version
-```
-
-`node -v` must show 22.23.4 or higher (24 is fine). If it is lower, run `winget upgrade OpenJS.NodeJS.LTS`.
-
-**Unzip the project.** Change the path if your ZIP is somewhere else:
-
-```powershell
-Expand-Archive "$HOME\Downloads\builder-portfolio.zip" -DestinationPath "$HOME\Documents"
-cd "$HOME\Documents\builder-portfolio"
-npm.cmd install
-npm.cmd run dev
-```
-
-Open <http://localhost:4321> in your browser. Edit a file, save, and the page updates. Press `Ctrl + C` in PowerShell to stop.
-
-(`npm.cmd` avoids a common Windows "running scripts is disabled" error.)
+</div>
 
 ---
 
-## 2. Change your details
+## What this is
 
-Open any file with Notepad, for example `notepad src\content\en\profile.ts`.
-Change only the text inside the quotes. Keep the quotes and commas.
-If your text has an apostrophe, keep double quotes around it: `"I'm learning"`.
+This is the personal portfolio of **Bharat Chandrakant Wagh**, a builder and Computer Engineering student from Pune, India. It shows his projects, tells his story, lets people write to him, and is the front door of his community, **BuildAegis**.
 
-| What | File |
+The site is a project in its own right. It is built to be quick to read, safe by design and honest about what each project is:
+
+- **No tracking.** No analytics, no cookies, no third-party scripts.
+- **No database, no login, no server code of its own.** Every page is built ahead of time into plain files.
+- **Two themes.** Dark (default, black and red) and light (cream and wine), one click apart and remembered on the device.
+- **Each project has its own page** with its own colours, screenshots, product tour and demo video.
+- **Contact without exposing an email.** The address only appears when a visitor clicks *Reveal email*.
+
+## Screenshots
+
+| Home (dark) | Home (light) |
 | --- | --- |
-| Name, headline, about, skills, timeline, community rules, reply time | `src\content\en\profile.ts` |
-| Website address, form IDs, LinkedIn, OpenDev-India link | `src\site.config.ts` |
-| Button and menu words | `src\i18n\ui.ts` |
-| Privacy, Terms, Disclaimer | `src\content\legal\en\` |
+| ![Home, dark](public/projects/portfolio/assets/img/01-home-hero.webp) | ![Home, light](public/projects/portfolio/assets/img/10-light-home.webp) |
 
-**Your photos:** `src\assets\photo\bharat-dark.png` is shown in the dark theme and `bharat-light.png` in the light theme (both have transparent backgrounds). Replace them with the same names, or set `photoFile` and `photoFileDark` in `profile.ts`.
-
-**Find what is left:** `npm.cmd run placeholders`
-
----
-
-## 3. Add a project
-
-Each project comes as a "portfolio pack" (see `Project-Pack-Prompt.txt`). The example uses the name `my-project`. Use small letters and dashes.
-
-1. Copy the pack's `page` folder to `public\projects\my-project\`. In `page\script.js` and `index.html`, "All projects" should point to `/projects/` (already so in the packs I add).
-2. Copy the pack's `grid.png` to `src\assets\screenshots\my-project\thumbnail.png`.
-3. Make the card file:
-
-```powershell
-Copy-Item src\content\projects\en\_TEMPLATE.md src\content\projects\en\my-project.md
-New-Item -ItemType Directory src\assets\screenshots\my-project
-notepad src\content\projects\en\my-project.md
-```
-
-4. In `astro.config.mjs`, add `'my-project'` to the `customPages` list so it appears in the sitemap.
-
-In the card file: `status` is `localhost`, `live`, `beta` or `soon`. `featured: true` makes it show on the home page, and `order` sets the sequence. `financeRelated: true` adds the "not investment advice" notice.
-
-Rules for every project page: no "Current status" section, and "What comes next" goes under "Points to be noted:" in the Disclaimer.
-
-To remove a project, delete its `.md` card file, its `src\assets\screenshots\` folder and its `public\projects\` folder (and its name in `astro.config.mjs`).
-
-## 4. Screenshots
-
-Screenshots live inside each project's page folder (`public\projects\my-project\assets\img\`), and come from the project's pack. **Before adding a screenshot, hide emails, names, keys, account numbers and any source code.**
-
-## 6. Connect the forms (Formspree)
-
-1. Sign up at <https://formspree.io> with **bwagh769@gmail.com** and verify it. Messages from the "Talk to me" form are delivered to that inbox. (This is the only way the form can reach your inbox: the website cannot send email by itself, so until you do this step the form says it is not connected yet.) Your email is shown on the Talk to me page and the home page behind a "Reveal email" button (it is only put together when a visitor clicks, so spam robots do not find it). It is set in `src\site.config.ts`.
-2. Create one form called "Contact". (Already done: the form ID is `mwlbrzno` in `src\site.config.ts`.)
-3. The form has an address like `https://formspree.io/f/abcdwxyz`. The last part is the form ID.
-4. Put it in `src\site.config.ts` as `contactFormId`.
-
-A form ID is public by design, so it is not a secret. The free plan currently starts at 50 submissions a month, and free accounts see the last 30 days, so save anything you need.
-
-The community is OpenDev-India on WhatsApp (link in `src\site.config.ts`). There is no email newsletter. Note: a WhatsApp *Channel* is one-way (you post, people follow). For members to chat, also create a WhatsApp Community or group and swap the link.
-
-Spam protection: a hidden "honeypot" field, plus Formspree's own filtering.
-
----
-
-## 7. Put it on GitHub
-
-Create an **empty** repository at <https://github.com/new> named `builder-portfolio` (no README, no .gitignore). Then:
-
-```powershell
-cd "$HOME\Documents\builder-portfolio"
-git config --global user.name "Your Name"
-git config --global user.email "YOUR-GITHUB-NOREPLY-EMAIL"
-git init -b main
-git add .
-git commit -m "First version of my portfolio"
-git remote add origin https://github.com/YOUR-USERNAME/builder-portfolio.git
-git push -u origin main
-```
-
-Your no-reply email is shown in GitHub under Settings, Emails (tick "Keep my email addresses private"). A browser window may open to sign you in.
-
-Use these commands rather than dragging files into the GitHub website, which can miss hidden files such as `.nvmrc`.
-
-## 8. Deploy on Cloudflare (free)
-
-1. Sign in at <https://dash.cloudflare.com>.
-2. Go to **Workers & Pages**, choose **Create**, then **Import a repository** (connect GitHub if asked).
-3. Pick `builder-portfolio`.
-4. Use these settings:
-   - Project name: `builder-portfolio` (must match `"name"` in `wrangler.jsonc`)
-   - Build command: `npm run build`
-   - Deploy command: `npx wrangler deploy`
-   - Root directory: leave as it is
-5. Choose **Deploy**. When it finishes you get an address ending in `.workers.dev`.
-
-**Then do this, or link previews will not work:** put that address in `url` in `src\site.config.ts` (no slash at the end), and push:
-
-```powershell
-git add .
-git commit -m "Set my website address"
-git push
-```
-
-Every `git push` publishes again automatically. Cloudflare's button names change from time to time.
-
-If you end up in the older **Pages** flow instead: build command `npm run build`, output directory `dist`.
-
----
-
-## 9. Buy a domain and connect it
-
-1. Choose a short name you can say out loud. `.com`, `.in` and `.dev` are common. Compare the **yearly renewal** price, not only the first year.
-2. Buy it from Cloudflare (**Domain Registration**, at cost price) if it offers your ending. If not, buy from any well-known registrar.
-3. Bought elsewhere? In Cloudflare choose **Add a domain**, pick the Free plan, and copy the two nameservers it gives you into your registrar's "Nameservers" setting. This can take up to a day.
-4. Open your Worker, then **Settings**, **Domains & Routes**, **Add**, **Custom domain**. Type your domain. HTTPS is set up for you.
-5. Change `url` in `src\site.config.ts` to `https://yourdomain.com`, then commit and push.
-
-Turn on auto-renew and two-step login on both the registrar and Cloudflare.
-
----
-
-## Design
-
-The look follows your reference pictures.
-
-- **Dark (default):** near-black page, a giant red "PORTFOLIO" word behind your photo, your name in tall white letters, red numbers, thin lines, and a red quote panel.
-- **Light:** the same layout and motion in cream paper and deep wine-red, with your cream-coat photo in front of the giant wine "PORTFOLIO" word.
-- The theme switch (sun/moon button) remembers the visitor's choice on their own device. Dark is always the default.
-- Motion: the hero letters rise one by one, your photo fades in and floats slowly, the red word and photo drift a little with the mouse, numbers count up, sections ease in as you scroll, project cards tilt and shine, the work-process steps glow in turn, the laptop in the contact band flips through your projects, and pages fade into each other. The pause button in the top bar stops all of it, and visitors who ask their device for reduced motion get a still page.
-- Fonts: **Anton** (tall headings), **Allura** ("Hello, I'm" and the signature) and **Inter** (reading). All served from your own site.
-- Your crown (background removed) is the logo, the browser-tab icon and the phone home-screen icon.
-
-**Colours:** change them in `src\styles\accent.css`.
-
-
-**Image rights:** make sure you are allowed to use the crown image publicly (you made it, or its licence allows it).
-
-## Choices I made for you
-
-- **Astro**, not Next.js: your site is mostly pages, so Astro ships very little JavaScript. It builds to plain files that Cloudflare hosts free.
-- **Cloudflare**, not Vercel, because you asked for it.
-- Dark is the default theme; light is a choice the visitor can make.
-- Formspree, because it needs no secret key in your code.
-- No analytics.
-- Community link is the OpenDev-India WhatsApp channel.
-
-## Where things are
-
-| Change | Where |
+| Projects | About |
 | --- | --- |
-| Your name, role, intro, numbers, education, skills, process steps, quote | `src\content\en\profile.ts` |
-| Button and menu words | `src\i18n\ui.ts` |
-| Your photos | `src\assets\photo\bharat-dark.png` (dark) and `bharat-light.png` (light) |
-| Colours | `src\styles\accent.css` |
-| Animation code | `src\lib\motion.js` and the animation parts of `src\styles\global.css` |
+| ![Projects](public/projects/portfolio/assets/img/05-projects.webp) | ![About](public/projects/portfolio/assets/img/06-about.webp) |
 
-- If a project is marked `featured: true` it shows on the home page (and in the laptop in the contact band).
-
-## Adding Marathi or Hindi later
-
-Text is already separated by language. For Marathi (`mr`): add an `mr` block in `src\i18n\ui.ts`; copy `content\en` to `content\mr` and the `en` folders in `projects` and `legal` to `mr`; register the profile in `src\lib\content.ts`; add page files under `src\pages\mr\`. The fonts need a Devanagari font added too. This step needs some coding, so ask for help when you get there.
-
-## Analytics (optional, off now)
-
-Cloudflare Web Analytics is cookie-free and records page views, referring sites, country, browser and device type, and page speed. To use it: turn it on in Cloudflare, then in `public\_headers` add `https://static.cloudflareinsights.com` after `script-src 'self'` and `https://cloudflareinsights.com` after `connect-src 'self'`. **Update the privacy page**, which currently says there are no analytics.
-
-## Security notes
-
-Security headers are in `public\_headers`. If you add any outside script or image, it will be blocked until you allow it there. That is intentional.
-
-`npm audit` may report moderate warnings in a tool used only while building (an image optimiser inside Astro). Do **not** run `npm audit fix --force`: it downgrades Astro and can break the site.
-
-## If something goes wrong
-
-| Problem | Fix |
+| Community | Talk to me |
 | --- | --- |
-| Build fails after editing | Read the message: it names the file. Usually a missing quote or comma, or a wrong image name (capitals matter). |
-| Cloudflare build fails on Node version | Check the file `.nvmrc` is in your GitHub repository. |
-| Deploy says the name does not match | Make the Cloudflare project name and `"name"` in `wrangler.jsonc` the same. |
-| Link preview shows nothing | Set `url` in `src\site.config.ts`, push, then test again. |
+| ![Community](public/projects/portfolio/assets/img/07-community.webp) | ![Talk to me](public/projects/portfolio/assets/img/08-talk-to-me.webp) |
 
-## Security notes
+<details>
+<summary>More screens, and the phone layout</summary>
 
-- The site is static: no database, no login, no server code, no secrets in the code. Only the Formspree form ID is in the code, and it is public by design.
-- `public\_headers` sets a strict Content Security Policy (only this site, Formspree and YouTube click-to-load), HSTS, no framing, no sniffing, and a locked-down browser permission list.
-- Turn on two-step sign-in for GitHub, Cloudflare, Formspree and your Gmail. These accounts are the real way a site like this gets attacked.
-- In Formspree (Settings), keep spam filtering on and, if your plan allows, restrict the form to your site address. Never share your Formspree login or put any API key in the code.
-- Never commit a `.env` file (it is already ignored). Before every deploy run `npm run build` and `npm run check-links`.
-- `npm audit` lists moderate notes inside `svgo` (a build-time tool). It never runs for visitors. Do not run `npm audit fix --force` because it downgrades Astro.
+| | |
+| --- | --- |
+| ![Selected projects](public/projects/portfolio/assets/img/02-home-projects.webp) | ![Skills, process and tools](public/projects/portfolio/assets/img/03-home-profile.webp) |
+| ![Contact band](public/projects/portfolio/assets/img/04-home-contact.webp) | ![Privacy page](public/projects/portfolio/assets/img/09-privacy.webp) |
+
+<p>
+<img src="public/projects/portfolio/assets/img/13-mobile-home.webp" alt="Phone: home" width="220">
+<img src="public/projects/portfolio/assets/img/14-mobile-about.webp" alt="Phone: about" width="220">
+<img src="public/projects/portfolio/assets/img/15-mobile-community.webp" alt="Phone: community" width="220">
+</p>
+
+</details>
+
+## Demo
+
+An 80-second walk through the site: the home page, the light theme, the projects, the story, the community and the contact page. It has no sound; short captions name each part.
+
+▶ [**Watch the demo video**](public/projects/portfolio/assets/demo.mp4) (or open the [full product-tour page](https://portfolio.bharatwagh.workers.dev/projects/portfolio/)).
+
+## What is on the site
+
+| Page | What it does |
+| --- | --- |
+| **Home** | Living hero with the PORTFOLIO word and portrait, selected projects, education, skills, process, tools, a contact band and a laptop slideshow of the work. |
+| **Projects** | Every project as a numbered card. Each opens its own hand-made page. |
+| **About** | The story in six short paragraphs, the freelance panel, campus ambassador roles, skills and how he works. |
+| **Community** | BuildAegis: what it is, who started it, what members get, who it is for, the rules and a join button. |
+| **Talk to me** | Reveal-email button, LinkedIn, GitHub, X, Instagram and a message form. |
+| **Privacy, Terms, Disclaimer** | Written in plain language, with India's DPDP Act 2023 in mind. |
+
+## BuildAegis, the community
+
+BuildAegis is a place for **builders and learners** to meet and stay informed. It lives on WhatsApp, not on this site, so the site stays free of logins and trackers.
+
+- **Early updates** and behind-the-scenes news on Bharat's projects.
+- **Career information:** internships, opportunities and practical guidance.
+- **AI updates:** new tools and models, and what they mean for builders.
+- **Coming as it grows:** competitions, hackathons, webinars and other larger activities.
+
+Rules: no stock tips, buy or sell calls, price targets or paid groups; be respectful; no spam; content can be removed.
+
+👉 [**Join BuildAegis on WhatsApp**](https://whatsapp.com/channel/0029VbEEfQKK0IBqlE4P0G0I)
+
+Bharat is also a campus ambassador for Unstop, Unlox Academy, ProjectKaro, Internshala and My Job Grow, which helps bring opportunities to students.
+
+## Tech stack
+
+| Part | Choice |
+| --- | --- |
+| Framework | [Astro](https://astro.build) (static output) and the Astro sitemap integration |
+| Styling | Plain CSS with colour tokens, dark and light themes |
+| Scripts | Vanilla JavaScript: theme, motion, menu, reveal-email, form |
+| Fonts | Anton, Allura and Inter, self-hosted through Fontsource (no Google Fonts requests) |
+| Hosting | Cloudflare Workers static assets (`wrangler`) |
+| Contact form | Formspree (one public form ID, no secrets) |
+| Quality checks | Link checker script, axe accessibility checks, strict security headers |
+
+## Security and privacy by design
+
+- A strict **Content Security Policy**: only this site, Formspree and click-to-load YouTube are allowed. No inline scripts and no inline styles.
+- **HSTS, no framing, no content sniffing, no cross-origin leaks,** and a short list of allowed browser features (`public/_headers`).
+- The contact form posts **only** to Formspree, with a hidden spam trap, a cool-down between sends and length limits.
+- The **email address is never written in any page.** It is assembled only when someone clicks the button.
+- **No secrets in the code.** The only identifier is the public Formspree form ID.
+- Source is built so a page can only load what it needs: `npm run check-links` fails if a link is broken or an email address appears in a page.
+- A [`security.txt`](public/.well-known/security.txt) tells researchers how to report a problem.
+
+Found a security problem? Please use the [contact page](https://portfolio.bharatwagh.workers.dev/contact/) and give a little time to fix it before sharing it.
+
+## Project structure
+
+```text
+src/
+  site.config.ts        site address, form ID, social links, community link
+  content/en/profile.ts name, story, skills, tools, community text
+  content/projects/en/  one small card file per project
+  content/legal/en/     privacy, terms, disclaimer
+  views/ components/    pages and building blocks
+  styles/ lib/          design system, motion, theme, forms
+public/
+  projects/<name>/      each project's own hand-made page and assets
+  _headers              security headers
+docs/                   owner guide, placeholder list, launch checklist
+scripts/check-links.mjs link and email check
+```
+
+## Run it locally
+
+Needs **Node.js 22.23.4 or newer**.
+
+```bash
+npm ci               # install exact versions
+npm run dev          # local site at http://localhost:4321
+npm run build        # build to ./dist
+npm run check-links  # fail on broken links or a written-out email address
+```
+
+## Deploy (GitHub to Cloudflare)
+
+1. Push the repository to GitHub.
+2. In Cloudflare, create a Workers project from the repository.
+3. Build command `npm run build`, deploy command `npx wrangler deploy`.
+4. Set the address in `src/site.config.ts` and the Formspree form ID.
+
+The step-by-step version for Windows is in the [owner guide](docs/OWNER-GUIDE.md).
+
+## Add a project
+
+Each project is a small card file in `src/content/projects/en/` plus its own page folder in `public/projects/<name>/`. Pages follow one pattern: dark hero, moving tape, product tour with screenshots, how it is built, **Points to be noted:**, credits. The [owner guide](docs/OWNER-GUIDE.md) explains it.
+
+## Roadmap
+
+- [x] Dark and light themes
+- [x] Project pages with their own looks
+- [x] BuildAegis community
+- [x] Contact form with reveal-email and spam protection
+- [ ] More project pages (AgentFlow is next)
+- [ ] Certificates page
+- [ ] Marathi and Hindi versions
+- [ ] BuildAegis programs: competitions, hackathons, webinars
+
+## Docs
+
+- [Owner guide](docs/OWNER-GUIDE.md): run, change and publish the site
+- [Launch checklist](docs/LAUNCH-CHECKLIST.md)
+- [What is left to review](docs/PLACEHOLDERS.md)
+
+## Author
+
+**Bharat Chandrakant Wagh**, Pune, India · [LinkedIn](https://www.linkedin.com/in/bharat-wagh-96b3082a8/) · [GitHub](https://github.com/Bharat2456) · [X](https://x.com/BharatWagh1010) · [Instagram](https://www.instagram.com/doppelganger.bharat/) · [Talk to me](https://portfolio.bharatwagh.workers.dev/contact/)
+
+## Licence
+
+Copyright © 2026 Bharat Chandrakant Wagh. **All rights reserved.** The text, photos, logos and design are the author's own work. The code is shared for reading and learning. Please ask before reusing it. Third-party parts keep their own licences: Astro (MIT) and the Anton, Allura, Inter and Marcellus fonts (SIL Open Font License 1.1).

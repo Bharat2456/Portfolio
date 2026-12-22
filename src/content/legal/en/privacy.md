@@ -14,7 +14,7 @@ This notice explains what personal data this website collects and why. It is wri
 
 I do not ask for anything else. Please do not put sensitive details (ID numbers, passwords, health or financial information) in your message.
 
-The community (OpenDev-India) runs on WhatsApp, a separate service with its own privacy policy. This website does not collect anything when you join it. I use this data only for the purpose above. I do not sell it or use it for advertising.
+The community (BuildAegis) runs on WhatsApp, a separate service with its own privacy policy. This website does not collect anything when you join it. I use this data only for the purpose above. I do not sell it or use it for advertising.
 
 ## Your consent
 

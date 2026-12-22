@@ -9,7 +9,7 @@ status: localhost          # localhost, live, beta or soon
 tech: ["[ADD] Tech A", "[ADD] Tech B"]
 featured: true             # true = shows on the home page
 order: 3                   # smaller number = shown first
-thumbnail: ../../../assets/screenshots/<project-name>/thumbnail.png   # the pack's grid.png
+thumbnail: ../../../assets/screenshots/<project-name>/thumbnail.jpg   # the pack's grid.png
 thumbnailAlt: "[ADD] What the card image shows"
 financeRelated: false      # true = shows the "not investment advice" notice
 customPage: true

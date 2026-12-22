@@ -11,7 +11,7 @@ tech:
 - Paper trading
 featured: true
 order: 3
-thumbnail: ../../../assets/screenshots/stockmarketlab/thumbnail.png
+thumbnail: ../../../assets/screenshots/stockmarketlab/thumbnail.jpg
 thumbnailAlt: 'StockMarketLab: a trading desk window with charts on a dark background with orange accents'
 financeRelated: true
 customPage: true

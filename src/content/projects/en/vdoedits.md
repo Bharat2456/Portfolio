@@ -12,7 +12,7 @@ tech:
 - MCP endpoint
 featured: true
 order: 2
-thumbnail: ../../../assets/screenshots/vdoedits/thumbnail.png
+thumbnail: ../../../assets/screenshots/vdoedits/thumbnail.jpg
 thumbnailAlt: 'VdoEdits: Tell your editor what to change. A video editor with a timeline, a yellow title on a colourful picture and a Prompt panel'
 financeRelated: false
 customPage: true

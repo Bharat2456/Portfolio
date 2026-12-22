@@ -13,7 +13,7 @@ tech:
 - WhatsApp and Instagram (optional)
 featured: true
 order: 1
-thumbnail: ../../../assets/screenshots/caelora/thumbnail.png
+thumbnail: ../../../assets/screenshots/caelora/thumbnail.jpg
 thumbnailAlt: 'Caelora: Find customers. Let AI handle the replies. A dashboard window on a cream background'
 financeRelated: false
 customPage: true

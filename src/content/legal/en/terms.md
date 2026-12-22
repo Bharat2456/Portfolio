@@ -30,7 +30,7 @@ The site and everything on it are provided "as is" and "as available", without a
 
 ## Community
 
-OpenDev-India runs on WhatsApp, which has its own terms. I may remove content or members who break the community rules. Messages in the community are the views of their authors, not mine or any organisation named on this site.
+BuildAegis runs on WhatsApp, which has its own terms. I may remove content or members who break the community rules. Messages in the community are the views of their authors, not mine or any organisation named on this site.
 
 ## Organisations named on this site
 

@@ -8,16 +8,16 @@ export const site = {
   contactFormId: 'mwlbrzno',
 
   // Your public contact details, shown on the Talk to me page and the home page.
-  // Messages from the form reach this inbox through your Formspree account (see README).
+  // Messages from the form reach this inbox through your Formspree account (see docs/OWNER-GUIDE.md).
   email: 'bwagh769@gmail.com',
   linkedin: 'https://www.linkedin.com/in/bharat-wagh-96b3082a8/',
   github: 'https://github.com/Bharat2456',
   x: 'https://x.com/BharatWagh1010',
   instagram: 'https://www.instagram.com/doppelganger.bharat/',
 
-  // OpenDev-India community (WhatsApp channel).
+  // BuildAegis community (WhatsApp channel).
   community: {
-    name: 'OpenDev-India',
+    name: 'BuildAegis',
     url: 'https://whatsapp.com/channel/0029VbEEfQKK0IBqlE4P0G0I',
   },
 };

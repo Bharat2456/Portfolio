@@ -27,8 +27,8 @@ export const profile = {
   quote: { text: 'An engineer truly wins only when others can understand what he builds.', by: 'Bharat' },
 
   // Your photo lives in src/assets/photo/ and this is its file name.
-  photoFile: 'bharat-light.png',          // light theme
-  photoFileDark: 'bharat-dark.png', // dark theme (the default)
+  photoFile: 'bharat-light.webp',          // light theme
+  photoFileDark: 'bharat-dark.webp', // dark theme (the default)
   photoAlt: 'Portrait of Bharat Chandrakant Wagh',
 
   story: [
@@ -64,14 +64,14 @@ export const profile = {
   replyTime: 'within 2 days',
 
   community: {
-    what: 'OpenDev-India is my community for builders, learners and anyone curious about technology. It is a place to meet people, get early updates on my projects, and stay informed about careers and AI.',
-    founder: 'I started OpenDev-India to give builders and learners one place to meet, share what they are working on, and find honest information about careers and AI. I am a builder and a learner myself, so I will be learning here right alongside you.',
+    what: 'BuildAegis is my community for builders, learners and anyone curious about technology. It is a place to meet people, get early updates on my projects, and stay informed about careers and AI.',
+    founder: 'I started BuildAegis to give builders and learners one place to meet, share what they are working on, and find honest information about careers and AI. I am a builder and a learner myself, so I will be learning here right alongside you.',
     gets: [
       'Early updates and behind-the-scenes news on my projects',
       'Career information: internships, opportunities and practical guidance',
       'AI updates: new tools, models and what they mean for builders',
     ],
-    later: 'As it grows, OpenDev-India will also run programs: competitions, hackathons, webinars and other larger activities.',
+    later: 'As it grows, BuildAegis will also run programs: competitions, hackathons, webinars and other larger activities.',
     who: ['Students and early-career developers', 'Builders working with AI tools', 'People who follow what I build'],
     rules: [
       'No stock tips, buy or sell calls, price targets or paid groups.',

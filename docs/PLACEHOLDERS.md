@@ -11,4 +11,4 @@ These are optional things you may want to review or change later:
 - [ ] Legal pages (`src\content\legal\en\`): written for you with Pune, Maharashtra values. Have a lawyer read them once. Update the date at the top when you change them.
 - [ ] If you buy your own domain, change `url` in `src\site.config.ts` and the address in each `public\projects\<name>\index.html` (canonical and og:image).
 
-Done already: name, photos, LinkedIn, GitHub, X, Instagram, email (behind Reveal), contact form ID, OpenDev-India link, legal values.
+Done already: name, photos, LinkedIn, GitHub, X, Instagram, email (behind Reveal), contact form ID, BuildAegis link, legal values.

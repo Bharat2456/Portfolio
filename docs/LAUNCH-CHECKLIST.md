@@ -28,6 +28,6 @@
 - [ ] Check with LinkedIn Post Inspector: https://www.linkedin.com/post-inspector/
 
 ## Final
-- [ ] LinkedIn and "Join OpenDev-India" buttons open the right pages
+- [ ] LinkedIn and "Join BuildAegis" buttons open the right pages
 - [ ] Run Lighthouse (in Chrome press F12, Lighthouse tab): aim for 90+
 - [ ] Two-step login is on for GitHub, Cloudflare and Formspree
