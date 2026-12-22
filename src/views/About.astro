@@ -20,7 +20,7 @@ const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? phot
         <p class="lede"><T text={me.positioning} /></p>
         {me.story.map((p) => <p><T text={p} /></p>)}
       </div>
-      {photo && <figure class="about-photo reveal"><Image class="ph-dark" src={photoDark} alt={me.photoAlt} widths={[320, 640]} sizes="20rem" loading="eager" /><Image class="ph-light" src={photo} alt={me.photoAlt} widths={[320, 640]} sizes="20rem" loading="lazy" /></figure>}
+      {photo && <figure class="about-photo reveal"><Image class="ph-dark" src={photoDark} alt={me.photoAlt} widths={[448, 896]} sizes="28rem" loading="eager" /><Image class="ph-light" src={photo} alt={me.photoAlt} widths={[448, 896]} sizes="28rem" loading="lazy" /></figure>}
     </div>
     <section class="work-panel reveal" aria-labelledby="work-with-me">
       <div>

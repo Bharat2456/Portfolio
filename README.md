@@ -1,7 +1,7 @@
 # Builder portfolio
 
 Your portfolio website with a light community layer. Two themes: dark (the default, black and red) and light (cream and wine), with a switch in the top bar. Each project page has its own theme.
-Everything marked **[ADD]** is a placeholder for you to replace.
+Anything you still want to review is listed in `PLACEHOLDERS.md`.
 
 Also read: `PLACEHOLDERS.md` (what to fill in) and `LAUNCH-CHECKLIST.md` (before you share the link).
 

@@ -1,55 +1,14 @@
-# Placeholder checklist
+# What is left for you
 
-Run `npm.cmd run placeholders` any time to list the lines that still say [ADD].
+Nothing on the site shows `[ADD]` any more. Run `npm.cmd run placeholders` any time to confirm.
 
-## `src\content\en\profile.ts`
-- [x] Your name
-- [ ] Headline (a suggestion is filled in; make sure it is true for you)
-- [ ] One-line positioning
-- [x] Photos (done: `bharat-dark.png` for the dark theme, `bharat-light.png` for the light theme; both transparent)
-- [ ] "What I do": 3 blocks
-- [ ] Story: role or studies, why you started, current focus, what matters, one personal detail
-- [ ] Skills: languages, tools, strengths
-- [ ] Working style: 3 lines (edit so they are true)
-- [ ] Timeline: 3 entries (or delete them)
-- [ ] Expected reply time
-- [ ] Community: what it is and who it is for (check the wording)
+These are optional things you may want to review or change later:
 
-## `src\site.config.ts`
-- [x] Website address (portfolio.bharatwagh.workers.dev; change if you add your own domain)
-- [ ] Contact form ID
-- [x] LinkedIn address (done)
-- [x] GitHub address (done)
-- [x] OpenDev-India WhatsApp link (done)
+- [ ] `src\content\en\profile.ts`: read your story, skills and "How I work" once, and edit any wording that is not exactly you.
+- [ ] `src\content\en\profile.ts`: the "3+ years" and "9+ AI tools" numbers on the home page. Update them as they grow.
+- [ ] Project pages (`public\projects\<name>\index.html`): read each once. "What I learned" and the AI-help lines are drafts from your packs. Status shows "Working on localhost"; change it in `index.html` and the card file in `src\content\projects\en\` if that changes.
+- [ ] VdoEdits credits: confirm the OpenChatCut (AGPL-3.0, idea only, no code copied) and FFmpeg licence lines, and add them to the Credits list if you want them shown.
+- [ ] Legal pages (`src\content\legal\en\`): written for you with Pune, Maharashtra values. Have a lawyer read them once. Update the date at the top when you change them.
+- [ ] If you buy your own domain, change `url` in `src\site.config.ts` and the address in each `public\projects\<name>\index.html` (canonical and og:image).
 
-## Caelora (page: `public\projects\caelora\index.html`, card: `src\content\projects\en\caelora.md`)
-- [ ] The page is finished from your pack. Read it once and edit any wording you want in `index.html`
-- [ ] Link previews: after you know your real web address, set `og:image` in `index.html` to the full address, e.g. `https://YOUR-SITE/projects/caelora/assets/img/og.png`
-- [ ] Status is shown as "Working on localhost"; change it in `index.html` and `caelora.md` if that changes
-
-## VdoEdits (page: `public\projects\vdoedits\index.html`, card: `src\content\projects\en\vdoedits.md`)
-- [ ] Read the page once and edit any wording you want in `index.html`
-- [ ] "What I learned" and the AI-help line are drafts from the pack: make them yours
-- [ ] Credits: the pack's `project.json` mentions OpenChatCut (AGPL-3.0, "started from it as an idea, no code copied") and the FFmpeg licence of the build you ship. Confirm both, then add them to the Credits list on the page if you want them shown
-- [ ] Link previews: set `og:image` in `index.html` to the full address once your site is live
-
-## StockMarketLab (page: `public\projects\stockmarketlab\index.html`, card: `src\content\projects\en\stockmarketlab.md`)
-- [ ] Read the page once, especially "What I learned" (written from your notes and the app's features), and edit any wording you want in `index.html`
-- [ ] Link previews: set `og:image` in `index.html` to the full address once your site is live
-- [ ] The broker-data plan (Angel One and similar) is listed as a "next" item only. Edit it when you build it
-- [ ] The Marcellus font licence file had its author's contact email removed (licence text and copyright name are kept)
-
-## Legal pages (`src\content\legal\en\`)
-- [ ] Privacy: date, city and state, how long messages are kept, response days
-- [ ] Terms: date, city for courts
-- [ ] Disclaimer: date
-
-## Other
-- [ ] Confirm you may use the crown image
-
-## Home page (new design), all in `src/content/en/profile.ts`
-- [x] Numbers (3+ years, 7+ AI tools): done
-- [ ] Skills chips (`homeSkills`) and process steps (`process`): check they sound like you
-- [x] Quote: done
-- [ ] Intro line (`positioning`) and tagline (`tagline`): confirm the wording
-- [ ] Certificates: they will get their own page (to be built)
+Done already: name, photos, LinkedIn, GitHub, X, Instagram, email (behind Reveal), contact form ID, OpenDev-India link, legal values.

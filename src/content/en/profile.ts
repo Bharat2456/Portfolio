@@ -1,10 +1,7 @@
-// YOUR PROFILE TEXT (English). Replace everything marked [ADD].
+// YOUR PROFILE TEXT (English). Edit the text between the quotes, then save.
 export const profile = {
   name: 'Bharat Chandrakant Wagh',
-  headline: 'I build useful software and show how it was made.',
   role: 'Builder & developer',
-  // The two short lines in the top bar of the home page.
-  roleLong: 'Computer engineering student',
   positioning: 'I build working software engines on my own computer: an AI sales assistant, a video editor and a market learning lab. Then I show how each one is made.',
   tagline: 'Turning ideas into working software.',
   location: 'Pune, India',
