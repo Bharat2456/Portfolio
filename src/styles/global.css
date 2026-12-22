@@ -366,3 +366,22 @@ time { color: var(--muted); font-size: .92rem; }
 .amb li { background: var(--panel); border: 1px solid var(--line); padding: .9rem 1rem; display: flex; flex-direction: column; gap: .2rem; }
 .amb strong { font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: .04em; font-size: 1.2rem; }
 .amb span { color: var(--muted, inherit); font-size: .95rem; }
+
+/* reveal-email button looks like the other contact links */
+.contact-list button.rm { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 1rem; padding-block: .9rem; width: 100%; color: var(--text); cursor: pointer; font-size: .92rem; font-family: inherit; }
+.contact-list button.rm:hover .ci { background: var(--btn); color: #fff; border-color: var(--btn); }
+.contact-list button.rm:focus-visible, .contact-list a:focus-visible { outline: 2px solid var(--red-text); outline-offset: 3px; }
+:root[data-theme='light'] .together .contact-list button.rm { color: #f8f0e6; }
+
+/* community page */
+.community { padding-bottom: 1rem; }
+.c-head { display: grid; grid-template-columns: 1fr auto; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.c-head .lede { max-width: 40rem; }
+.c-logo { width: clamp(9rem, 20vw, 15rem); height: auto; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 2px var(--red), 0 0 60px rgb(217 19 28 / .35); }
+.c-founder { display: grid; grid-template-columns: 13rem 1fr; gap: clamp(1.25rem, 3vw, 2.25rem); align-items: center; margin-top: clamp(1.25rem, 3vw, 2rem); padding: clamp(1rem, 2.5vw, 1.5rem); background: var(--panel); border: 1px solid var(--line); }
+.c-founder h2 { margin: 0; }
+.c-name { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: .03em; margin: .1em 0 .4em; }
+.c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); }
+.c-sub { margin-top: 1.5rem; }
+.community .section { padding-block: clamp(1rem, 2.2vw, 1.5rem) 0; }
+@media (max-width: 45rem) { .c-head { grid-template-columns: 1fr; } .c-logo { order: -1; width: 8rem; } .c-founder { grid-template-columns: 1fr; } .c-founder .about-photo { max-width: 12rem; } .c-grid { grid-template-columns: 1fr; } }

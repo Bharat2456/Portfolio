@@ -38,3 +38,18 @@ const head = document.querySelector('.site-head');
 const onScroll = () => head?.classList.toggle('scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+// "Reveal email": builds the address only when clicked (keeps it away from spam robots).
+document.querySelectorAll('button.rm').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const address = `${btn.dataset.u}@${btn.dataset.d}`;
+    const a = document.createElement('a');
+    a.href = `mailto:${address}`;
+    a.rel = 'noopener noreferrer';
+    const ci = btn.querySelector('.ci');
+    if (ci) a.append(ci);
+    a.append(document.createTextNode(address));
+    btn.replaceWith(a);
+    a.focus();
+  });
+});

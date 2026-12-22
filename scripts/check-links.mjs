@@ -19,9 +19,8 @@ for (const page of pages) {
     const target = join(dist, decodeURIComponent(url), url.endsWith('/') ? 'index.html' : '');
     if (!existsSync(target)) bad.push(`${page.slice(dist.length)} -> ${url}`);
   }
-  const rest = myEmail ? html.split(myEmail).join('') : html;
-  if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(rest)) bad.push(`${page.slice(dist.length)} shows an email address`);
+  if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(html) || (myEmail && html.includes(myEmail))) bad.push(`${page.slice(dist.length)} has an email address written in it`);
 }
 console.log(`${pages.length} pages, ${checked} internal links checked.`);
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
-console.log('No broken links, and no email address other than the one in site.config.ts.');
+console.log('No broken links, and no email address written in any page (it is only revealed by the button).');

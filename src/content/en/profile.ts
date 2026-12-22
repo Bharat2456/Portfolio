@@ -11,13 +11,13 @@ export const profile = {
   // Numbers on the home page. The first one (working projects) is counted for you.
   stats: [
     { value: '3', suffix: '+', label: 'Years of building' },
-    { value: '7', suffix: '+', label: 'AI tools I work with' },
+    { value: '9', suffix: '+', label: 'AI tools I work with' },
   ],
   education: [
     { what: 'Computer Engineering, third year (T.E.)', where: 'PVPIT, Pune' },
   ],
   homeSkills: ['Node.js', 'JavaScript', 'SQLite', 'FFmpeg', 'Chrome DevTools Protocol', 'MCP', 'Python', 'Multi-agent systems', 'AI fundamentals'],
-  aiTools: ['ChatGPT', 'Claude', 'Claude Code (desktop and CLI)', 'Cline', 'DeepSeek', 'DeepSeek Harness', 'Antigravity'],
+  aiTools: ['ChatGPT', 'Claude', 'Claude Code (desktop and CLI)', 'Cursor', 'Cline', 'DeepSeek', 'DeepSeek Harness', 'Antigravity', 'Qoder', 'Canva', 'Figma'],
   specialty: { title: 'My speciality', text: 'Multi-agent systems: several AI agents sharing one job, so real work gets done fast.' },
   mindset: 'I work with a production-ready, fast-shipping mindset. It led me to learn many AI platforms, and to specialise in multi-agent systems that get real work done quickly.',
   process: [
@@ -35,13 +35,17 @@ export const profile = {
   photoAlt: 'Portrait of Bharat Chandrakant Wagh',
 
   story: [
-    'I am a third-year Computer Engineering student at PVPIT, Pune. For almost three years I have been building and experimenting, and I learn fastest by shipping something real.',
-    'I build with AI. I do not have decades of experience, and I do not pretend to. What I have is a method: solid AI fundamentals, the right tools, multi-agent workflows and careful checking, so what I deliver works and holds up.',
-    'Right now I am working on [ADD: current focus]. Outside of code, [ADD: one small personal detail].',
+    'I am Bharat Chandrakant Wagh. I was born in 2005 in Jalgaon, Maharashtra, and for as long as I can remember I have been curious about how technical things work, coding most of all.',
+    'Technology runs in my family. My cousin brother and several relatives work in the field today, with years of experience behind them, and they have always inspired me to follow the same road. They are one of the reasons I chose Computer Engineering as my career.',
+    'Once I began, I understood how much skills matter. The world is changing quickly, and with AI I wanted to learn quickly and accurately too. AI became my teacher and my partner. I know I may not have the experience my brothers have built over the years, but I am confident in my abilities: with AI by my side, I can deliver work that stands comfortably next to theirs.',
+    'So I started learning about AI, data and programming, and my curiosity carried me from there. It pushed me to build one system after another, and that road has brought us here. I am a builder, and I am still a learner. I believe in improving a little every day, and I hope that for as long as I have breath, I keep the curiosity that keeps me alive and moving.',
+    'I am also a curious traveller. I love to travel, to trek and to spend time in the mountains. A trek to Vasota Fort near Pune, with a night of camping, was one of my best experiences. I believe that balancing the professional with the mental is essential. Music, books, webtoons (manhwa and manhua), journaling, the occasional sketch, TV and cooking are my ways of stepping away from a harsh world and finding peace.',
+    'In the end, when you are good, everything becomes good, because we do not see things as they are; we see them as we are. I choose to be positive about my life.',
   ],
+
   skills: [
     { group: 'Used across my projects', items: ['Node.js', 'JavaScript', 'SQLite', 'FFmpeg', 'Chrome DevTools Protocol', 'MCP', 'Python'] },
-    { group: 'AI tools I am comfortable with', items: ['ChatGPT', 'Claude', 'Claude Code (desktop and CLI)', 'Cline', 'DeepSeek', 'DeepSeek Harness', 'Antigravity'] },
+    { group: 'AI and design tools I am comfortable with', items: ['ChatGPT', 'Claude', 'Claude Code (desktop and CLI)', 'Cursor', 'Cline', 'DeepSeek', 'DeepSeek Harness', 'Antigravity', 'Qoder', 'Canva', 'Figma'] },
     { group: 'Strengths', items: ['Multi-agent systems', 'Strong AI fundamentals', 'Production-ready mindset', 'Fast shipping'] },
   ],
   workingStyle: [
@@ -64,6 +68,7 @@ export const profile = {
 
   community: {
     what: 'OpenDev-India is my community for builders, learners and anyone curious about technology. It is a place to meet people, get early updates on my projects, and stay informed about careers and AI.',
+    founder: 'I started OpenDev-India to give builders and learners one place to meet, share what they are working on, and find honest information about careers and AI. I am a builder and a learner myself, so I will be learning here right alongside you.',
     gets: [
       'Early updates and behind-the-scenes news on my projects',
       'Career information: internships, opportunities and practical guidance',

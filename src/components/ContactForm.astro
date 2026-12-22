@@ -17,6 +17,6 @@ const id = site.contactFormId;
   <label class="check"><input type="checkbox" name="consent" value="yes" required />
     <span>{t.consentContact} <a href={localPath(lang, '/privacy/')}>{t.privacyLink}</a>.</span></label>
   <button class="btn" type="submit">{t.send}</button>
-  <p class="form-status" role="status"><T text={id ? '' : '[ADD] form ID in src/site.config.ts'} /></p>
+  <p class="form-status" role="status"><T text={id ? '' : t.notConnected} /></p>
 </form>
 <script>import '../lib/forms.js';</script>

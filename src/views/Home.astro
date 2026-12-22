@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
+import EmailItem from '../components/EmailItem.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import JoinCommunity from '../components/JoinCommunity.astro';
@@ -108,9 +109,11 @@ let li = 0;
         <a class="round-link" href={localPath(lang, '/contact/')}><span class="round" aria-hidden="true"><Icon name="arrow" /></span> {t.freelance}</a>
       </div>
       <ul class="plain contact-list reveal d2">
-        {site.email && <li><a href={`mailto:${site.email}`}><span class="ci"><Icon name="mail" /></span>{site.email}</a></li>}
+        <EmailItem label={t.revealEmail} />
         {site.linkedin && <li><a href={site.linkedin} rel="noopener noreferrer me"><span class="ci"><Icon name="linkedin" /></span>LinkedIn</a></li>}
         {site.github && <li><a href={site.github} rel="noopener noreferrer me"><span class="ci"><Icon name="github" /></span>GitHub</a></li>}
+        {site.x && <li><a href={site.x} rel="noopener noreferrer me"><span class="ci"><Icon name="x" /></span>X</a></li>}
+        {site.instagram && <li><a href={site.instagram} rel="noopener noreferrer me"><span class="ci"><Icon name="instagram" /></span>Instagram</a></li>}
         <li><span class="ci"><Icon name="pin" /></span><span>{t.locationLabel} {me.location}</span></li>
       </ul>
       <div class="laptop reveal d3" aria-hidden="true">

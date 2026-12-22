@@ -1,10 +1,10 @@
 ---
 title: "Privacy"
-updated: "[ADD: date you publish]"
+updated: "22 December 2026"
 ---
 This notice explains what personal data this website collects and why. It is written with India's Digital Personal Data Protection Act, 2023 (DPDP Act) in mind.
 
-**Who is responsible:** Bharat Chandrakant Wagh, [ADD: city, state], India. To reach me about your data, use the [contact form](/contact/) and start your message with "Privacy".
+**Who is responsible:** Bharat Chandrakant Wagh, Pune, Maharashtra, India. To reach me about your data, use the [contact form](/contact/) and start your message with "Privacy".
 
 ## What I collect and why
 
@@ -28,13 +28,21 @@ The contact form has a box you must tick before sending. You can withdraw your c
 
 These companies may process data outside India.
 
+## How I protect it
+
+This website has no database, no login and no server code of its own. It is a static site, so there is nothing stored here to leak. Messages travel over an encrypted (HTTPS) connection to Formspree and then to my email. I use two-step sign-in on the accounts that hold them. No system is perfectly secure, so please share only what is needed.
+
+## What I never do
+
+I do not sell your data, share it for advertising, build profiles of you, or use it to train AI systems. I use your message only to reply to you.
+
 ## Cookies and tracking
 
 This website sets no tracking cookies and runs no analytics.
 
 ## How long I keep it
 
-- Messages: [ADD: for example, up to 12 months after our last conversation].
+- Messages: up to 12 months after our last conversation, then deleted.
 
 The form service also keeps its own copy until I delete it.
 
@@ -48,7 +56,7 @@ You may ask me to:
 - resolve a complaint about how I handled it
 - record someone you nominate to use these rights if you die or cannot act
 
-I will respond within [ADD: number of days, no more than 90]. If you are not satisfied after raising it with me, you may complain to the Data Protection Board of India, as provided under the DPDP Act and Rules.
+I will respond within 30 days. If you are not satisfied after raising it with me, you may complain to the Data Protection Board of India, as provided under the DPDP Act and Rules.
 
 ## Children
 

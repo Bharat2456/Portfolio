@@ -78,6 +78,8 @@ const here = (href) => href === '/' ? Astro.url.pathname === localPath(lang, '/'
         <li><a href={localPath(lang, '/disclaimer/')}>{t.disclaimer}</a></li>
         {site.linkedin && <li><a href={site.linkedin} rel="noopener noreferrer me">LinkedIn</a></li>}
         {site.github && <li><a href={site.github} rel="noopener noreferrer me">GitHub</a></li>}
+        {site.x && <li><a href={site.x} rel="noopener noreferrer me">X</a></li>}
+        {site.instagram && <li><a href={site.instagram} rel="noopener noreferrer me">Instagram</a></li>}
       </ul>
       <p>© {new Date().getFullYear()} <T text={me.name} /></p>
     </div>

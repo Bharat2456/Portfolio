@@ -7,7 +7,7 @@ status: localhost
 tech:
 - Plain JavaScript
 - Node.js 18+ (optional local server)
-- Simulated market
+- Live data on localhost
 - Paper trading
 featured: true
 order: 3

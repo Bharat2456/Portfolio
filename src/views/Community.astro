@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
 import JoinCommunity from '../components/JoinCommunity.astro';
@@ -8,16 +9,37 @@ const { lang } = Astro.props;
 const t = useUI(lang);
 const me = profiles[lang];
 const c = me.community;
+const photos = import.meta.glob('../assets/photo/*.{jpg,jpeg,png,webp}', { eager: true });
+const photo = photos[`../assets/photo/${me.photoFile}`]?.default;
+const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? photo;
 ---
 <Base lang={lang} title={t.communityTitle} description={c.what}>
-  <div class="wrap page-head">
-    <h1>OpenDev-India</h1>
-    <section class="section"><p class="lead"><T text={c.what} /></p></section>
-    <section class="section"><h2>{t.inside}</h2><ul>{c.gets.map((w) => <li><T text={w} /></li>)}</ul><p>{c.later}</p></section>
-    <section class="section"><h2>{t.whoFor}</h2><ul>{c.who.map((w) => <li><T text={w} /></li>)}</ul></section>
-    <section class="section"><h2>{t.ambassadorHead}</h2><p>{me.ambassador.lead}</p>
+  <div class="wrap page-head community">
+    <header class="c-head">
+      <div>
+        <h1>OpenDev-India</h1>
+        <p class="lede"><T text={c.what} /></p>
+      </div>
+      <img class="c-logo" src="/opendev-india.png" width="512" height="512" alt="OpenDev-India logo" />
+    </header>
+
+    <section class="c-founder reveal" aria-labelledby="founder-h">
+      {photo && <figure class="about-photo"><Image class="ph-dark" src={photoDark} alt={me.photoAlt} widths={[240, 480]} sizes="13rem" loading="eager" /><Image class="ph-light" src={photo} alt={me.photoAlt} widths={[240, 480]} sizes="13rem" loading="lazy" /></figure>}
+      <div>
+        <h2 id="founder-h">{t.startedBy}</h2>
+        <p class="c-name">{me.name}</p>
+        <p>{c.founder}</p>
+      </div>
+    </section>
+
+    <div class="c-grid">
+      <section class="section reveal"><h2>{t.inside}</h2><ul>{c.gets.map((w) => <li><T text={w} /></li>)}</ul><p>{c.later}</p></section>
+      <section class="section reveal"><h2>{t.whoFor}</h2><ul>{c.who.map((w) => <li><T text={w} /></li>)}</ul>
+        <h2 class="c-sub">{t.rules}</h2><ul class="note">{c.rules.map((r) => <li><T text={r} /></li>)}</ul></section>
+    </div>
+
+    <section class="section reveal"><h2>{t.ambassadorHead}</h2><p>{me.ambassador.lead}</p>
       <ul class="plain amb">{me.ambassador.roles.map((r) => <li><strong>{r.org}</strong><span>{r.role}{r.note ? `, ${r.note}` : ''}</span></li>)}</ul></section>
-    <section class="section"><h2>{t.rules}</h2><ul class="note">{c.rules.map((r) => <li><T text={r} /></li>)}</ul></section>
     <JoinCommunity lang={lang} here />
   </div>
 </Base>

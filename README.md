@@ -87,8 +87,8 @@ Screenshots live inside each project's page folder (`public\projects\my-project\
 
 ## 6. Connect the forms (Formspree)
 
-1. Sign up at <https://formspree.io> with **bwagh769@gmail.com** and verify it. Messages from the "Talk to me" form are delivered to that inbox. (This is the only way the form can reach your inbox: the website cannot send email by itself, so until you do this step the form says it is not connected yet.) Your email is also shown on the Talk to me page and the home page as a contact option, because you asked for that. It is set in `src\site.config.ts`.
-2. Create one form called "Contact".
+1. Sign up at <https://formspree.io> with **bwagh769@gmail.com** and verify it. Messages from the "Talk to me" form are delivered to that inbox. (This is the only way the form can reach your inbox: the website cannot send email by itself, so until you do this step the form says it is not connected yet.) Your email is shown on the Talk to me page and the home page behind a "Reveal email" button (it is only put together when a visitor clicks, so spam robots do not find it). It is set in `src\site.config.ts`.
+2. Create one form called "Contact". (Already done: the form ID is `mwlbrzno` in `src\site.config.ts`.)
 3. The form has an address like `https://formspree.io/f/abcdwxyz`. The last part is the form ID.
 4. Put it in `src\site.config.ts` as `contactFormId`.
 
@@ -216,3 +216,12 @@ Security headers are in `public\_headers`. If you add any outside script or imag
 | Cloudflare build fails on Node version | Check the file `.nvmrc` is in your GitHub repository. |
 | Deploy says the name does not match | Make the Cloudflare project name and `"name"` in `wrangler.jsonc` the same. |
 | Link preview shows nothing | Set `url` in `src\site.config.ts`, push, then test again. |
+
+## Security notes
+
+- The site is static: no database, no login, no server code, no secrets in the code. Only the Formspree form ID is in the code, and it is public by design.
+- `public\_headers` sets a strict Content Security Policy (only this site, Formspree and YouTube click-to-load), HSTS, no framing, no sniffing, and a locked-down browser permission list.
+- Turn on two-step sign-in for GitHub, Cloudflare, Formspree and your Gmail. These accounts are the real way a site like this gets attacked.
+- In Formspree (Settings), keep spam filtering on and, if your plan allows, restrict the form to your site address. Never share your Formspree login or put any API key in the code.
+- Never commit a `.env` file (it is already ignored). Before every deploy run `npm run build` and `npm run check-links`.
+- `npm audit` lists moderate notes inside `svgo` (a build-time tool). It never runs for visitors. Do not run `npm audit fix --force` because it downgrades Astro.

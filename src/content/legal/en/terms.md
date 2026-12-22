@@ -1,6 +1,6 @@
 ---
 title: "Terms"
-updated: "[ADD: date you publish]"
+updated: "22 December 2026"
 ---
 By using this website you agree to these terms.
 
@@ -10,7 +10,7 @@ A portfolio that shows projects and community links. Nothing is sold through thi
 
 ## Ownership
 
-The text, screenshots, videos and product designs shown here belong to Bharat Chandrakant Wagh unless stated otherwise. Please do not copy or reuse them without permission. Short quotes with a link back are fine.
+The text, screenshots, videos and product designs shown here belong to Bharat Chandrakant Wagh unless stated otherwise. Please do not copy, scrape, resell or reuse them, or train AI systems on them, without written permission. Short quotes with a link back are fine.
 
 ## Accuracy
 
@@ -22,12 +22,24 @@ Links to other platforms are provided for convenience. Those platforms have thei
 
 ## Acceptable use
 
-Do not misuse the forms, send spam, or try to disrupt the site.
+Do not misuse the forms, send spam, send harmful or unlawful content, scan or attack the site, or try to disrupt it or gain unauthorised access. I may block anyone who does, and I may report serious abuse to the authorities. If you find a security problem, please tell me through the contact form and give me reasonable time to fix it before sharing it.
 
-## Liability
+## No warranty and limits of liability
 
-The site is provided as it is, without any warranty. To the extent the law allows, I am not responsible for loss caused by relying on it.
+The site and everything on it are provided "as is" and "as available", without any warranty of any kind, express or implied. To the fullest extent the law allows, I am not liable for any direct, indirect or consequential loss, including loss of money, data or opportunity, arising from using this website or relying on anything on it. Nothing in these terms limits any right you have under law that cannot be limited.
+
+## Community
+
+OpenDev-India runs on WhatsApp, which has its own terms. I may remove content or members who break the community rules. Messages in the community are the views of their authors, not mine or any organisation named on this site.
+
+## Organisations named on this site
+
+Names of companies, platforms and colleges (for example where I am a campus ambassador or student) belong to their owners. Mentioning them does not mean they endorse me, this website or any project shown here, and nothing here speaks on their behalf.
+
+## Changes
+
+I may update these terms. The date above shows the latest version, and continued use means you accept it.
 
 ## Law
 
-These terms follow the laws of India. Courts at [ADD: city] have jurisdiction.
+These terms follow the laws of India. Courts at Pune, Maharashtra have exclusive jurisdiction over any dispute.

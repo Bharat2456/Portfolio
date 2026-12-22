@@ -1,0 +1,9 @@
+---
+// Shows a "Reveal email" button. The address is not written in the page: it is put together
+// only when a visitor clicks, which keeps it away from simple spam robots.
+import { site } from '../site.config';
+import Icon from './Icon.astro';
+const { label = 'Reveal email', small = false } = Astro.props;
+const [u, d] = String(site.email).split('@');
+---
+{site.email && <li data-mail-item><button class="rm" type="button" data-u={u} data-d={d} data-label={label}><span class="ci"><Icon name="mail" /></span><span>{label}{small && <small>Click to show my email address</small>}</span></button></li>}

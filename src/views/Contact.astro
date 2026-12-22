@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
+import EmailItem from '../components/EmailItem.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site } from '../site.config';
@@ -17,9 +18,11 @@ const t = useUI(lang);
       <div>
         <p>{t.reply} <T text={profiles[lang].replyTime} /></p>
         <ul class="plain contact-list">
-          {site.email && <li><a href={`mailto:${site.email}`}><span class="ci"><Icon name="mail" /></span><span>{t.email}<small>{site.email}</small></span></a></li>}
+          <EmailItem label={t.revealEmail} />
           {site.linkedin && <li><a href={site.linkedin} rel="noopener noreferrer me"><span class="ci"><Icon name="linkedin" /></span>{t.linkedin}</a></li>}
           {site.github && <li><a href={site.github} rel="noopener noreferrer me"><span class="ci"><Icon name="github" /></span>{t.github}</a></li>}
+          {site.x && <li><a href={site.x} rel="noopener noreferrer me"><span class="ci"><Icon name="x" /></span>X</a></li>}
+          {site.instagram && <li><a href={site.instagram} rel="noopener noreferrer me"><span class="ci"><Icon name="instagram" /></span>Instagram</a></li>}
         </ul>
       </div>
       <div class="reveal"><ContactForm lang={lang} /></div>
