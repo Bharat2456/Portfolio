@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/projects/portfolio/assets/img/crown.png" alt="Crown logo" height="110">&nbsp;&nbsp;&nbsp;&nbsp;<img src="public/projects/portfolio/assets/img/buildaegis.png" alt="BuildAegis logo" height="110">
+<img src="public/projects/portfolio/assets/img/crown.png" alt="Crown logo" height="130">
 
 # Portfolio
 
@@ -167,7 +167,6 @@ Each project is a small card file in `src/content/projects/en/` plus its own pag
 - [x] Contact form with reveal-email and spam protection
 - [ ] More project pages (AgentFlow is next)
 - [ ] Certificates page
-- [ ] Marathi and Hindi versions
 - [ ] BuildAegis programs: competitions, hackathons, webinars
 
 ## Docs
