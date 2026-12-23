@@ -12,13 +12,14 @@ import { profiles, getProjects, localPath } from '../lib/content';
 const { lang } = Astro.props;
 const t = useUI(lang);
 const me = profiles[lang];
-const projects = (await getProjects(lang)).filter((p) => p.data.featured);
+const allProjects = await getProjects(lang);
+const projects = allProjects.filter((p) => p.data.featured);
 const photos = import.meta.glob('../assets/photo/*.{jpg,jpeg,png,webp}', { eager: true });
 const photo = photos[`../assets/photo/${me.photoFile}`]?.default;
 const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? photo;
 if (!photo) throw new Error(`Photo not found: src/assets/photo/${me.photoFile}`);
 const nameParts = me.name.split(' ');
-const stats = [{ value: String(projects.length), suffix: '', label: t.statProjects }, ...me.stats];
+const stats = [{ value: String(allProjects.length), suffix: '', label: t.statProjects }, ...me.stats];
 const word = ['PORT', 'FOLIO'];
 let li = 0;
 ---

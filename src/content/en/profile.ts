@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Bharat Chandrakant Wagh',
   role: 'Builder & developer',
-  positioning: 'I build working software engines on my own computer: an AI sales assistant, a video editor and a market learning lab. Then I show how each one is made.',
+  positioning: 'I build working software: AI agents, a video editor, a sales assistant, a market learning lab, a reverse-engineering platform, a content studio and an idea-scoring tool. Then I show how each one is made.',
   tagline: 'Turning ideas into working software.',
   location: 'Pune, India',
   // Numbers on the home page. The first one (working projects) is counted for you.

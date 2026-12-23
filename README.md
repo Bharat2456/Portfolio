@@ -157,7 +157,22 @@ The step-by-step version for Windows is in the [owner guide](docs/OWNER-GUIDE.md
 
 ## Add a project
 
-Each project is a small card file in `src/content/projects/en/` plus its own page folder in `public/projects/<name>/`. Pages follow one pattern: dark hero, moving tape, product tour with screenshots, how it is built, **Points to be noted:**, credits. The [owner guide](docs/OWNER-GUIDE.md) explains it.
+## Projects
+
+| # | Project | Status |
+|---|---|---|
+| 01 | Portfolio (this site) | Live |
+| 02 | Caelora | Working on localhost |
+| 03 | VdoEdits | Working on localhost |
+| 04 | StockMarketLab | Working on localhost |
+| 05 | AgentFlow | Working on localhost |
+| 06 | ReverseIt | Live on Vercel, open source |
+| 07 | Bharat's Content Studio | Live on Vercel, open source |
+| 08 | IdeaInspector | Live on Vercel, open source |
+
+The number on the home page ("Working projects") counts the project files automatically, and `npm run check-links` fails if it ever disagrees with the Projects page, the built pages or the sitemap.
+
+Adding a project takes three things: a card file in `src/content/projects/en/`, its own page folder in `public/projects/<name>/`, and its name in `customPages` in `astro.config.mjs`. Pages follow one pattern: dark hero, moving tape, product tour with screenshots, how it is built, **Points to be noted:**, credits. The [owner guide](docs/OWNER-GUIDE.md) explains it.
 
 ## Roadmap
 
