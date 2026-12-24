@@ -13,7 +13,7 @@ export const profile = {
   education: [
     { what: 'Computer Engineering, third year (T.E.)', where: 'PVPIT, Pune' },
   ],
-  homeSkills: ['Node.js', 'JavaScript', 'SQLite', 'FFmpeg', 'Chrome DevTools Protocol', 'MCP', 'Python', 'Multi-agent systems', 'AI fundamentals'],
+  homeSkills: ['Node.js', 'JavaScript', 'SQLite', 'FFmpeg', 'Chrome DevTools Protocol', 'MCP', 'Python', 'Java', 'C and C++', 'SQL', 'React.js', 'Power BI', 'Data analysis', 'Multi-agent systems', 'AI fundamentals'],
   aiTools: ['ChatGPT', 'Claude', 'Claude Code (desktop and CLI)', 'Cursor', 'Cline', 'DeepSeek', 'DeepSeek Harness', 'Antigravity', 'Qoder', 'Canva', 'Figma'],
   specialty: { title: 'My speciality', text: 'Multi-agent systems: several AI agents sharing one job, so real work gets done fast.' },
   mindset: 'I work with a production-ready, fast-shipping mindset. It led me to learn many AI platforms, and to specialise in multi-agent systems that get real work done quickly.',
@@ -42,6 +42,9 @@ export const profile = {
 
   skills: [
     { group: 'Used across my projects', items: ['Node.js', 'JavaScript', 'SQLite', 'FFmpeg', 'Chrome DevTools Protocol', 'MCP', 'Python'] },
+    { group: 'Programming and databases', items: ['C', 'C++', 'Java', 'SQL', 'MongoDB', 'Programming fundamentals'] },
+    { group: 'Web and full stack', items: ['HTML5', 'CSS3', 'React.js', 'Angular', 'Spring', 'Spring Boot', 'Hibernate', 'JSP and Servlets', 'Front-end development', 'Working with APIs'] },
+    { group: 'Data and analytics', items: ['Data analysis', 'Exploratory data analysis', 'Data visualisation', 'Power BI', 'Data science basics', 'Forensic technology basics'] },
     { group: 'AI and design tools I am comfortable with', items: ['ChatGPT', 'Claude', 'Claude Code (desktop and CLI)', 'Cursor', 'Cline', 'DeepSeek', 'DeepSeek Harness', 'Antigravity', 'Qoder', 'Canva', 'Figma'] },
     { group: 'Strengths', items: ['Multi-agent systems', 'Strong AI fundamentals', 'Production-ready mindset', 'Fast shipping'] },
   ],

@@ -75,6 +75,7 @@ An 80-second walk through the site: the home page, the light theme, the projects
 | **Home** | Living hero with the PORTFOLIO word and portrait, selected projects, education, skills, process, tools, a contact band and a laptop slideshow of the work. |
 | **Projects** | Every project as a numbered card. Each opens its own hand-made page. |
 | **About** | The story in six short paragraphs, the freelance panel, campus ambassador roles, skills and how he works. |
+| **Certifications** | Every course, webinar, competition and internship letter, oldest first, with the certificate on one side and what it was and what he took from it on the other. The sides swap row by row on a computer; on phones and tablets the picture always comes first. |
 | **Community** | BuildAegis: what it is, who started it, what members get, who it is for, the rules and a join button. |
 | **Talk to me** | Reveal-email button, LinkedIn, GitHub, X, Instagram and a message form. |
 | **Privacy, Terms, Disclaimer** | Written in plain language, with India's DPDP Act 2023 in mind. |

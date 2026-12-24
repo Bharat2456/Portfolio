@@ -8,12 +8,13 @@ import ProjectCard from '../components/ProjectCard.astro';
 import JoinCommunity from '../components/JoinCommunity.astro';
 import { site } from '../site.config';
 import { useUI } from '../i18n/ui';
-import { profiles, getProjects, localPath } from '../lib/content';
+import { profiles, getProjects, getCertifications, localPath } from '../lib/content';
 const { lang } = Astro.props;
 const t = useUI(lang);
 const me = profiles[lang];
 const allProjects = await getProjects(lang);
 const projects = allProjects.filter((p) => p.data.featured);
+const certCount = getCertifications(lang).length;
 const photos = import.meta.glob('../assets/photo/*.{jpg,jpeg,png,webp}', { eager: true });
 const photo = photos[`../assets/photo/${me.photoFile}`]?.default;
 const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? photo;
@@ -75,6 +76,7 @@ let li = 0;
         <ul class="plain edu">{me.education.map((e) => (
           <li><div><strong><T text={e.what} /></strong><span><T text={e.where} /></span></div>{e.when && <time><T text={e.when} /></time>}</li>
         ))}</ul>
+        <a class="more edu-more" href={localPath(lang, '/certifications/')}>{certCount} {t.certsCount} <Icon name="arrow" size={20} /></a>
         <h3 class="eyebrow">{t.skillsHead}</h3>
         <ul class="chips2">{me.homeSkills.map((s) => <li><T text={s} /></li>)}</ul>
         <h3 class="eyebrow">{t.aiHead}</h3>

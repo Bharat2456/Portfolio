@@ -81,6 +81,15 @@ Rules for every project page: no "Current status" section, and "What comes next"
 
 To remove a project, delete its `.md` card file, its `src\assets\screenshots\` folder and its `public\projects\` folder (and its name in `astro.config.mjs`).
 
+## 3b. Add a certification
+
+1. Put the certificate's picture (a `.webp`, `.png` or `.jpg`) in `src\assets\certificates\`.
+2. Open `src\content\en\certifications.ts` and copy one block. Change the title, issuer, date (`YYYY-MM-DD`), the picture's file name, the two short paragraphs and the skills.
+3. Add any new skills to the lists in `src\content\en\profile.ts` (`homeSkills` and `skills`) so the skill set matches.
+4. Run `npm run build` and `npm run check-links`. The page sorts by date by itself, and the numbers on Home and About update on their own.
+
+**Before adding a picture, hide anything private** (ID numbers, phone numbers, emails).
+
 ## 4. Screenshots
 
 Screenshots live inside each project's page folder (`public\projects\my-project\assets\img\`), and come from the project's pack. **Before adding a screenshot, hide emails, names, keys, account numbers and any source code.**

@@ -4,10 +4,11 @@ import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
 import JoinCommunity from '../components/JoinCommunity.astro';
 import { useUI } from '../i18n/ui';
-import { profiles, localPath } from '../lib/content';
+import { profiles, getCertifications, localPath } from '../lib/content';
 const { lang } = Astro.props;
 const t = useUI(lang);
 const me = profiles[lang];
+const certCount = getCertifications(lang).length;
 const photos = import.meta.glob('../assets/photo/*.{jpg,jpeg,png,webp}', { eager: true });
 const photo = photos[`../assets/photo/${me.photoFile}`]?.default;
 const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? photo;
@@ -35,6 +36,11 @@ const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? phot
       <h2>{t.ambassadorHead}</h2>
       <p>{me.ambassador.lead}</p>
       <ul class="plain amb">{me.ambassador.roles.map((r) => <li><strong>{r.org}</strong><span>{r.role}{r.note ? `, ${r.note}` : ''}</span></li>)}</ul>
+    </section>
+    <section class="section reveal" aria-labelledby="about-certs">
+      <h2 id="about-certs">{t.navCerts}</h2>
+      <p><strong>{certCount} {t.certsCount}.</strong> {t.certsAbout}</p>
+      <a class="btn ghost" href={localPath(lang, '/certifications/')}>{t.certsSee}</a>
     </section>
     <section class="section reveal">
       <h2>{t.skills}</h2>

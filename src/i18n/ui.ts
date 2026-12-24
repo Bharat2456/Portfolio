@@ -1,7 +1,9 @@
 // Words used by buttons, menus and labels.
 // To add Marathi or Hindi later: copy the "en" block, rename it "mr" or "hi", translate the values.
 const en = {
-  navHome: 'Home', navProjects: 'Projects', navAbout: 'About', navCommunity: 'Community', menu: 'Menu', skip: 'Skip to content',
+  navHome: 'Home', navProjects: 'Projects', navAbout: 'About', navCerts: 'Certifications', navCommunity: 'Community',
+  certsTitle: 'Certifications', certsIntro: 'The courses, programs and competitions behind what I know, in the order I received them.',
+  certsPeriod: 'Period', certsDetails: 'Details', certsSee: 'See all certifications', certsAbout: 'Every course, program and competition I have a certificate for, with what each one was and what I took from it.', certsCount: 'certifications', menu: 'Menu', skip: 'Skip to content',
   pause: 'Pause motion', play: 'Play motion', themeToLight: 'Switch to light theme', themeToDark: 'Switch to dark theme',
   freelance: 'Talk to me', aiHead: 'AI & design tools', revealEmail: 'Reveal email', howIWork: 'How I work', quoteFoot: 'Let\'s build something useful together.', available: 'Open to work from anywhere', selected: 'Selected projects', viewAll: 'View all projects', eduSkills: 'Education & skills', education: 'Education', skillsHead: 'Skills', process: 'Work process', workTogether: 'Let\'s work together', workText: 'I am open to new projects and collaborations. Tell me what you want to build.', statProjects: 'Working projects', hello: 'Hello, I\'m', locationLabel: 'Based in', talk: 'Talk to me',
   projectsTitle: 'Projects', projectsIntro: 'My working projects. Each one is an engine that runs on localhost.',

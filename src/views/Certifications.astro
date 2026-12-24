@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import { useUI } from '../i18n/ui';
+import { getCertifications, formatDate } from '../lib/content';
+const { lang } = Astro.props;
+const t = useUI(lang);
+const certs = getCertifications(lang);
+const files = import.meta.glob('../assets/certificates/*.{webp,png,jpg,jpeg}', { eager: true });
+const pic = (name) => files[`../assets/certificates/${name}`]?.default;
+---
+<Base lang={lang} title={t.certsTitle} description={t.certsIntro}>
+  <div class="wrap page-head">
+    <h1 class="page-title">{t.certsTitle}</h1>
+    <p class="lede">{t.certsIntro}</p>
+    <ol class="certs plain" data-total={certs.length}>
+      {certs.map((c, i) => {
+        const img = pic(c.image);
+        return (
+          <li class="cert reveal" id={c.id}>
+            {img && <figure class={`cert-img${img.height > img.width ? ' tall' : ''}`}>
+              <Image src={img} alt={c.alt} widths={[400, 640, 1000]} sizes="(max-width: 64rem) 92vw, 36rem" loading={i < 2 ? 'eager' : 'lazy'} />
+            </figure>}
+            <div class="cert-body">
+              <p class="cert-when"><time datetime={c.date}>{formatDate(new Date(c.date), lang)}</time><span class="cert-kind">{c.kind}</span></p>
+              <h2><T text={c.title} /></h2>
+              <p class="cert-issuer"><T text={c.issuer} /></p>
+              {(c.period || c.result) && <dl class="cert-facts">
+                {c.period && <div><dt>{t.certsPeriod}</dt><dd>{c.period}</dd></div>}
+                {c.result && <div><dt>{t.certsDetails}</dt><dd>{c.result}</dd></div>}
+              </dl>}
+              <p><T text={c.what} /></p>
+              <p class="cert-note"><T text={c.experience} /></p>
+              <ul class="tags">{c.skills.map((s) => <li><T text={s} /></li>)}</ul>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</Base>

@@ -391,3 +391,34 @@ time { color: var(--muted); font-size: .92rem; }
 .about-top > div:first-child p:not(.lede) { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; line-height: 1.75; margin-bottom: 1.15rem; }
 .about-top > div:first-child .lede { text-align: left; margin-bottom: 1.5rem; }
 @media (max-width: 45rem) { .about-top > div:first-child p:not(.lede) { text-align: left; hyphens: manual; } }
+
+/* ---------- certifications page: image and words side by side, swapping sides row by row ---------- */
+.certs { margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
+.cert { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: center; padding-block: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+.cert:nth-child(even) .cert-img { order: 2; }
+.cert-img { margin: 0; justify-self: center; width: 100%; max-width: 36rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 1.2rem 3rem rgb(160 10 20 / .2); }
+.cert-img.tall { max-width: 24rem; }
+.cert-body { max-width: 34rem; }
+.cert-body p { max-width: none; }
+.cert-when { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 .8rem; }
+.cert-when time { font: 400 clamp(1.8rem, 3.2vw, 2.5rem)/1 var(--display); letter-spacing: .02em; text-transform: uppercase; color: var(--red-text); }
+.cert-kind { border: 1px solid var(--line); padding: .25rem .7rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cert-body h2 { font: 700 clamp(1.3rem, 2.3vw, 1.75rem)/1.2 var(--body); text-transform: none; letter-spacing: 0; color: var(--text); margin: 0 0 .35rem; }
+.cert-issuer { color: var(--muted); font-weight: 500; margin: 0 0 1rem; }
+.cert-facts { margin: 0 0 1.1rem; display: grid; gap: .25rem; font-size: .92rem; }
+.cert-facts div { display: flex; gap: .8rem; }
+.cert-facts dt { flex: none; min-width: 4.5rem; color: var(--muted); }
+.cert-facts dd { margin: 0; }
+.cert-note { border-left: 2px solid var(--red-text); padding-left: .9rem; color: var(--muted); }
+.cert-body .tags { margin-top: 1.1rem; }
+:root[data-theme='light'] .cert-when time { color: var(--red); }
+:root[data-theme='light'] .cert-body h2 { color: var(--text); }
+:root[data-theme='light'] .cert-img { box-shadow: 0 .9rem 2rem rgb(60 30 20 / .22); }
+/* phones and tablets: the picture always comes first, the words below it */
+@media (max-width: 64rem) {
+  .cert { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .cert:nth-child(even) .cert-img { order: 0; }
+  .cert-img, .cert-img.tall { justify-self: start; }
+  .cert-body { max-width: none; }
+}
+.edu-more { margin-top: 1rem; }
