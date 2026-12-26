@@ -135,8 +135,8 @@
 /* hero: a giant first name behind a cut-out portrait */
 .lt-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--stone); min-height: clamp(34rem, calc(100svh - 7.5rem), 54rem); }
 .lt-word { position: absolute; left: 0; right: 0; top: 31%; z-index: -1; text-align: center; font: 700 20.5vw/.8 var(--display); font-stretch: 112%; letter-spacing: -.045em; color: var(--ink); white-space: nowrap; user-select: none; text-transform: uppercase; }
-.lt-photo { position: absolute; z-index: 0; bottom: 0; left: 50%; translate: -50% 0; height: 96%; aspect-ratio: 1086 / 1448; pointer-events: none; }
-.lt-photo img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; -webkit-mask-image: radial-gradient(ellipse 50% 80% at 50% 26%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 50% 80% at 50% 26%, #000 66%, transparent 100%); filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 .3rem rgb(255 255 255 / .6)) drop-shadow(0 1.4rem 2rem rgb(0 0 0 / .25)); }
+.lt-photo { position: absolute; z-index: 0; bottom: -8%; left: 50%; translate: -50% 0; height: 96%; aspect-ratio: 1086 / 1448; pointer-events: none; }
+.lt-photo img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; -webkit-mask-image: radial-gradient(ellipse 50% 80% at 50% 26%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 50% 80% at 50% 26%, #000 66%, transparent 100%); filter: drop-shadow(0 0 1px #fff) drop-shadow(0 1.4rem 2rem rgb(0 0 0 / .25)); }
 .lt-top { position: absolute; z-index: 2; top: clamp(1.5rem, 4vw, 3rem); left: clamp(1.25rem, 4vw, 3.5rem); max-width: 17rem; }
 .lt-h1 { font: 600 .78rem/1.5 var(--body) !important; font-stretch: 100% !important; letter-spacing: .3em !important; margin: 0 0 .9rem; }
 .lt-role { margin: 0 0 .5rem; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
@@ -159,7 +159,7 @@
 .lt-tiles { background: var(--ink); color: #fff; }
 .lt-tiles ul { list-style: none; margin: 0 auto; padding: clamp(1.6rem, 3vw, 2.4rem) 0; width: min(100% - 2.5rem, 84rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .lt-tiles a { display: flex; gap: 1.2rem; align-items: center; color: #fff; text-decoration: none; }
-.lt-tiles img { flex: none; width: 5.2rem; height: 6.4rem; object-fit: cover; object-position: top left; background: #222; filter: grayscale(1); transition: filter .4s; }
+.lt-tiles img { flex: none; width: 7rem; height: 4.7rem; object-fit: cover; background: #222; filter: grayscale(1); transition: filter .4s; }
 .lt-tiles a:hover img { filter: none; }
 .lt-tiles span { display: grid; gap: .3rem; }
 .lt-tiles strong { font: 600 1rem/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; }
@@ -194,15 +194,15 @@
 .lt-head h2 { margin: 0; font-size: 1.05rem; letter-spacing: .22em; }
 .lt-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
 .lt-card { position: relative; }
-.lt-card-img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--stone); margin-bottom: .9rem; }
-.lt-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .8s var(--ease); }
+.lt-card-img { aspect-ratio: 3 / 2; overflow: hidden; background: var(--stone); margin-bottom: .9rem; }
+.lt-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .lt-card:hover .lt-card-img img { transform: scale(1.05); }
 .lt-card h3 { margin: 0 0 .2rem; font: 600 .82rem/1.25 var(--body); letter-spacing: .12em; text-transform: uppercase; }
 .lt-card h3 a { color: var(--ink); text-decoration: none; }
 .lt-card h3 a::after { content: ''; position: absolute; inset: 0; }
 .lt-card p { margin: 0 0 .4rem; font-size: .8rem; color: var(--muted); }
 @media (max-width: 64rem) { .lt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 34rem) { .lt-cards { grid-template-columns: 1fr; } .lt-card-img { aspect-ratio: 16 / 10; } }
+@media (max-width: 34rem) { .lt-cards { grid-template-columns: 1fr; }  }
 
 /* education and skills */
 .lt-about { padding-block: 0 clamp(3rem, 7vw, 5rem); background: var(--bg); }

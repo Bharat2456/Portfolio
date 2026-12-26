@@ -1,0 +1,100 @@
+/* Shared look for every project page.
+   The theme switch in the top bar (and on the main site) sets data-theme.
+   Dark = each project's own colours (unchanged). Light = the black-and-stone "Atelier" platform. */
+@font-face { font-family: 'Archivo PL'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('/fonts/archivo-latin-standard.woff2') format('woff2'); }
+
+.pj-theme { margin-left: 18px; font: 600 13px/1 Inter, system-ui, sans-serif; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--tx); cursor: pointer; white-space: nowrap; }
+.pj-theme:hover { border-color: var(--acc, var(--red, #fff)); }
+@media (max-width: 560px) { .pj-theme { margin-left: 8px; padding: 8px 10px; font-size: 12px; } }
+
+:root[data-theme='light'] {
+  --bg: #f5f4f1; --s1: #fbfaf8; --s2: #ebe9e4; --line: #cfcdc7; --tx: #0c0c0c; --mu: #54524d;
+  --tape: #0c0c0c; --acc: #0c0c0c; --red: #0c0c0c; --red2: #0c0c0c; --reddk: #cfcdc7; --ok: #1d7a4a; --warn: #a35f00; --r: 0px;
+  --stone: #e2e0db; --ink: #0c0c0c; --disp: 'Archivo PL', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+:root[data-theme='light'] body { font-family: 'Archivo PL', Inter, system-ui, sans-serif; background: var(--bg); color: var(--tx); }
+:root[data-theme='light'] ::selection { background: #0c0c0c; color: #fff; }
+:root[data-theme='light'] :focus-visible { outline-color: var(--ink); }
+:root[data-theme='light'] .skip { background: var(--ink); color: #fff; }
+
+/* top bar: black strip like the main site */
+:root[data-theme='light'] .top { background: #0c0c0c; border-bottom: 0; backdrop-filter: none; }
+:root[data-theme='light'] .top a, :root[data-theme='light'] .top nav a, :root[data-theme='light'] .back { color: #fff; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
+:root[data-theme='light'] .top nav a:hover, :root[data-theme='light'] .back:hover { text-decoration: underline; text-underline-offset: .4em; color: #fff; }
+:root[data-theme='light'] .pj-theme { border-radius: 0; border-color: #fff; color: #fff; font-family: 'Archivo PL', sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+:root[data-theme='light'] .pj-theme:hover { background: #fff; color: #0c0c0c; }
+
+/* type */
+:root[data-theme='light'] h1, :root[data-theme='light'] h2, :root[data-theme='light'] h3, :root[data-theme='light'] h4 { font-family: var(--disp); color: var(--tx); }
+:root[data-theme='light'] h1 { font-weight: 700; font-stretch: 114%; text-transform: uppercase; letter-spacing: -.03em; line-height: .95; font-size: clamp(44px, 8.4vw, 132px); margin: 16px 0 10px; overflow-wrap: normal; white-space: nowrap; max-width: 100%; }
+:root[data-theme='light'] h2 { font-weight: 700; font-stretch: 108%; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(28px, 4vw, 48px); }
+:root[data-theme='light'] h3, :root[data-theme='light'] h4 { font-weight: 700; }
+:root[data-theme='light'] .eyebrow { color: var(--mu); font-size: 11.5px; letter-spacing: .26em; font-weight: 600; }
+:root[data-theme='light'] .dot { background: var(--ink); box-shadow: none; border-radius: 0; width: 9px; height: 9px; }
+:root[data-theme='light'] .tagline { font-weight: 600; font-stretch: 105%; }
+:root[data-theme='light'] .lead, :root[data-theme='light'] .summary, :root[data-theme='light'] .note { color: var(--mu); }
+
+/* hero: stone ground, giant name, plain framed screen */
+:root[data-theme='light'] .hero { background: var(--stone); border-bottom: 1px solid var(--ink); padding: 64px 0 70px; }
+:root[data-theme='light'] .hero-zoom, :root[data-theme='light'] .hero .window { border-radius: 0; }
+:root[data-theme='light'] .btn { border-radius: 0; background: transparent; color: var(--ink); border: 1px solid var(--ink); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; padding: 15px 26px; }
+:root[data-theme='light'] .btn:hover { transform: none; background: var(--ink); color: #fff; border-color: var(--ink); }
+:root[data-theme='light'] .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+:root[data-theme='light'] .btn.primary:hover { background: #333; border-color: #333; }
+
+/* windows (screenshots) */
+:root[data-theme='light'] .window { background: var(--s1); border: 1px solid var(--ink); border-radius: 0; box-shadow: none; }
+:root[data-theme='light'] .window.glow { box-shadow: 8px 8px 0 var(--ink); }
+:root[data-theme='light'] .window-bar { background: var(--s2); border-bottom: 1px solid var(--ink); }
+:root[data-theme='light'] .window-bar i, :root[data-theme='light'] .window-bar i:first-child { background: transparent; border: 1.5px solid var(--ink); }
+:root[data-theme='light'] .window-bar span { background: var(--bg); border: 1px solid var(--line); border-radius: 0; color: var(--mu); }
+:root[data-theme='light'] .zoom:focus-visible { outline-color: var(--ink); }
+:root[data-theme='light'] .video { border: 1px solid var(--ink); border-radius: 0; box-shadow: 10px 10px 0 var(--ink); background: #000; }
+
+/* facts: a black band, like the three doors on the home page */
+:root[data-theme='light'] .facts { background: var(--ink); color: #fff; border: 0; }
+:root[data-theme='light'] .facts span { color: #c9c7c2; letter-spacing: .22em; }
+:root[data-theme='light'] .facts b { color: #fff; font-weight: 600; letter-spacing: .02em; }
+
+/* tape becomes a straight black ticker */
+:root[data-theme='light'] .tape { transform: none; margin: 0; background: var(--ink); color: #fff; border: 0; box-shadow: none; }
+:root[data-theme='light'] .tape.rev { transform: none; background: var(--stone); color: var(--ink); border-block: 1px solid var(--ink); }
+:root[data-theme='light'] .tape-run { font-weight: 600; letter-spacing: .32em; font-size: 12px; padding: 12px 0; }
+
+/* sections */
+:root[data-theme='light'] .sec.alt { background: var(--stone); border-block: 1px solid var(--ink); }
+:root[data-theme='light'] .chapter-head { border-bottom: 1px solid var(--ink); }
+:root[data-theme='light'] .chap-no { font-family: var(--disp); font-weight: 700; font-stretch: 118%; color: transparent; -webkit-text-stroke: 1.5px var(--ink); opacity: 1; }
+:root[data-theme='light'] .shot-no { color: var(--mu); letter-spacing: .26em; }
+:root[data-theme='light'] .shot h5 { color: var(--mu); letter-spacing: .22em; }
+:root[data-theme='light'] .why { border-left: 3px solid var(--ink); }
+:root[data-theme='light'] .what p { color: var(--mu); }
+:root[data-theme='light'] .chips li, :root[data-theme='light'] .chips.big li { border-radius: 0; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+
+/* cards */
+:root[data-theme='light'] .card { background: var(--s1); border: 1px solid var(--ink); border-radius: 0; }
+:root[data-theme='light'] .card p { color: var(--mu); }
+:root[data-theme='light'] .card.good { border-top: 6px solid var(--ok); }
+:root[data-theme='light'] .card.warn { border-top: 6px solid var(--warn); }
+:root[data-theme='light'] .stats b { color: var(--ink); font-family: var(--disp); font-stretch: 112%; font-weight: 700; }
+:root[data-theme='light'] .stats span { color: var(--mu); letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+:root[data-theme='light'] .card-shot figcaption h4 { font-family: var(--disp); }
+:root[data-theme='light'] .phone-frame { border: 2px solid var(--ink); border-radius: 22px; background: #fff; box-shadow: none; }
+:root[data-theme='light'] .phone figcaption { color: var(--mu); }
+:root[data-theme='light'] .arch-box { background: var(--s1); border: 1px solid var(--ink); border-radius: 0; }
+:root[data-theme='light'] .arch-arrow { color: var(--ink); }
+:root[data-theme='light'] .arch-box span, :root[data-theme='light'] .arch-note { color: var(--mu); }
+:root[data-theme='light'] .list, :root[data-theme='light'] .next { color: var(--mu); }
+:root[data-theme='light'] .list b { color: var(--ink); }
+:root[data-theme='light'] .callout { background: var(--s1); border: 1px solid var(--ink); border-left: 6px solid var(--ink); border-radius: 0; color: var(--tx); }
+:root[data-theme='light'] .brand-row img { filter: none; }
+
+/* footer */
+:root[data-theme='light'] .foot { background: var(--ink); color: #c9c7c2; border: 0; }
+:root[data-theme='light'] .foot a { color: #fff; }
+:root[data-theme='light'] .lb-close:hover, :root[data-theme='light'] .lb-nav:hover { background: #fff; color: #0c0c0c; }
+
+:root[data-theme='light'] .tape, :root[data-theme='light'] .tape .tape-run { color: #fff; }
+:root[data-theme='light'] .tape.rev, :root[data-theme='light'] .tape.rev .tape-run { color: var(--ink); }
+:root[data-theme='light'] .us { color: #fff; background: var(--ink); }
