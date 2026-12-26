@@ -28,7 +28,7 @@ The site is a project in its own right. It is built to be quick to read, safe by
 
 - **No tracking.** No analytics, no cookies, no third-party scripts.
 - **No database, no login, no server code of its own.** Every page is built ahead of time into plain files.
-- **Two themes.** Dark (default, black and red) and light (cream and wine), one click apart and remembered on the device.
+- **Two themes.** Dark (default, black and red) and light (black and stone). The light theme is a different editorial layout, not a recolour, one click apart and remembered on the device.
 - **Each project has its own page** with its own colours, screenshots, product tour and demo video.
 - **Contact without exposing an email.** The address only appears when a visitor clicks *Reveal email*.
 

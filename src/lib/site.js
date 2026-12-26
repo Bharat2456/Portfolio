@@ -11,7 +11,7 @@ const paintTheme = () => {
   const light = root.dataset.theme === 'light';
   themeBtn?.setAttribute('aria-label', light ? themeBtn.dataset.toDark : themeBtn.dataset.toLight);
   themeBtn?.setAttribute('aria-pressed', String(light));
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#efe4d8' : '#070304');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#e7e5e0' : '#070304');
 };
 themeBtn?.addEventListener('click', () => {
   const next = root.dataset.theme === 'light' ? 'dark' : 'light';

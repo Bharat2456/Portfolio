@@ -8,13 +8,17 @@ import ProjectCard from '../components/ProjectCard.astro';
 import JoinCommunity from '../components/JoinCommunity.astro';
 import { site } from '../site.config';
 import { useUI } from '../i18n/ui';
-import { profiles, getProjects, getCertifications, localPath } from '../lib/content';
+import { profiles, getProjects, getCertifications, localPath, slug } from '../lib/content';
 const { lang } = Astro.props;
 const t = useUI(lang);
 const me = profiles[lang];
 const allProjects = await getProjects(lang);
 const projects = allProjects.filter((p) => p.data.featured);
-const certCount = getCertifications(lang).length;
+const certs = getCertifications(lang);
+const certCount = certs.length;
+const certImgs = import.meta.glob('../assets/certificates/*.webp', { eager: true });
+const certPick = certs[certs.length - 1];
+const certImg = certImgs[`../assets/certificates/${certPick.image}`]?.default;
 const photos = import.meta.glob('../assets/photo/*.{jpg,jpeg,png,webp}', { eager: true });
 const photo = photos[`../assets/photo/${me.photoFile}`]?.default;
 const photoDark = photos[`../assets/photo/${me.photoFileDark}`]?.default ?? photo;
@@ -22,10 +26,11 @@ if (!photo) throw new Error(`Photo not found: src/assets/photo/${me.photoFile}`)
 const nameParts = me.name.split(' ');
 const stats = [{ value: String(allProjects.length), suffix: '', label: t.statProjects }, ...me.stats];
 const word = ['PORT', 'FOLIO'];
+const firstName = nameParts[0];
 let li = 0;
 ---
 <Base lang={lang}>
-  <section class="hero" data-hero>
+  <section class="hero dk-only" data-hero>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-spot" aria-hidden="true"></div>
     <div class="hero-word" aria-hidden="true" data-depth="far">
@@ -33,7 +38,6 @@ let li = 0;
     </div>
     <div class="hero-photo" data-depth="near">
       <Image class="ph-dark" src={photoDark} alt={me.photoAlt} widths={[480, 720, 1086]} sizes="(max-width: 52rem) 90vw, 40rem" loading="eager" fetchpriority="high" />
-      <Image class="ph-light" src={photo} alt={me.photoAlt} widths={[480, 720, 1086]} sizes="(max-width: 52rem) 90vw, 40rem" loading="lazy" />
     </div>
     <div class="hero-inner">
       <div class="hero-copy">
@@ -57,7 +61,7 @@ let li = 0;
     </div>
   </section>
 
-  <div class="wrap">
+  <div class="wrap dk-only">
     <section class="section" aria-labelledby="selected">
       <div class="sec-head reveal">
         <h2 id="selected">{t.selected}</h2>
@@ -68,7 +72,7 @@ let li = 0;
     </section>
   </div>
 
-  <section class="triple" aria-label={`${t.eduSkills}, ${t.process}`}>
+  <section class="triple dk-only" aria-label={`${t.eduSkills}, ${t.process}`}>
     <div class="wrap triple-grid">
       <div class="col reveal">
         <h2>{t.eduSkills}</h2>
@@ -101,6 +105,110 @@ let li = 0;
         <div class="special"><Icon name="spark" size={16} /><div><strong>{me.specialty.title}</strong><p>{me.specialty.text}</p></div></div>
         <p class="quote-foot">{t.quoteFoot}</p>
       </figure>
+    </div>
+  </section>
+
+
+  <!-- LIGHT THEME: a separate editorial layout. Same content, different platform. -->
+  <section class="lt-hero lt-only" aria-label={me.name}>
+    <div class="lt-word" aria-hidden="true">{firstName}</div>
+    <div class="lt-photo"><Image src={photo} alt={me.photoAlt} widths={[480, 720, 1086]} sizes="(max-width: 52rem) 92vw, 38rem" loading="lazy" /></div>
+    <div class="lt-top">
+      <h1 class="lt-h1">{me.name}</h1>
+      <p class="lt-role">{me.role}</p>
+      <p class="lt-tag"><T text={me.tagline} /></p>
+    </div>
+    <div class="lt-foot">
+      <div class="lt-cta">
+        <a class="lt-btn" href={localPath(lang, '/projects/')}>{t.viewAll}</a>
+        <a class="lt-link" href={localPath(lang, '/contact/')}>{t.freelance}</a>
+      </div>
+      <ul class="lt-stats">
+        {stats.map((s) => <li><strong>{s.value}{s.suffix}</strong><span>{s.label}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lt-tiles lt-only" aria-label={t.navProjects}>
+    <ul>
+      <li>
+        <a href={localPath(lang, '/projects/')}>
+          <Image src={(projects[1] ?? projects[0]).data.thumbnail} alt="" width={240} height={300} widths={[240, 480]} sizes="8rem" loading="lazy" />
+          <span><strong>{t.navProjects}</strong><em>{allProjects.length} working projects that run on localhost.</em><u>{t.viewAll}</u></span>
+        </a>
+      </li>
+      <li>
+        <a href={localPath(lang, '/certifications/')}>
+          {certImg && <Image src={certImg} alt="" width={240} height={300} widths={[240, 480]} sizes="8rem" loading="lazy" />}
+          <span><strong>{t.navCerts}</strong><em>{certCount} courses, programs and competitions.</em><u>{t.certsSee}</u></span>
+        </a>
+      </li>
+      <li>
+        <a href={localPath(lang, '/community/')}>
+          <img src="/buildaegis.png" alt="" width="240" height="240" loading="lazy" />
+          <span><strong>{t.navCommunity}</strong><em>BuildAegis, for builders and learners.</em><u>{t.aboutCommunity}</u></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="lt-banner lt-only" aria-label={t.howIWork}>
+    <div class="lt-banner-in">
+      <div>
+        <p class="lt-kicker">{t.howIWork}</p>
+        <blockquote><p><T text={me.quote.text} /></p></blockquote>
+        <p class="lt-sign">{me.quote.by}</p>
+        <a class="lt-btn" href={localPath(lang, '/about/')}>{t.navAbout}</a>
+      </div>
+      <div class="laptop" aria-hidden="true">
+        <div class="laptop-screen">
+          {projects.map((p, i) => <Image class={`ls ls${i + 1}`} src={p.data.thumbnail} alt="" width={640} height={400} widths={[400, 640]} sizes="28rem" loading="lazy" />)}
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lt-strip lt-only" aria-label={t.process}>
+    <ol>
+      {me.process.map((s) => (
+        <li><span class="lt-ic"><Icon name={s.icon} size={30} /></span><div><strong>{s.title}</strong><p>{s.text}</p></div></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="lt-best lt-only" aria-labelledby="lt-best">
+    <div class="lt-wrap">
+      <div class="lt-head"><h2 id="lt-best">{t.selected}</h2><a class="lt-link" href={localPath(lang, '/projects/')}>{t.viewAll}</a></div>
+      <ul class="lt-cards">
+        {projects.slice(0, 4).map((p) => (
+          <li class="lt-card">
+            <div class="lt-card-img"><Image src={p.data.thumbnail} alt={p.data.thumbnailAlt} width={640} height={400} widths={[400, 640]} sizes="(max-width: 48rem) 90vw, 20rem" loading="lazy" /></div>
+            <h3><a href={localPath(lang, `/projects/${slug(p)}/`)}><T text={p.data.title} /></a></h3>
+            <p>{p.data.tech.slice(0, 3).join(' · ')}</p>
+            <span class:list={['status', p.data.status]}>{t[p.data.status]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lt-about lt-only" aria-label={t.eduSkills}>
+    <div class="lt-wrap lt-about-grid">
+      <div>
+        <h2>{t.education}</h2>
+        <ul class="plain lt-edu">{me.education.map((e) => (
+          <li><strong><T text={e.what} /></strong><span><T text={e.where} /></span>{e.when && <time><T text={e.when} /></time>}</li>
+        ))}</ul>
+        <a class="lt-link" href={localPath(lang, '/certifications/')}>{certCount} {t.certsCount}</a>
+        <p class="lt-note">{me.mindset}</p>
+      </div>
+      <div>
+        <h2>{t.skillsHead}</h2>
+        <ul class="lt-chips">{me.homeSkills.map((s) => <li><T text={s} /></li>)}</ul>
+        <h2 class="lt-h2b">{t.aiHead}</h2>
+        <ul class="lt-chips">{me.aiTools.map((s) => <li><T text={s} /></li>)}</ul>
+      </div>
     </div>
   </section>
 

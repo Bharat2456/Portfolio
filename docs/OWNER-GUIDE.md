@@ -1,6 +1,6 @@
 # Owner guide: run, change and publish the portfolio
 
-Your portfolio website with a light community layer. Two themes: dark (the default, black and red) and light (cream and wine), with a switch in the top bar. Each project page has its own theme.
+Your portfolio website with a light community layer. Two themes: dark (the default, black and red) and light (black and stone, a completely different layout), with a switch in the top bar. Each project page has its own theme.
 Anything you still want to review is listed in `docs/PLACEHOLDERS.md`.
 
 Also read: `PLACEHOLDERS.md` (what to review) and `LAUNCH-CHECKLIST.md` (before you share the link), both in this folder.
@@ -53,7 +53,7 @@ If your text has an apostrophe, keep double quotes around it: `"I'm learning"`.
 | Button and menu words | `src\i18n\ui.ts` |
 | Privacy, Terms, Disclaimer | `src\content\legal\en\` |
 
-**Your photos:** `src\assets\photo\bharat-dark.webp` is shown in the dark theme and `bharat-light.png` in the light theme (both have transparent backgrounds). Replace them with the same names, or set `photoFile` and `photoFileDark` in `profile.ts`.
+**Your photos:** `src\assets\photo\bharat-new.webp` is used in both themes (transparent background, so it sits in front of the giant word). Replace it with the same name, or set `photoFile` and `photoFileDark` in `profile.ts`. For the light theme the photo needs a cut-out background.
 
 **Find what is left:** `npm.cmd run placeholders`
 
@@ -171,7 +171,7 @@ Turn on auto-renew and two-step login on both the registrar and Cloudflare.
 The look follows your reference pictures.
 
 - **Dark (default):** near-black page, a giant red "PORTFOLIO" word behind your photo, your name in tall white letters, red numbers, thin lines, and a red quote panel.
-- **Light:** the same layout and motion in cream paper and deep wine-red, with your cream-coat photo in front of the giant wine "PORTFOLIO" word.
+- **Light:** a different platform, not a recolour. A black top strip, a centred name, a giant black "BHARAT" behind your cut-out portrait on a stone background, a black band with three doors (Projects, Certifications, Community), a big quote band, a five-step strip, a row of selected projects, education and skills, and a black contact block. The pages inside (Projects, About, Certifications and so on) use the same black-and-stone style. Its code is in `src\styles\atelier.css`, and its home page parts are in `src\views\Home.astro` (the blocks marked `lt-only`).
 - The theme switch (sun/moon button) remembers the visitor's choice on their own device. Dark is always the default.
 - Motion: the hero letters rise one by one, your photo fades in and floats slowly, the red word and photo drift a little with the mouse, numbers count up, sections ease in as you scroll, project cards tilt and shine, the work-process steps glow in turn, the laptop in the contact band flips through your projects, and pages fade into each other. The pause button in the top bar stops all of it, and visitors who ask their device for reduced motion get a still page.
 - Fonts: **Anton** (tall headings), **Allura** ("Hello, I'm" and the signature) and **Inter** (reading). All served from your own site.
@@ -197,8 +197,8 @@ The look follows your reference pictures.
 | --- | --- |
 | Your name, role, intro, numbers, education, skills, process steps, quote | `src\content\en\profile.ts` |
 | Button and menu words | `src\i18n\ui.ts` |
-| Your photos | `src\assets\photo\bharat-dark.webp` (dark) and `bharat-light.png` (light) |
-| Colours | `src\styles\accent.css` |
+| Your photo | `src\assets\photo\bharat-new.webp` (both themes) |
+| Colours | `src\styles\accent.css` (dark theme) and `src\styles\atelier.css` (light theme) |
 | Animation code | `src\lib\motion.js` and the animation parts of `src\styles\global.css` |
 
 - If a project is marked `featured: true` it shows on the home page (and in the laptop in the contact band).
