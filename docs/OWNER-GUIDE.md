@@ -53,7 +53,7 @@ If your text has an apostrophe, keep double quotes around it: `"I'm learning"`.
 | Button and menu words | `src\i18n\ui.ts` |
 | Privacy, Terms, Disclaimer | `src\content\legal\en\` |
 
-**Your photos:** `src\assets\photo\bharat-new.webp` is used in both themes (transparent background, so it sits in front of the giant word). Replace it with the same name, or set `photoFile` and `photoFileDark` in `profile.ts`. For the light theme the photo needs a cut-out background.
+**Your photos:** `src\assets\photo\bharat-dark.webp` is shown in the dark theme and `bharat-new.webp` (the black-and-white portrait) in the light theme. Both have transparent backgrounds so they sit in front of the giant word. Replace them with the same names, or set `photoFile` (light) and `photoFileDark` (dark) in `profile.ts`.
 
 **Find what is left:** `npm.cmd run placeholders`
 
@@ -197,7 +197,7 @@ The look follows your reference pictures.
 | --- | --- |
 | Your name, role, intro, numbers, education, skills, process steps, quote | `src\content\en\profile.ts` |
 | Button and menu words | `src\i18n\ui.ts` |
-| Your photo | `src\assets\photo\bharat-new.webp` (both themes) |
+| Your photos | `src\assets\photo\bharat-dark.webp` (dark) and `bharat-new.webp` (light) |
 | Colours | `src\styles\accent.css` (dark theme) and `src\styles\atelier.css` (light theme) |
 | Animation code | `src\lib\motion.js` and the animation parts of `src\styles\global.css` |
 

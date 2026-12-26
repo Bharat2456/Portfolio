@@ -27,8 +27,8 @@ export const profile = {
   quote: { text: 'An engineer truly wins only when others can understand what he builds.', by: 'Bharat' },
 
   // Your photo lives in src/assets/photo/ and this is its file name.
-  photoFile: 'bharat-new.webp',          // used by the light theme
-  photoFileDark: 'bharat-new.webp', // used by the dark theme (the default)
+  photoFile: 'bharat-new.webp',          // light theme (cut-out, black and white)
+  photoFileDark: 'bharat-dark.webp', // dark theme (the default)
   photoAlt: 'Portrait of Bharat Chandrakant Wagh',
 
   story: [
